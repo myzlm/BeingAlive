@@ -1037,6 +1037,83 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 }
 .snowbtn:hover{color:#8a8780;border-color:#3a3a42}
 
+/* ---------- ch5: 老人机 ---------- */
+.opwrap{display:flex;justify-content:center;padding:4px 0 0}
+.oldphone{
+  width:min(336px,90vw);
+  background:linear-gradient(160deg,#3c3c43,#232328);
+  border-radius:24px 24px 30px 30px;
+  padding:15px 14px 18px;
+  box-shadow:0 34px 80px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.opeart{width:44px;height:5px;border-radius:3px;background:#15151a;margin:0 auto 12px}
+.opscreen{
+  background:linear-gradient(180deg,#cdd6c4,#b7c4ae);
+  border-radius:5px;padding:8px 10px 9px;
+  box-shadow:inset 0 0 26px rgba(40,62,44,.4),0 1px 0 rgba(255,255,255,.06);
+  color:#1d2a1c;min-height:326px;position:relative;
+  font-family:var(--sans);font-size:11px;
+}
+.opstatus{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.08em;color:#4a5c48;padding-bottom:6px;border-bottom:1px solid rgba(30,50,32,.22)}
+.ophead{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;color:#33472f;padding:7px 0 5px}
+.oplist{max-height:232px;overflow-y:auto;padding-right:3px;padding-bottom:22px}
+.oplist::-webkit-scrollbar{width:3px}
+.oplist::-webkit-scrollbar-thumb{background:rgba(40,60,40,.3)}
+.opitem{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;
+  padding:5px 4px;border-bottom:1px dotted rgba(30,50,32,.18);
+  cursor:pointer;transition:background .25s;
+}
+.opitem:hover{background:rgba(255,255,255,.16)}
+.opitem.playing{background:rgba(255,255,255,.3)}
+.opitem .oi-n{flex:0 0 20px;font-size:9.5px;color:#6a7a66;font-variant-numeric:tabular-nums}
+.opitem .oi-t{flex:0 0 32px;font-variant-numeric:tabular-nums;color:#33472f}
+.opitem .oi-x{flex:1;color:#22331f;font-family:var(--kai);font-size:12.5px;letter-spacing:.02em}
+.opitem .oi-x.dimx{color:#5c6b58;font-size:10.5px}
+.opitem .oi-d{flex:0 0 40px;font-size:9.5px;color:#5c6b58;font-variant-numeric:tabular-nums}
+.opitem .oi-dir{flex:0 0 30px;font-size:9.5px;color:#3d5a3a}
+.opitem .oi-dir.in{color:#8a5a3a}
+.opitem.wrong{background:rgba(190,120,60,.14)}
+.opitem.sigh{border-bottom:0;padding-top:8px;opacity:.9}
+.opitem.sigh .oi-x{color:#4a5c48;letter-spacing:.3em}
+.opwave{display:none;height:13px;align-items:center;gap:2px;margin-top:4px}
+.opitem.pop{animation:oppop .5s ease both}
+@keyframes oppop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.opitem.playing .opwave{display:flex}
+.opwave i{flex:1;background:#4d6049;height:20%;animation:opw .5s ease-in-out infinite alternate}
+.opwave i:nth-child(2n){animation-delay:.13s}
+.opwave i:nth-child(3n){animation-delay:.27s}
+@keyframes opw{from{height:16%}to{height:100%}}
+.opcount{
+  position:absolute;right:9px;bottom:7px;
+  font-size:10px;letter-spacing:.1em;color:#33472f;opacity:.85;
+}
+.opnote{
+  font-size:10px;color:#5c6b58;letter-spacing:.04em;padding:7px 4px 2px;
+  border-top:1px solid rgba(30,50,32,.2);margin-top:5px;line-height:1.7;
+}
+.opfns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+.opkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.opkey{
+  background:#46464e;border:0;border-radius:7px;color:#cdc9c2;
+  font-family:var(--sans);font-size:13px;padding:12px 0;text-align:center;
+  box-shadow:0 3px 0 #1b1b1f,inset 0 1px 0 rgba(255,255,255,.13);
+  cursor:pointer;transition:transform .12s,box-shadow .12s;
+}
+.opkey.dead{color:#7c7c84;cursor:default}
+.opkey.fn{background:#6b5a3c;color:#f2e8d4;font-size:11px;letter-spacing:.14em}
+.opkey.fn.on{background:#8a7147}
+.opkey:active{transform:translateY(2px);box-shadow:0 1px 0 #1b1b1f}
+.opfoot{
+  margin-top:13px;text-align:center;font-family:var(--sans);font-size:10px;
+  letter-spacing:.14em;color:#4a4a52;
+}
+.v5aside{
+  margin:26px auto 0;max-width:420px;padding-left:16px;border-left:1px solid #232325;
+  font-size:12.5px;line-height:2.4;letter-spacing:.1em;color:#55555a;
+}
+.v5aside b{font-weight:400;color:#8a8780}
+
 /* ---------- 章节：还在 ---------- */
 .chwho{
   font-family:var(--sans);font-size:11px;letter-spacing:.42em;color:#5a5a60;
@@ -2247,6 +2324,87 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
     </div>
   </section>
 
+  <!-- ================= CH5 ================= -->
+  <section class="scene" id="s-ch5">
+    <div class="wrap" style="max-width:560px">
+      <p class="chlabel" style="--d:.3s">卷 五　·　还 在</p>
+      <p class="chtitle" style="--d:.9s">吃 了 没 有</p>
+      <p class="chwho" style="--d:1.4s">外 婆　·　5 / 8</p>
+      <p class="stanza" style="--d:1.8s">乡下。转两趟车。</p>
+      <p class="stanza" style="--d:2.6s">上个月你回去，她拉着你的手，问了一句：</p>
+      <p class="stanza" style="--d:3.5s">饭吃了没有。</p>
+      <p class="stanza" style="--d:4.4s">你说吃了。<br>她说：那就好。</p>
+      <p class="stanza" style="--d:5.4s;color:#a8a5a0;font-size:16px">然后就没有然后了。</p>
+      <p class="stanza" style="--d:6.4s">她这辈子没问过你"你怎么了"。<br>她只问吃没吃。</p>
+      <div class="acts" style="animation-delay:7.6s">
+        <button class="primary" id="ch5Go" onclick="go('voice5')">拿 起</button>
+        <button class="pcgo" onclick="enterPC('ch5')">开 电 脑</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VOICE5 ================= -->
+  <section class="scene" id="s-voice5">
+    <div class="wrap" style="max-width:560px">
+      <div class="opwrap">
+        <div class="oldphone">
+          <div class="opeart"></div>
+          <div class="opscreen">
+            <div class="opstatus"><span id="opClock">19:20</span><span>▮▮▮　86%</span></div>
+            <div class="ophead"><span id="opTitle">语 言 留 言</span><span id="opNum">47</span></div>
+            <div class="oplist" id="opList"></div>
+            <div class="opcount" id="opCounter">已 听 47 遍</div>
+          </div>
+          <div class="opfns">
+            <button class="opkey fn on" id="opBtnVoice">语 音</button>
+            <button class="opkey fn" id="opBtnCall">通 话</button>
+          </div>
+          <div class="opkeys">
+            <span class="opkey dead">1</span><span class="opkey dead">2</span><span class="opkey dead">3</span>
+            <span class="opkey dead">4</span><span class="opkey dead">5</span><span class="opkey dead">6</span>
+            <span class="opkey dead">7</span><span class="opkey dead">8</span><span class="opkey dead">9</span>
+            <span class="opkey dead">*</span><span class="opkey dead">0</span><span class="opkey dead">#</span>
+          </div>
+          <div class="opfoot">她 的 老 人 机</div>
+        </div>
+      </div>
+      <p class="ehint" id="voice5Hint">点一条，听一遍。</p>
+      <p class="enarr" id="voice5Narr"></p>
+      <div class="backrow">
+        <button id="voice5Back">放 回 去</button>
+        <button class="primary hidden" id="voice5Next" onclick="go('ch5end')">翻 过 去</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CH5 END ================= -->
+  <section class="scene" id="s-ch5end">
+    <div class="wrap">
+      <p class="endline" style="--d:.6s">卷 五 · 完</p>
+      <p class="endline" style="--d:1.6s;color:#a8a5a0;font-size:15.5px">四十七条。同一句。</p>
+      <p class="endline" style="--d:2.6s">时长从五秒，缩到两秒。</p>
+      <p class="endline" style="--d:3.8s;color:#c9c5be">通话记录里没有一条是打进来的。<br>有一通打错了，打到陌生人那里。<br>对方没挂。</p>
+      <p class="endline" style="--d:5.2s">她后来说，那是那个月<br>她说话最多的一次。</p>
+      <p class="endline" style="--d:6.4s;color:#6a6864;font-size:14.5px">她把想说的话，换成了一句不会打扰人的问候。<br>连拨错了号，都不敢挂。</p>
+      <div class="titlecard" style="animation-delay:7.8s">
+        <div class="t" style="font-size:26px;letter-spacing:.28em;text-indent:.28em">电 池 涨 价 了</div>
+        <div class="s">卷 六　·　爷 爷　·　6 / 8</div>
+      </div>
+      <div class="still" style="--d:8.6s">
+        <div><b>还 在</b>　·　她 还 在 数</div>
+        <div><b>还 在</b>　·　锅 里 还 有 汤</div>
+        <div><b>还 在</b>　·　下 个 月 还 得 转</div>
+        <div><b>还 在</b>　·　周 三 那 格 空 着</div>
+        <div><b>还 在</b>　·　吃 了 没 有</div>
+      </div>
+      <p class="endline" style="--d:9.8s;color:#6a6864;font-size:13.5px;margin-top:22px">（卷六留着。八句"还在"，你读到第五句了。）</p>
+      <div class="acts" style="justify-content:center;animation-delay:10.6s">
+        <button class="pcgo" onclick="enterPC('ch5end')">再 查 一 遍</button>
+        <button onclick="go('stop')">今 天 到 这 儿</button>
+      </div>
+    </div>
+  </section>
+
   <section class="scene" id="s-stop">
     <div class="wrap" style="max-width:520px">
       <p class="stanza" style="--d:.2s">停在这儿了。</p>
@@ -2338,13 +2496,15 @@ const SCENE_LABEL={
   ch1:'卷一 · 她还在数',ch2:'卷二 · 锅里还有汤',ch3:'卷三 · 下个月还得转',
   ch1end:'卷一 · 完',ch2end:'卷二 · 完',ch3end:'卷三 · 完',
   ch4:'卷四 · 周三那格空着',pill4:'药盒',pass4:'存折',voice4:'一条语音',
-  ch4end:'卷四 · 完'
+  ch4end:'卷四 · 完',
+  ch5:'卷五 · 吃了没有',voice5:'老人机',ch5end:'卷五 · 完'
 };
 const CH_HOME={
   uniform:'ch1',essay:'ch1',score:'ch1',mp3:'ch1',note2:'ch1',
   ledger:'ch2',pill:'ch2',lip:'ch2',wechat:'ch2',
   phone3:'ch3',shoe3:'ch3',card3:'ch3',
-  pill4:'ch4',pass4:'ch4',voice4:'ch4'
+  pill4:'ch4',pass4:'ch4',voice4:'ch4',
+  voice5:'ch5'
 };
 function sceneToResume(s){
   if(!s) return 'door';
@@ -2428,7 +2588,8 @@ const CH1=['uniform','essay','score','mp3','note2'];
 const CH2=['ledger','pill','lip','wechat'];
 const CH3=['phone3','shoe3','card3'];
 const CH4=['pill4','pass4','voice4'];
-const CH_END={ch1:'ch1end',ch2:'ch2end',ch3:'ch3end',ch4:'ch4end'};
+const CH5=['voice5'];
+const CH_END={ch1:'ch1end',ch2:'ch2end',ch3:'ch3end',ch4:'ch4end',ch5:'ch5end'};
 const seenItem={};
 function syncChapter(ch,list,btnId,firstLabel){
   const b=document.getElementById(btnId);
@@ -2458,8 +2619,9 @@ function go(id){
   pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
   current=id;
   document.getElementById('stopBtn').classList.toggle('show',
-    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end'].includes(id));
+    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end'].includes(id));
   if(id!=='voice4'){ snowLevel(0); }
+  if(id!=='voice5'){ dialectLevel(0); }
   if(REPLAY.includes(id)) replay(to);
   if(id==='form' && !formInit){ formInit=true; renderIntro(); }
   if(id==='box'){ refreshBox(); }
@@ -2478,12 +2640,14 @@ function go(id){
   if(id==='pill4'){ initPill4(); }
   if(id==='pass4'){ initPass4(); }
   if(id==='voice4'){ initVoice4(); }
+  if(id==='voice5'){ initVoice5(); }
   if(id==='pc'){ initPC(); }
-  if(CH1.includes(id)||CH2.includes(id)||CH3.includes(id)||CH4.includes(id)) seenItem[id]=true;
+  if(CH1.includes(id)||CH2.includes(id)||CH3.includes(id)||CH4.includes(id)||CH5.includes(id)) seenItem[id]=true;
   if(id==='ch1') syncChapter('ch1',CH1,'ch1Go','拆 开');
   if(id==='ch2') syncChapter('ch2',CH2,'ch2Go','翻 开');
   if(id==='ch3') syncChapter('ch3',CH3,'ch3Go','按 一 下');
   if(id==='ch4') syncChapter('ch4',CH4,'ch4Go','翻 开');
+  if(id==='ch5') syncChapter('ch5',CH5,'ch5Go','拿 起');
   save();
 }
 
@@ -2549,6 +2713,7 @@ document.getElementById('muteBtn').addEventListener('click',()=>{
   muted=!muted;
   document.getElementById('wave').style.opacity=muted?'0.15':'1';
   if(typeof snowTarget==='function'&&snowGain) snowLevel(snowTarget());
+  if(typeof dialectLevel==='function'&&diaGain) dialectLevel(muted?0:0.010);
 });
 
 /* ============ form ============ */
@@ -3821,6 +3986,209 @@ document.getElementById('snowBtn').onclick=function(){
 };
 document.getElementById('voice4Back').onclick=function(){ go('ch4'); };
 
+/* ============ ch5: 老人机 ============ */
+const V5_LIST=(function(){
+  const a=[];
+  for(let i=0;i<47;i++){
+    let sec=5;
+    if(i>=6) sec=4;
+    if(i>=12) sec=3;
+    if(i>=24) sec=2;
+    const day=18-Math.floor(i/3);
+    a.push({n:i+1,sec:sec,dur:'0:0'+sec,date:'11-'+String(day).padStart(2,'0'),txt:'饭吃了没有'});
+  }
+  return a;
+})();
+const V5_CALLS=(function(){
+  const a=[];
+  V5_LIST.forEach(function(m,i){
+    a.push({d:m.date,t:m.dur,wrong:false});
+    if(i===19) a.push({d:m.date,t:'3:00',wrong:true});
+  });
+  return a;
+})();
+let v5Page='voice',v5Spread=false,v5Heard={},v5Play=47,v5Unlocked=false,v5Timers=[];
+function v5Render(pop){
+  const list=document.getElementById('opList');
+  list.innerHTML='';
+  if(v5Page==='voice'){
+    document.getElementById('opTitle').textContent='语 言 留 言';
+    document.getElementById('opNum').textContent='48';
+    const show=v5Spread?V5_LIST:V5_LIST.slice(0,3);
+    show.forEach(function(m,k){
+      const d=document.createElement('div');
+      d.className='opitem'+(pop&&k>=3?' pop':'');
+      if(pop&&k>=3) d.style.animationDelay=((k-3)*24)+'ms';
+      d.dataset.i=m.n-1;
+      let w=''; for(let j=0;j<11;j++) w+='<i></i>';
+      d.innerHTML='<span class="oi-n">'+String(m.n).padStart(2,'0')+'</span>'+
+        '<span class="oi-t">'+m.dur+'</span>'+
+        '<span class="oi-x">'+m.txt+'</span>'+
+        '<span class="opwave">'+w+'</span>';
+      list.appendChild(d);
+    });
+    if(v5Spread){
+      const s=document.createElement('div');
+      s.className='opitem sigh'+(pop?' pop':'');
+      if(pop) s.style.animationDelay='1080ms';
+      s.dataset.i='48';
+      s.innerHTML='<span class="oi-n">48</span><span class="oi-t">0:03</span><span class="oi-x">▓▓▓</span>';
+      list.appendChild(s);
+    }
+    document.getElementById('opCounter').style.display='';
+    document.getElementById('opCounter').textContent='已 听 '+v5Play+' 遍';
+  }else{
+    document.getElementById('opTitle').textContent='通 话 记 录';
+    document.getElementById('opNum').textContent=String(V5_CALLS.length);
+    V5_CALLS.forEach(function(m,k){
+      const d=document.createElement('div');
+      d.className='opitem'+(m.wrong?' wrong':'');
+      d.dataset.c=k;
+      d.innerHTML='<span class="oi-d">'+m.d+'</span>'+
+        '<span class="oi-dir">呼出</span>'+
+        '<span class="oi-t">'+m.t+'</span>'+
+        (m.wrong?'<span class="oi-x dimx">陌生号码</span>':'');
+      list.appendChild(d);
+    });
+    const n=document.createElement('div');
+    n.className='opnote';
+    n.textContent='（没有一条呼入。）';
+    list.appendChild(n);
+    document.getElementById('opCounter').style.display='none';
+  }
+}
+function v5UnlockNext(){
+  if(v5Unlocked) return;
+  v5Unlocked=true;
+  document.getElementById('voice5Next').classList.remove('hidden');
+}
+function v5Tap(el){
+  if(el.dataset.i==='48'){ v5Sigh(el); return; }
+  if(el.dataset.c!==undefined){ v5Call(el); return; }
+  const idx=parseInt(el.dataset.i,10);
+  v5Heard[idx]=true;
+  v5Play++;
+  document.getElementById('opCounter').textContent='已 听 '+v5Play+' 遍';
+  dialectStart();
+  dialectLevel(muted?0:0.010);
+  const old=document.querySelectorAll('#opList .opitem.playing');
+  for(let i=0;i<old.length;i++) old[i].classList.remove('playing');
+  el.classList.add('playing');
+  v5Timers.push(setTimeout(function(){ el.classList.remove('playing'); },2400));
+  v5UnlockNext();
+  const narr=document.getElementById('voice5Narr');
+  let sec='五秒';
+  if(idx>=6) sec='四秒';
+  if(idx>=12) sec='三秒';
+  if(idx>=24) sec='两秒';
+  narr.innerHTML='「饭吃了没有。」<br>五个字。'+sec+'。<br>'+
+    (idx>=24?'<br><span style="color:#c9c5be">同一句话。没人回，她就说得越来越短。</span>'
+           :'<span style="color:#6a6864;font-size:15px">她只会说这一句。</span>');
+  if(Object.keys(v5Heard).length>=3&&!v5Spread){
+    v5Spread=true;
+    v5Timers.push(setTimeout(function(){ v5Render(true); },420));
+  }
+}
+function v5Call(el){
+  const m=V5_CALLS[parseInt(el.dataset.c,10)];
+  v5UnlockNext();
+  const narr=document.getElementById('voice5Narr');
+  if(m.wrong){
+    narr.innerHTML='<span style="color:#c9c5be">'+m.d+'　呼出　3:00　陌生号码</span><br><br>'+
+      '<span style="color:#c9c5be">她拨错了。她跟一个陌生人说了三分钟。<br>对方没挂。</span><br><br>'+
+      '<span style="color:#6a6864;font-size:15px">她后来说，那是那个月她说话最多的一次。</span>';
+  }else{
+    narr.innerHTML='<span style="color:#c9c5be">'+m.d+'　呼出　'+m.t+'</span><br><br>'+
+      '<span style="color:#6a6864;font-size:15px">四十八通。全是呼出。<br>没有一条是打进来的。</span>';
+  }
+}
+function v5Sigh(el){
+  v5UnlockNext();
+  el.classList.add('playing');
+  sigh();
+  v5Timers.push(setTimeout(function(){ el.classList.remove('playing'); },2600));
+  document.getElementById('voice5Narr').innerHTML='第 48 条。三秒。<br>'+
+    '<span style="font-family:var(--kai);font-size:26px;color:#c9c5be">哎——</span><br><br>'+
+    '<span style="color:#6a6864;font-size:15px">没有别的话了。</span>';
+}
+function sigh(){
+  const a=ensureAudio(); if(!a||muted) return;
+  const t=a.currentTime;
+  const len=Math.floor(a.sampleRate);
+  const buf=a.createBuffer(1,len,a.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const src=a.createBufferSource(); src.buffer=buf;
+  const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=2.1;
+  f.frequency.setValueAtTime(760,t);
+  f.frequency.exponentialRampToValueAtTime(250,t+0.78);
+  const g=a.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.10,t+0.07);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.86);
+  src.connect(f); f.connect(g); g.connect(a.destination);
+  src.start(t); src.stop(t+0.95);
+}
+let diaCtx=null,diaGain=null;
+function dialectStart(){
+  if(diaCtx) return;
+  try{
+    diaCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const len=Math.floor(diaCtx.sampleRate*3);
+    const buf=diaCtx.createBuffer(1,len,diaCtx.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    const src=diaCtx.createBufferSource(); src.buffer=buf; src.loop=true;
+    const f=diaCtx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=520; f.Q.value=3.4;
+    diaGain=diaCtx.createGain(); diaGain.gain.value=0.010;
+    const lfo=diaCtx.createOscillator(); lfo.frequency.value=3.2;
+    const lg=diaCtx.createGain(); lg.gain.value=0.005;
+    lfo.connect(lg); lg.connect(diaGain.gain);
+    src.connect(f); f.connect(diaGain); diaGain.connect(diaCtx.destination);
+    src.start(); lfo.start();
+    if(diaCtx.state==='suspended') diaCtx.resume();
+  }catch(e){ diaCtx=null; diaGain=null; }
+}
+function dialectLevel(v){
+  if(!diaGain) return;
+  const t=diaCtx.currentTime;
+  diaGain.gain.cancelScheduledValues(t);
+  diaGain.gain.setValueAtTime(diaGain.gain.value,t);
+  diaGain.gain.linearRampToValueAtTime(v,t+.5);
+}
+function initVoice5(){
+  v5Timers.forEach(function(t){ clearTimeout(t); }); v5Timers=[];
+  v5Page='voice'; v5Spread=false; v5Heard={}; v5Play=47; v5Unlocked=false;
+  document.getElementById('opBtnVoice').classList.add('on');
+  document.getElementById('opBtnCall').classList.remove('on');
+  document.getElementById('voice5Narr').innerHTML='';
+  document.getElementById('voice5Hint').textContent='点一条，听一遍。';
+  document.getElementById('voice5Next').classList.add('hidden');
+  v5Render(false);
+}
+document.getElementById('opList').addEventListener('click',function(e){
+  const it=e.target.closest?e.target.closest('.opitem'):null;
+  if(it) v5Tap(it);
+});
+document.getElementById('opBtnVoice').onclick=function(){
+  v5Page='voice';
+  this.classList.add('on');
+  document.getElementById('opBtnCall').classList.remove('on');
+  v5Render(false);
+  document.getElementById('voice5Hint').textContent='点一条，听一遍。';
+};
+document.getElementById('opBtnCall').onclick=function(){
+  v5Page='call';
+  this.classList.add('on');
+  document.getElementById('opBtnVoice').classList.remove('on');
+  v5Render(false);
+  document.getElementById('voice5Hint').textContent='四十八通。';
+  document.getElementById('voice5Narr').innerHTML=
+    '<span style="color:#6a6864;font-size:15px">全是呼出。<br>没有一条是打进来的。</span>';
+  v5UnlockNext();
+};
+document.getElementById('voice5Back').onclick=function(){ go('ch5'); };
+
 /* ============ 你的电脑 ============ */
 const PC_TREE=[
   {dir:'桌面',files:['README.txt']},
@@ -3866,8 +4234,14 @@ const PC_TAIL_G='<span class="dim">11-19 15:58 之 后</span>\n\n'+
   '名字是「奶 奶」。\n'+
   '里面是空的。\n\n'+
   '<span class="dim">你在它上面停了四十秒，\n然后把它关上了。</span>';
+const PC_TAIL_G2='<span class="dim">11-19 15:58 之 后</span>\n\n'+
+  '「奶 奶」那个文件夹，你又打开过一次。\n'+
+  '然后建了一个新的。\n'+
+  '名字是「外 婆」。\n\n'+
+  '<span class="dim">也是空的。</span>\n\n'+
+  '<span class="dim">你始终没往里放东西。</span>';
 const CLUE4=['readme','fft','stat','grep'];
-const PC_BACK={end:'ch1',ch1:'ch1',ch2:'ch2',ch3:'ch3',ch1end:'ch2',ch2end:'ch3',ch3end:'ch3end',ch4:'ch4',ch4end:'ch4end'};
+const PC_BACK={end:'ch1',ch1:'ch1',ch2:'ch2',ch3:'ch3',ch1end:'ch2',ch2end:'ch3',ch3end:'ch3end',ch4:'ch4',ch4end:'ch4end',ch5:'ch5',ch5end:'ch5end'};
 function clueCount(){ return CLUE4.filter(k=>pcClues.includes(k)).length; }
 function refreshClue(){
   const n=clueCount();
@@ -3979,7 +4353,7 @@ function initPC(){
     lock.style.display='none'; main.classList.add('on');
     renderPCTree(); refreshClue();
     if(!document.getElementById('pcOut').childNodes.length) pcPrint(PC_WELCOME);
-    if(pcTail&&!pcTailed[pcTail]){ pcTailed[pcTail]=true; pcPrint(PC_TAIL_G); }
+    if(pcTail&&!pcTailed[pcTail]){ pcTailed[pcTail]=true; pcPrint(pcTail==='g'?PC_TAIL_G:PC_TAIL_G2); }
   }else{
     lock.style.display='flex'; main.classList.remove('on');
     document.getElementById('pcPass').value='';
@@ -3989,7 +4363,7 @@ function initPC(){
 }
 function enterPC(from){
   pcReturn=PC_BACK[from]||'ch1';
-  pcTail=(from==='ch4'||from==='ch4end')?'g':'';
+  pcTail=(from==='ch4'||from==='ch4end')?'g':((from==='ch5'||from==='ch5end')?'g2':'');
   go('pc');
 }
 function leavePC(){ go(pcReturn); }
@@ -4026,8 +4400,8 @@ document.addEventListener('keydown',e=>{
   else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
   else if(h==='result'){ go('form'); setTimeout(showResult,80); }
   else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
-  else if(['pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end'].includes(h)){
-    if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)||CH4.includes(h)) seenItem[h]=true;
+  else if(['pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end'].includes(h)){
+    if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)||CH4.includes(h)||CH5.includes(h)) seenItem[h]=true;
     go(h);
     if(h==='note') setTimeout(initNote,80);
     if(h==='phone') setTimeout(resetPhone,80);
@@ -4047,6 +4421,7 @@ document.addEventListener('keydown',e=>{
     if(h==='pill4') setTimeout(initPill4,80);
     if(h==='pass4') setTimeout(initPass4,80);
     if(h==='voice4') setTimeout(initVoice4,80);
+    if(h==='voice5') setTimeout(initVoice5,80);
   }
   else if(['lock','album','photo'].includes(h)){
     go('phone');
