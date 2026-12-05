@@ -869,6 +869,174 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   .phone{width:236px;height:480px}
 }
 
+/* ---------- ch4: 药盒 · 存折 · 语音 ---------- */
+.p4lead{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.18em;color:#5a5a60;
+  text-align:center;margin-bottom:22px;animation:rise .9s ease both;animation-delay:var(--d,0s);
+}
+.p4stage{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.p4stage.col{flex-direction:column;align-items:center;gap:22px}
+.p4box{
+  position:relative;width:min(452px,92vw);
+  background:linear-gradient(158deg,#e7e2d7,#cfc9bd);
+  padding:15px 15px 14px;transform:rotate(-1.1deg);
+  box-shadow:0 30px 70px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.42);
+}
+.p4boxhead{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--sans);font-size:9px;letter-spacing:.16em;color:#7a7264;
+  padding-bottom:9px;margin-bottom:11px;border-bottom:1px solid rgba(0,0,0,.14);
+}
+.p4grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.p4cell{
+  position:relative;height:80px;border-radius:2px;cursor:pointer;
+  background:linear-gradient(176deg,#f3efe6,#dcd6cb);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.09),inset 0 -7px 11px rgba(120,108,86,.1);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:6px 2px 7px;transition:transform .3s,box-shadow .3s;
+}
+.p4cell:hover{transform:translateY(-3px)}
+.p4cell.seen{box-shadow:inset 0 0 0 1.5px rgba(163,58,48,.55),inset 0 -7px 11px rgba(120,108,86,.08)}
+.p4cell .wd{font-family:var(--sans);font-size:8px;letter-spacing:.02em;color:#8a8274}
+.p4cell .pills{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:center;flex:1}
+.p4pill{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.p4pill.w{background:#f4f0e6}
+.p4pill.y{background:#d9b45b}
+.p4foot{
+  margin-top:11px;padding-top:9px;border-top:1px solid rgba(0,0,0,.12);
+  font-family:var(--sans);font-size:9px;letter-spacing:.1em;color:#7a7264;
+  cursor:pointer;transition:color .3s;
+}
+.p4foot:hover{color:#241d14}
+.p4foot.on{color:#a33a30}
+.p4bottle{
+  display:flex;align-items:flex-end;gap:9px;
+  margin-top:13px;padding-top:11px;border-top:1px solid rgba(0,0,0,.12);
+  cursor:pointer;transition:transform .4s;
+}
+.p4bottle:hover{transform:translateY(-3px)}
+.p4bottle .btl{
+  width:26px;height:44px;border-radius:3px 3px 4px 4px;
+  background:linear-gradient(100deg,#7a4a1e,#4e2c11 62%,#8a5526);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.3),0 6px 14px rgba(0,0,0,.5);
+  position:relative;
+}
+.p4bottle .btl::before{
+  content:'';position:absolute;left:4px;right:4px;top:5px;height:11px;
+  background:rgba(240,232,214,.82);border-radius:1px;
+}
+.p4bottle .blab{
+  font-family:var(--sans);font-size:8px;line-height:1.7;letter-spacing:.02em;color:#6b655a;
+  flex:1;text-align:left;
+}
+.p4tag{
+  margin-top:26px;background:#f4f0e6;color:#2f2b24;
+  padding:18px 20px 16px;min-height:106px;
+  box-shadow:0 20px 48px rgba(0,0,0,.62);
+  transform:rotate(.5deg);
+}
+.p4tag .ph{font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:#8a8274}
+.p4tag .big{font-family:var(--kai);color:#241d14;margin-top:10px;line-height:1.3}
+.p4tag .nm{font-family:var(--sans);font-size:11px;color:#5a5346;margin-top:9px;letter-spacing:.05em;line-height:1.7}
+.p4tag .nm b{font-weight:400;color:#a33a30}
+.p4stripttl{
+  margin-top:22px;font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;color:#5a5a60;
+  text-align:center;
+}
+.p4strip{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px;min-height:70px;justify-content:center}
+.p4strip .s{
+  background:#efeade;border:1px solid rgba(0,0,0,.08);padding:5px 7px 6px;
+  font-family:var(--kai);color:#2f2b24;line-height:1.2;text-align:center;
+  box-shadow:0 5px 14px rgba(0,0,0,.3);
+}
+.p4strip .s .d{font-family:var(--sans);font-size:7.5px;color:#8a8274;display:block;margin-bottom:3px;letter-spacing:.04em}
+.p4leaf{
+  margin-top:22px;background:#f0ece2;color:#33302a;
+  padding:20px 22px 18px;font-size:11.5px;line-height:1.9;
+  box-shadow:0 20px 44px rgba(0,0,0,.66);
+  transform:rotate(-.7deg);width:min(320px,88vw);margin-left:auto;margin-right:auto;
+}
+.p4leaf .it{font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:#6b655a;margin-bottom:10px}
+.p4leaf .lr{display:flex;gap:12px;border-bottom:1px dotted rgba(0,0,0,.15);padding:4px 0}
+.p4leaf .lr .k{flex:0 0 58px;color:#6b655a;font-family:var(--sans);font-size:10.5px;letter-spacing:.08em}
+.p4leaf .lr .v{flex:1}
+.p4leaf .warn{margin-top:10px;color:#a33a30;font-size:11.5px}
+.p4leaf .dim2{color:#8a8377;font-size:10.5px;margin-top:6px}
+
+/* ---------- ch4: 存折 ---------- */
+.p4pass{
+  position:relative;background:linear-gradient(178deg,#f3eddf,#e5ddca);
+  color:#241d14;padding:22px 24px 20px;transform:rotate(.7deg);
+  box-shadow:0 30px 70px rgba(0,0,0,.78),inset 0 0 0 1px rgba(255,255,255,.4);
+  width:min(400px,88vw);
+}
+.p4pass .pphead{font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:#6b655a;text-align:center;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.18)}
+.p4pass .ppname{font-family:var(--sans);font-size:12px;color:#3a332a;margin:11px 0 3px;letter-spacing:.08em}
+.p4pass .ppno{font-family:var(--sans);font-size:10px;color:#7a7264;letter-spacing:.1em;margin-bottom:9px}
+.p4row{
+  display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted rgba(0,0,0,.16);
+  padding:7px 0;font-family:var(--sans);font-size:11.5px;color:#3a332a;
+}
+.p4row .d{color:#6b655a;letter-spacing:.04em}
+.p4row .t{color:#241d14;font-variant-numeric:tabular-nums}
+.p4row .t.out{color:#a33a30}
+.p4row.last{background:rgba(163,58,48,.09)}
+.p4row .more{font-family:var(--sans);font-size:10px;color:#9a927f;letter-spacing:.14em}
+.p4phint{font-family:var(--sans);font-size:10px;color:#8a8274;letter-spacing:.14em;text-align:center;margin-top:13px;cursor:pointer;transition:color .3s}
+.p4phint:hover{color:#241d14}
+.redpack{
+  width:min(176px,62vw);padding:16px 12px 14px;
+  background:linear-gradient(150deg,#b8332c,#8c211c);
+  box-shadow:0 24px 52px rgba(0,0,0,.72),inset 0 0 0 1px rgba(255,255,255,.12);
+  transform:rotate(-2.4deg);cursor:pointer;position:relative;
+  transition:transform .5s cubic-bezier(.2,.8,.3,1);
+}
+.redpack.open{transform:rotate(1.6deg) translateY(-4px)}
+.redpack .rpwrap{
+  border:1px solid rgba(240,228,205,.34);padding:22px 8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.redpack .pen{
+  font-family:var(--kai);font-size:26px;letter-spacing:.1em;color:#f3e9d6;
+  opacity:0;transition:opacity 1s;transform:rotate(-2deg);text-align:center;
+}
+.redpack.open .pen{opacity:.94}
+.redpack .rpnote{
+  font-family:var(--sans);font-size:9px;letter-spacing:.12em;color:rgba(255,238,220,.72);
+  text-align:center;margin-top:11px;opacity:0;transition:opacity .8s;
+}
+.redpack.open .rpnote{opacity:1;transition-delay:.5s}
+
+/* ---------- ch4: 语音 ---------- */
+.v4head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:#5a5a60}
+.v4bar{
+  display:flex;align-items:center;gap:15px;
+  background:#15151a;border:1px solid #2b2b33;border-radius:11px;
+  padding:16px 18px;cursor:pointer;
+  box-shadow:0 24px 56px rgba(0,0,0,.6);
+}
+.v4bar .play{
+  width:40px;height:40px;border-radius:50%;flex:0 0 auto;
+  border:1px solid #3c3c45;color:#c9c5be;font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s,border-color .3s;
+}
+.v4bar.playing .play{background:#2a2a32;border-color:#55555f}
+.v4wave{flex:1;height:36px;display:flex;align-items:center;gap:2px}
+.v4wave i{flex:1;background:#33333c;border-radius:1px;transition:background .45s}
+.v4bar.playing .v4wave i.on{background:#8e8b84}
+.v4bar .vdur{font-family:var(--sans);font-size:11px;color:#7a7a82;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.v4subs{margin-top:26px;min-height:216px}
+.v4sub{font-family:var(--kai);font-size:19px;line-height:1.9;color:#e0dbd2;opacity:0;animation:v4in .9s ease both}
+.v4sub.stage{font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:#6d6d75;line-height:2}
+@keyframes v4in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.snowbtn{
+  font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:#5a5a62;
+  background:none;border:1px solid #2a2a30;border-radius:2px;padding:6px 11px;
+  cursor:pointer;margin:16px auto 0;display:block;transition:color .3s,border-color .3s;
+}
+.snowbtn:hover{color:#8a8780;border-color:#3a3a42}
+
 /* ---------- 章节：还在 ---------- */
 .chwho{
   font-family:var(--sans);font-size:11px;letter-spacing:.42em;color:#5a5a60;
@@ -1955,6 +2123,130 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
     </div>
   </section>
 
+  <!-- ================= CH4 ================= -->
+  <section class="scene" id="s-ch4">
+    <div class="wrap" style="max-width:560px">
+      <p class="chlabel" style="--d:.3s">卷 四　·　还 在</p>
+      <p class="chtitle" style="--d:.9s">周 三 那 格 空 着</p>
+      <p class="chwho" style="--d:1.4s">奶 奶　·　4 / 8</p>
+      <p class="stanza" style="--d:1.8s">县城。两小时车程。</p>
+      <p class="stanza" style="--d:2.6s">上个月你回去，给她买了个分格的药盒。七天的那种，周日晚上塞好。</p>
+      <p class="stanza" style="--d:3.5s">她一个人住。电视整天开着。</p>
+      <p class="stanza" style="--d:4.4s;color:#a8a5a0;font-size:16px">你记得上个月十四号，你给她打过一个电话。<br>你记得她说：吃了，都吃了。</p>
+      <p class="stanza" style="--d:5.5s">先看药盒。</p>
+      <div class="acts" style="animation-delay:6.4s">
+        <button class="primary" id="ch4Go" onclick="go('pill4')">翻 开</button>
+        <button class="pcgo" onclick="enterPC('ch4')">开 电 脑</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PILL4 ================= -->
+  <section class="scene" id="s-pill4">
+    <div class="wrap" style="max-width:560px">
+      <p class="p4lead" style="--d:.3s">七 天 分 格　·　周 日 晚 上 装 好</p>
+      <div class="p4stage">
+        <div class="p4box" id="p4Box">
+          <div class="p4boxhead"><span>奶 奶 的 药</span><span>华 法 林　·　每 日 一 片</span></div>
+          <div class="p4grid" id="p4Grid"></div>
+          <div class="p4foot" id="p4Foot">盒 盖 内 侧 贴 着 一 张 药 房 的 条 子</div>
+          <div class="p4bottle" id="p4Bottle">
+            <div class="btl"></div>
+            <div class="blab">阿 司 匹 林　肠 溶 片<br>每 日 一 片　·　睡 前</div>
+          </div>
+        </div>
+      </div>
+      <div class="p4tag" id="p4Tag"><div class="ph">点 一 格 看 标 签</div></div>
+      <div class="p4stripttl">已 展 开 的 标 签　·　按 你 翻 的 顺 序</div>
+      <div class="p4strip" id="p4Strip"></div>
+      <div id="p4LeafWrap"></div>
+      <p class="ehint" id="pill4Hint">七格。每格上面贴着她写的标签。</p>
+      <p class="enarr" id="pill4Narr"></p>
+      <div class="backrow">
+        <button id="pill4Back">放 回 去</button>
+        <button class="primary hidden" id="pill4Next" onclick="go('pass4')">还 有 一 样</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PASS4 ================= -->
+  <section class="scene" id="s-pass4">
+    <div class="wrap" style="max-width:540px">
+      <div class="p4stage col">
+        <div class="p4pass" id="p4Pass">
+          <div class="pphead">储 蓄 存 折</div>
+          <div class="ppname">户 名　：　李 凤 兰</div>
+          <div class="ppno">账 号　：　62 **** **** 0471</div>
+          <div class="p4row"><span class="d">2021.04.09</span><span class="t">存　5,000.00</span></div>
+          <div class="p4row"><span class="d">2022.09.15</span><span class="t">存　6,000.00</span></div>
+          <div class="p4row"><span class="d">2024.03.22</span><span class="t">存　8,000.00</span></div>
+          <div class="p4row last" id="p4Last"><span class="d">2024.11.17</span><span class="t out">取　200.00</span></div>
+          <div class="p4phint" id="p4PHint">点 最 后 一 笔</div>
+        </div>
+        <div class="redpack" id="redPack">
+          <div class="rpwrap"><div class="pen">给 小 的</div></div>
+          <div class="rpnote">红 纸 包 着　·　铅 笔 字</div>
+        </div>
+      </div>
+      <p class="ehint" id="pass4Hint">枕头底下压着一个红纸包。存折也在那儿。</p>
+      <p class="enarr" id="pass4Narr"></p>
+      <div class="backrow">
+        <button id="pass4Back">放 回 去</button>
+        <button class="primary hidden" id="pass4Next" onclick="go('voice4')">还 有 一 样</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VOICE4 ================= -->
+  <section class="scene" id="s-voice4">
+    <div class="wrap" style="max-width:560px">
+      <div class="v4head">
+        <span>语 音　·　奶 奶　·　11 月 18 日</span>
+        <span id="v4Count">0 / 16</span>
+      </div>
+      <div class="v4bar" id="v4Bar">
+        <div class="play" id="v4Play">▶</div>
+        <div class="v4wave" id="v4Wave"></div>
+        <div class="vdur" id="v4Dur">0:00</div>
+      </div>
+      <button class="snowbtn" id="snowBtn">雪 花 声　·　开</button>
+      <p class="ehint" id="voice4Hint">点一下开始。</p>
+      <div class="v4subs" id="v4Subs"></div>
+      <p class="enarr" id="voice4Narr"></p>
+      <div class="backrow">
+        <button id="voice4Back">放 回 去</button>
+        <button class="primary hidden" id="voice4Next" onclick="go('ch4end')">合 上</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CH4 END ================= -->
+  <section class="scene" id="s-ch4end">
+    <div class="wrap">
+      <p class="endline" style="--d:.6s">卷 四 · 完</p>
+      <p class="endline" style="--d:1.6s;color:#a8a5a0;font-size:15.5px">药盒、存折、一条语音。</p>
+      <p class="endline" style="--d:2.6s">三样东西，没有一样是告别。</p>
+      <p class="endline" style="--d:3.8s;color:#c9c5be">周日那格是满的。<br>红纸包着两百块，写着"给小的"。<br>最后一句是"回来再说"。</p>
+      <p class="endline" style="--d:5.4s">你把它们排在一起，<br>排成了一件你不敢想的事。</p>
+      <p class="endline" style="--d:6.4s;color:#6a6864;font-size:14.5px">—— 先别想这个。</p>
+      <div class="titlecard" style="animation-delay:7.4s">
+        <div class="t" style="font-size:26px;letter-spacing:.28em;text-indent:.28em">吃 了 没 有</div>
+        <div class="s">卷 五　·　外 婆　·　5 / 8</div>
+      </div>
+      <div class="still" style="--d:8.2s">
+        <div><b>还 在</b>　·　她 还 在 数</div>
+        <div><b>还 在</b>　·　锅 里 还 有 汤</div>
+        <div><b>还 在</b>　·　下 个 月 还 得 转</div>
+        <div><b>还 在</b>　·　周 三 那 格 空 着</div>
+      </div>
+      <p class="endline" style="--d:9.4s;color:#6a6864;font-size:13.5px;margin-top:22px">（卷五留着。八句"还在"，你读到第四句了。）</p>
+      <div class="acts" style="justify-content:center;animation-delay:10.2s">
+        <button class="pcgo" onclick="enterPC('ch4end')">再 查 一 遍</button>
+        <button onclick="go('stop')">今 天 到 这 儿</button>
+      </div>
+    </div>
+  </section>
+
   <section class="scene" id="s-stop">
     <div class="wrap" style="max-width:520px">
       <p class="stanza" style="--d:.2s">停在这儿了。</p>
@@ -2044,12 +2336,15 @@ const SCENE_LABEL={
   box:'鞋盒',note:'便利贴',phone:'旧手机',key:'黄铜钥匙',end:'序章 · 完',
   pc:'你的电脑',stop:'停下来的地方',
   ch1:'卷一 · 她还在数',ch2:'卷二 · 锅里还有汤',ch3:'卷三 · 下个月还得转',
-  ch1end:'卷一 · 完',ch2end:'卷二 · 完',ch3end:'卷三 · 完'
+  ch1end:'卷一 · 完',ch2end:'卷二 · 完',ch3end:'卷三 · 完',
+  ch4:'卷四 · 周三那格空着',pill4:'药盒',pass4:'存折',voice4:'一条语音',
+  ch4end:'卷四 · 完'
 };
 const CH_HOME={
   uniform:'ch1',essay:'ch1',score:'ch1',mp3:'ch1',note2:'ch1',
   ledger:'ch2',pill:'ch2',lip:'ch2',wechat:'ch2',
-  phone3:'ch3',shoe3:'ch3',card3:'ch3'
+  phone3:'ch3',shoe3:'ch3',card3:'ch3',
+  pill4:'ch4',pass4:'ch4',voice4:'ch4'
 };
 function sceneToResume(s){
   if(!s) return 'door';
@@ -2132,7 +2427,8 @@ function resumeSave(){
 const CH1=['uniform','essay','score','mp3','note2'];
 const CH2=['ledger','pill','lip','wechat'];
 const CH3=['phone3','shoe3','card3'];
-const CH_END={ch1:'ch1end',ch2:'ch2end',ch3:'ch3end'};
+const CH4=['pill4','pass4','voice4'];
+const CH_END={ch1:'ch1end',ch2:'ch2end',ch3:'ch3end',ch4:'ch4end'};
 const seenItem={};
 function syncChapter(ch,list,btnId,firstLabel){
   const b=document.getElementById(btnId);
@@ -2162,7 +2458,8 @@ function go(id){
   pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
   current=id;
   document.getElementById('stopBtn').classList.toggle('show',
-    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end'].includes(id));
+    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end'].includes(id));
+  if(id!=='voice4'){ snowLevel(0); }
   if(REPLAY.includes(id)) replay(to);
   if(id==='form' && !formInit){ formInit=true; renderIntro(); }
   if(id==='box'){ refreshBox(); }
@@ -2178,11 +2475,15 @@ function go(id){
   if(id==='phone3'){ initPhone3(); }
   if(id==='shoe3'){ initShoe3(); }
   if(id==='card3'){ initCard3(); }
+  if(id==='pill4'){ initPill4(); }
+  if(id==='pass4'){ initPass4(); }
+  if(id==='voice4'){ initVoice4(); }
   if(id==='pc'){ initPC(); }
-  if(CH1.includes(id)||CH2.includes(id)||CH3.includes(id)) seenItem[id]=true;
+  if(CH1.includes(id)||CH2.includes(id)||CH3.includes(id)||CH4.includes(id)) seenItem[id]=true;
   if(id==='ch1') syncChapter('ch1',CH1,'ch1Go','拆 开');
   if(id==='ch2') syncChapter('ch2',CH2,'ch2Go','翻 开');
   if(id==='ch3') syncChapter('ch3',CH3,'ch3Go','按 一 下');
+  if(id==='ch4') syncChapter('ch4',CH4,'ch4Go','翻 开');
   save();
 }
 
@@ -2247,6 +2548,7 @@ function ding(){
 document.getElementById('muteBtn').addEventListener('click',()=>{
   muted=!muted;
   document.getElementById('wave').style.opacity=muted?'0.15':'1';
+  if(typeof snowTarget==='function'&&snowGain) snowLevel(snowTarget());
 });
 
 /* ============ form ============ */
@@ -3214,6 +3516,311 @@ document.getElementById('receipts').addEventListener('click',advanceCard);
 document.getElementById('blankRc').addEventListener('click',e=>{ e.stopPropagation(); advanceCard(); });
 document.getElementById('cardBack').onclick=()=>go('ch3');
 
+/* ============ ch4: 药盒 ============ */
+const P4_DAYS=['周一','周二','周三','周四','周五','周六','周日'];
+const P4_PILLS=[['w'],['w'],[],['w','w'],['w'],['w'],['w']];
+const P4_A='标签的字，一周比一周大。<br>她不是写大了。<br>她看不清近的。<br><br>'+
+  '<span style="color:#6a6864;font-size:15px">老花眼先丢近的，看远处反而清楚。<br>'+
+  '标签贴在盒子上，是近的。<br>她得写大一点，才看得见。</span><br><br>'+
+  '所以她认错了格子。<br>所以她漏了周三。<br>所以她周四吃了两片。<br><br>'+
+  '<span style="color:#c9c5be">一个原因。</span>';
+const P4_B=P4_A+'<br><br>周日那格是满的。<br>药片不会自己跳进格子里。<br><br>'+
+  '<span style="color:#c9c5be">她放到了周日。</span>';
+let p4Seen={},p4LeafOpen=false,p4BottleSeen=false,p4Done=false,p4Timers=[];
+function p4RenderGrid(){
+  const g=document.getElementById('p4Grid');
+  g.innerHTML='';
+  for(let i=0;i<7;i++){
+    const c=document.createElement('div');
+    c.className='p4cell'; c.id='p4c'+i;
+    let pills='';
+    (P4_PILLS[i]||[]).forEach(function(k){ pills+='<span class="p4pill '+k+'"></span>'; });
+    c.innerHTML='<span class="wd">'+P4_DAYS[i]+'</span><span class="pills">'+pills+'</span>';
+    c.onclick=function(){ p4Tap(i); };
+    g.appendChild(c);
+  }
+}
+function p4Tap(i){
+  const tag=document.getElementById('p4Tag');
+  const narr=document.getElementById('pill4Narr');
+  const hint=document.getElementById('pill4Hint');
+  const fs=14+i*3;
+  tag.innerHTML='<div class="ph">'+P4_DAYS[i]+'　·　标 签</div>'+
+    '<div class="big" style="font-size:'+fs+'px">华法林片</div>'+
+    '<div class="nm">每天一片，早餐后</div>'+
+    (i===2?'<div class="nm" style="color:#8a8274">格子是空的。标签贴着，药没了。</div>':'')+
+    (i===3?'<div class="nm" style="color:#8a8274">格子里有两片。</div>':'');
+  document.getElementById('p4c'+i).classList.add('seen');
+  if(!p4Seen[i]){
+    p4Seen[i]=true;
+    const d=document.createElement('div');
+    d.className='s';
+    d.style.fontSize=(10+i*2.6).toFixed(1)+'px';
+    d.innerHTML='<span class="d">'+P4_DAYS[i]+'</span>华法林片';
+    document.getElementById('p4Strip').appendChild(d);
+  }
+  if(p4Done) return;
+  if(i===2){
+    narr.innerHTML='周三那格是空的。<br><span style="color:#6a6864;font-size:15px">标签贴着。药没了。</span>';
+    hint.textContent='你记得她每天吃。';
+  }else if(i===3){
+    narr.innerHTML='周四那格有两片。<br><span style="color:#6a6864;font-size:15px">漏一天，第二天吃双份。</span>';
+    hint.textContent='她自己调了剂量。';
+  }else if(i===6){
+    narr.innerHTML='周日那格是满的。<br><span style="color:#6a6864;font-size:15px">整整一周，只有周三空着。</span>';
+    hint.textContent='这个盒子是上周日晚上装的。';
+  }else{
+    narr.innerHTML='这一格是满的。<br><span style="color:#6a6864;font-size:15px">标签上写着：华法林片，每天一片。</span>';
+    hint.textContent='把几张标签摆在一起看看。';
+  }
+  p4Check();
+}
+function p4Check(){
+  const n=Object.keys(p4Seen).length;
+  const hint=document.getElementById('pill4Hint');
+  if(n>=3&&!p4LeafOpen){ hint.textContent='盒盖内侧那张条子，你还没看。'; }
+  if(n>=3&&p4LeafOpen&&!p4BottleSeen){ hint.textContent='盒子里还倒着一个棕色瓶子。'; }
+  if(n>=3&&p4LeafOpen&&p4BottleSeen&&!p4Done){
+    p4Done=true;
+    const narr=document.getElementById('pill4Narr');
+    document.getElementById('pill4Hint').textContent='';
+    p4Timers.push(setTimeout(function(){ narr.innerHTML=P4_A; },600));
+    p4Timers.push(setTimeout(function(){
+      narr.innerHTML=P4_B;
+      document.getElementById('pill4Next').classList.remove('hidden');
+    },5200));
+  }
+}
+function initPill4(){
+  p4Timers.forEach(function(t){ clearTimeout(t); }); p4Timers=[];
+  p4Seen={}; p4LeafOpen=false; p4BottleSeen=false; p4Done=false;
+  p4RenderGrid();
+  document.getElementById('p4Tag').innerHTML='<div class="ph">点 一 格 看 标 签</div>';
+  document.getElementById('p4Strip').innerHTML='';
+  document.getElementById('p4LeafWrap').innerHTML='';
+  const f=document.getElementById('p4Foot');
+  f.classList.remove('on');
+  f.textContent='盒 盖 内 侧 贴 着 一 张 药 房 的 条 子';
+  document.getElementById('pill4Narr').innerHTML='';
+  document.getElementById('pill4Hint').textContent='七格。每格上面贴着她写的标签。';
+  document.getElementById('pill4Next').classList.add('hidden');
+}
+document.getElementById('p4Foot').onclick=function(){
+  if(p4LeafOpen) return;
+  p4LeafOpen=true;
+  this.classList.add('on');
+  this.textContent='药 房 条 子　·　已 展 开';
+  document.getElementById('p4LeafWrap').innerHTML='<div class="p4leaf">'+
+    '<div class="it">药　房　条　子　·　盒 盖 内 侧</div>'+
+    '<div class="lr"><span class="k">药　名</span><span class="v">华法林片　2.5mg × 100</span></div>'+
+    '<div class="lr"><span class="k">用　法</span><span class="v">每日一次　早餐后</span></div>'+
+    '<div class="lr"><span class="k">注　意</span><span class="v">不可与阿司匹林同时服用</span></div>'+
+    '<div class="lr"><span class="k"></span><span class="v">服药期间避免外伤，避免硬食</span></div>'+
+    '<div class="warn">她把条子贴在盒盖内侧。<br>字很小。<br><span style="color:#8a8377">她不是给别人看的。</span></div>'+
+    '</div>';
+  document.getElementById('pill4Narr').innerHTML=
+    '药房条子上写着：<b style="color:#a33a30;font-weight:400">不可与阿司匹林同时服用</b>。<br><br>'+
+    '<span style="color:#6a6864;font-size:15px">她把它贴在盒盖内侧。字很小。</span>';
+  document.getElementById('pill4Hint').textContent='盒子里还倒着一个棕色瓶子。';
+  p4Check();
+};
+document.getElementById('p4Bottle').onclick=function(){
+  if(p4BottleSeen) return;
+  p4BottleSeen=true;
+  document.getElementById('pill4Narr').innerHTML=
+    '棕色瓶子。玻璃是棕的，标签是打字机打的。<br>阿司匹林肠溶片。每天一片，睡前。<br><br>'+
+    '<span style="color:#c9c5be">这两样药，她一起吃了很多年。</span><br><br>'+
+    '周四那片药盒是空的。她补了两片。<br>当天晚上，这瓶里也有一片。<br><br>'+
+    '<span style="color:#6a6864;font-size:15px">一个让血凝不住。一个让血小板别抱团。<br>'+
+    '两个一起，出血不是加一倍，是翻着倍来的。</span>';
+  p4Check();
+};
+document.getElementById('pill4Back').onclick=function(){ go('ch4'); };
+
+/* ============ ch4: 存折 ============ */
+let passSeen={pack:false,last:false};
+function initPass4(){
+  passSeen={pack:false,last:false};
+  const rp=document.getElementById('redPack');
+  rp.classList.remove('open');
+  rp.classList.remove('hidden');
+  document.getElementById('p4PHint').textContent='点 最 后 一 笔';
+  document.getElementById('p4PHint').style.opacity='';
+  document.getElementById('pass4Narr').innerHTML='';
+  document.getElementById('pass4Hint').textContent='枕头底下压着一个红纸包。存折也在那儿。';
+  document.getElementById('pass4Next').classList.add('hidden');
+}
+function passTapPack(){
+  if(passSeen.pack) return;
+  passSeen.pack=true;
+  document.getElementById('redPack').classList.add('open');
+  document.getElementById('pass4Narr').innerHTML=
+    '红纸包着。铅笔写的，写得很用力，纸都划破了一点。<br>'+
+    '<span style="font-family:var(--kai);font-size:22px;color:#c9c5be">给 小 的</span><br><br>'+
+    '<span style="color:#6a6864;font-size:15px">家里最小的那个是你。</span>';
+  document.getElementById('pass4Hint').textContent='存折最后一笔还没看。';
+  passCheck();
+}
+function passTapLast(){
+  if(passSeen.last) return;
+  passSeen.last=true;
+  document.getElementById('p4PHint').textContent='2 0 0　·　取';
+  document.getElementById('p4PHint').style.opacity='.6';
+  document.getElementById('pass4Narr').innerHTML=
+    '最后一笔是取款。<b>两百块</b>。11月17日。<br>'+
+    '<span style="color:#6a6864;font-size:15px">前面三笔都是存。只有这一笔是取。</span>';
+  document.getElementById('pass4Hint').textContent='红纸包还没打开。';
+  passCheck();
+}
+function passCheck(){
+  if(passSeen.pack&&passSeen.last){
+    const narr=document.getElementById('pass4Narr');
+    document.getElementById('pass4Hint').textContent='';
+    setTimeout(function(){
+      narr.innerHTML='两百块。红纸包着。铅笔写着"给小的"。<br>压在枕头底下。<br><br>'+
+        '<span style="color:#c9c5be">她没给过你。<br>她是在等你回去拿。</span>';
+    },700);
+    setTimeout(function(){
+      document.getElementById('pass4Next').classList.remove('hidden');
+    },3400);
+  }
+}
+document.getElementById('redPack').onclick=passTapPack;
+document.getElementById('p4Last').onclick=passTapLast;
+document.getElementById('p4PHint').onclick=passTapLast;
+document.getElementById('pass4Back').onclick=function(){ go('ch4'); };
+
+/* ============ ch4: 语音 ============ */
+const V4_SCRIPT=[
+  {t:'stage',s:'〔背景：电视没信号。一直在响。〕'},
+  {t:'say',s:'喂？'},
+  {t:'stage',s:'〔雪花声大了一点。〕'},
+  {t:'say',s:'……这边下雪呢。'},
+  {t:'say',s:'药我吃了。你放心。'},
+  {t:'say',s:'真的吃了。'},
+  {t:'stage',s:'〔很长的停顿。只有电视。〕'},
+  {t:'say',s:'家里停电，四点多了。'},
+  {t:'say',s:'我坐沙发上呢。没打给谁，没必要。'},
+  {t:'stage',s:'〔一声很轻的响。电视自己亮了一下。〕'},
+  {t:'say',s:'……你听见响了吗？那是电视自己响的。'},
+  {t:'say',s:'吓我一跳。'},
+  {t:'say',s:'回来我给你包饺子。'},
+  {t:'say',s:'……你不是不吃韭菜吗。'},
+  {t:'say',s:'算了。白菜的。回来再说。'},
+  {t:'stage',s:'〔挂断。电视还在响。〕'}
+];
+let snowCtx=null,snowGain=null,snowOn=true;
+function snowStart(){
+  if(snowCtx) return;
+  try{
+    snowCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const len=Math.floor(snowCtx.sampleRate*2);
+    const buf=snowCtx.createBuffer(1,len,snowCtx.sampleRate);
+    const d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    const src=snowCtx.createBufferSource(); src.buffer=buf; src.loop=true;
+    const hp=snowCtx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=430;
+    const lp=snowCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3400;
+    snowGain=snowCtx.createGain(); snowGain.gain.value=0;
+    src.connect(hp); hp.connect(lp); lp.connect(snowGain); snowGain.connect(snowCtx.destination);
+    src.start();
+    if(snowCtx.state==='suspended') snowCtx.resume();
+  }catch(e){ snowCtx=null; snowGain=null; }
+}
+function snowLevel(v){
+  if(!snowGain) return;
+  const t=snowCtx.currentTime;
+  snowGain.gain.cancelScheduledValues(t);
+  snowGain.gain.setValueAtTime(snowGain.gain.value,t);
+  snowGain.gain.linearRampToValueAtTime(v,t+.45);
+}
+function snowTarget(){ return (snowOn&&!muted)?0.030:0; }
+let v4i=0,v4Timer=null,v4Playing=false;
+function v4RenderWave(){
+  const w=document.getElementById('v4Wave');
+  let h='';
+  for(let i=0;i<38;i++){
+    const hgt=5+Math.abs(Math.sin(i*1.73))*27;
+    h+='<i style="height:'+hgt.toFixed(0)+'px"></i>';
+  }
+  w.innerHTML=h;
+}
+function v4PaintWave(){
+  const bars=document.getElementById('v4Wave').children;
+  const upto=Math.ceil(bars.length*v4i/V4_SCRIPT.length);
+  for(let i=0;i<bars.length;i++) bars[i].classList.toggle('on',i<upto);
+}
+function v4Next(){
+  if(v4i>=V4_SCRIPT.length){ v4Finish(); return; }
+  const it=V4_SCRIPT[v4i++];
+  const d=document.createElement('div');
+  d.className='v4sub'+(it.t==='stage'?' stage':'');
+  d.textContent=it.s;
+  document.getElementById('v4Subs').appendChild(d);
+  document.getElementById('v4Count').textContent=v4i+' / '+V4_SCRIPT.length;
+  v4PaintWave();
+  const sec=Math.round(47*v4i/V4_SCRIPT.length);
+  document.getElementById('v4Dur').textContent='0:'+String(sec).padStart(2,'0');
+  if(v4i<V4_SCRIPT.length) v4Timer=setTimeout(v4Next,1900);
+  else v4Finish();
+}
+function v4Finish(){
+  if(v4Timer) clearTimeout(v4Timer);
+  document.getElementById('v4Bar').classList.remove('playing');
+  document.getElementById('v4Play').textContent='▶';
+  snowLevel(0);
+  const narr=document.getElementById('voice4Narr');
+  narr.innerHTML='她说了两遍。药我吃了。<br>'+
+    '你记得十四号那天，她也是这么说的。<br><br>'+
+    '然后是三个字：回来再说。<br><br>'+
+    '<span style="color:#c9c5be">这条语音是 11月18号 晚上发过来的。<br>你没回。</span><br><br>'+
+    '她一个人在黑屋子里坐了四个小时。<br>一个电话也没打。<br>因为你没接。<br><br>'+
+    '<span style="color:#8e8b84;font-size:15px">她以为你在忙。</span>';
+  document.getElementById('voice4Hint').textContent='';
+  setTimeout(function(){
+    document.getElementById('voice4Next').classList.remove('hidden');
+  },2600);
+}
+function v4Play(){
+  if(v4i>=V4_SCRIPT.length){
+    v4i=0;
+    document.getElementById('v4Subs').innerHTML='';
+    document.getElementById('v4Count').textContent='0 / '+V4_SCRIPT.length;
+    document.getElementById('v4Dur').textContent='0:00';
+    document.getElementById('voice4Narr').innerHTML='';
+    document.getElementById('voice4Next').classList.add('hidden');
+  }
+  v4Playing=true;
+  document.getElementById('v4Bar').classList.add('playing');
+  document.getElementById('v4Play').textContent='❙❙';
+  document.getElementById('voice4Hint').textContent='再点一下，可以快进。';
+  snowStart();
+  snowLevel(snowTarget());
+  if(v4Timer) clearTimeout(v4Timer);
+  v4Next();
+}
+function initVoice4(){
+  v4i=0; v4Playing=false;
+  if(v4Timer) clearTimeout(v4Timer);
+  v4RenderWave();
+  document.getElementById('v4Subs').innerHTML='';
+  document.getElementById('v4Count').textContent='0 / '+V4_SCRIPT.length;
+  document.getElementById('v4Dur').textContent='0:00';
+  document.getElementById('v4Bar').classList.remove('playing');
+  document.getElementById('v4Play').textContent='▶';
+  document.getElementById('voice4Narr').innerHTML='';
+  document.getElementById('voice4Hint').textContent='点一下开始。';
+  document.getElementById('voice4Next').classList.add('hidden');
+  document.getElementById('snowBtn').textContent='雪 花 声　·　'+(snowOn?'开':'关');
+}
+document.getElementById('v4Bar').onclick=v4Play;
+document.getElementById('snowBtn').onclick=function(){
+  snowOn=!snowOn;
+  this.textContent='雪 花 声　·　'+(snowOn?'开':'关');
+  if(v4Playing) snowLevel(snowTarget());
+};
+document.getElementById('voice4Back').onclick=function(){ go('ch4'); };
+
 /* ============ 你的电脑 ============ */
 const PC_TREE=[
   {dir:'桌面',files:['README.txt']},
@@ -3252,9 +3859,15 @@ const PC_ACCOUNT='<span class="dim">对 账　·　4 / 4</span>\n\n'+
   '<span class="dim">文件索引里还有一个文件夹是空的。\n名字叫「我」。</span>\n\n'+
   '你把电脑合上了。\n去书房吧。箱子还在第三层。';
 
-let pcUnlocked=false,pcClues=[],pcRead=[],pcAccounted=false,pcReturn='ch1';
+let pcUnlocked=false,pcClues=[],pcRead=[],pcAccounted=false,pcReturn='ch1',pcTail='';
+const pcTailed={};
+const PC_TAIL_G='<span class="dim">11-19 15:58 之 后</span>\n\n'+
+  '<span class="hl">你又建了一个文件夹。</span>\n'+
+  '名字是「奶 奶」。\n'+
+  '里面是空的。\n\n'+
+  '<span class="dim">你在它上面停了四十秒，\n然后把它关上了。</span>';
 const CLUE4=['readme','fft','stat','grep'];
-const PC_BACK={end:'ch1',ch1:'ch1',ch2:'ch2',ch3:'ch3',ch1end:'ch2',ch2end:'ch3',ch3end:'ch3end'};
+const PC_BACK={end:'ch1',ch1:'ch1',ch2:'ch2',ch3:'ch3',ch1end:'ch2',ch2end:'ch3',ch3end:'ch3end',ch4:'ch4',ch4end:'ch4end'};
 function clueCount(){ return CLUE4.filter(k=>pcClues.includes(k)).length; }
 function refreshClue(){
   const n=clueCount();
@@ -3366,6 +3979,7 @@ function initPC(){
     lock.style.display='none'; main.classList.add('on');
     renderPCTree(); refreshClue();
     if(!document.getElementById('pcOut').childNodes.length) pcPrint(PC_WELCOME);
+    if(pcTail&&!pcTailed[pcTail]){ pcTailed[pcTail]=true; pcPrint(PC_TAIL_G); }
   }else{
     lock.style.display='flex'; main.classList.remove('on');
     document.getElementById('pcPass').value='';
@@ -3373,13 +3987,17 @@ function initPC(){
     document.getElementById('pcOut').innerHTML='';
   }
 }
-function enterPC(from){ pcReturn=PC_BACK[from]||'ch1'; go('pc'); }
+function enterPC(from){
+  pcReturn=PC_BACK[from]||'ch1';
+  pcTail=(from==='ch4'||from==='ch4end')?'g':'';
+  go('pc');
+}
 function leavePC(){ go(pcReturn); }
 document.getElementById('pcPass').addEventListener('keydown',e=>{
   if(e.key!=='Enter') return;
   const v=e.target.value.replace(/[^0-9]/g,'');
   if(v==='0347'||v==='347'){
-    pcUnlocked=true; save(); initPC(); pcPrint(PC_WELCOME);
+    pcUnlocked=true; save(); initPC();
   }else{
     document.getElementById('pcErr').textContent='不对。再看看那部手机。';
     e.target.value='';
@@ -3408,8 +4026,8 @@ document.addEventListener('keydown',e=>{
   else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
   else if(h==='result'){ go('form'); setTimeout(showResult,80); }
   else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
-  else if(['pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end'].includes(h)){
-    if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)) seenItem[h]=true;
+  else if(['pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end'].includes(h)){
+    if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)||CH4.includes(h)) seenItem[h]=true;
     go(h);
     if(h==='note') setTimeout(initNote,80);
     if(h==='phone') setTimeout(resetPhone,80);
@@ -3426,6 +4044,9 @@ document.addEventListener('keydown',e=>{
     if(h==='phone3') setTimeout(initPhone3,80);
     if(h==='shoe3') setTimeout(initShoe3,80);
     if(h==='card3') setTimeout(initCard3,80);
+    if(h==='pill4') setTimeout(initPill4,80);
+    if(h==='pass4') setTimeout(initPass4,80);
+    if(h==='voice4') setTimeout(initVoice4,80);
   }
   else if(['lock','album','photo'].includes(h)){
     go('phone');
