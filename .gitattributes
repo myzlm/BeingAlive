@@ -1,0 +1,4 @@
+# 统一 LF，中文文档在 Windows 上不会被改成 CRLF
+* text=auto eol=lf
+*.png binary
+*.jpg binary
