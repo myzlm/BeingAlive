@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活着</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0a0b'/%3E%3Cpath d='M2 18h7l3-8 4 16 3-8h9' fill='none' stroke='%23ded9d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0a0b;
+  --ink:#dcd8d1;
+  --dim:#787671;
+  --line:#232325;
+  --paper:#e8e2d4;
+  --paper2:#efeade;
+  --pink:#1c1b19;
+  --brass:#b08d57;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  --kai:"KaiTi","STKaiti","Kaiti SC","楷体",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--serif);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#app{position:relative;width:100%;height:100%;overflow:hidden}
+
+.scene{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 24px;
+  opacity:0;pointer-events:none;
+  transition:opacity .55s ease;
+  overflow-y:auto;
+}
+.scene.active{opacity:1;pointer-events:auto}
+/* 关键：非活动场景里任何子元素都不许吃掉点击（.scr.on 之类会重新打开 pointer-events） */
+.scene:not(.active) *{pointer-events:none !important}
+.scene.dim{opacity:0}
+
+.wrap{width:100%;max-width:660px;margin:auto}
+
+/* ---------- door ---------- */
+#s-door .wrap{max-width:620px}
+.stanza{
+  font-size:17.5px;line-height:2.15;color:var(--ink);
+  animation:rise .95s ease both;
+  animation-delay:var(--d,0s);
+  margin-bottom:1.5em;
+}
+.stanza:last-of-type{margin-bottom:0}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stanza .q{color:var(--dim)}
+.stanza strong{font-weight:400;color:#fff}
+.all .stanza{animation:none;opacity:1;transform:none}
+
+.acts{
+  display:flex;gap:14px;margin-top:56px;
+  animation:rise .8s ease both;animation-delay:8.8s;
+}
+.all .acts{animation:none;opacity:1;transform:none}
+
+button{
+  font-family:var(--sans);font-size:14px;
+  background:none;border:1px solid var(--line);color:var(--dim);
+  padding:13px 26px;border-radius:2px;cursor:pointer;
+  transition:color .35s,border-color .35s,background .35s;
+  letter-spacing:.06em;
+}
+button:hover{color:var(--ink);border-color:#3a3a3d}
+button.primary{color:var(--ink);border-color:#4a4a4e}
+button.primary:hover{background:#141416;border-color:#5e5e63}
+
+/* ---------- exit ---------- */
+#s-exit .wrap{max-width:520px}
+.exitline{font-size:16.5px;line-height:2.2;margin-bottom:1.4em;animation:rise 1s ease both;animation-delay:var(--d,0s)}
+.exitline.tel{font-family:var(--sans);font-size:14px;color:var(--dim);letter-spacing:.03em}
+.exitline.last{color:var(--ink);margin-top:2.4em}
+.backdoor{
+  margin-top:80px;font-family:var(--sans);font-size:12px;color:#2e2e31;
+  background:none;border:0;cursor:pointer;letter-spacing:.1em;
+  transition:color .5s;
+}
+.backdoor:hover{color:var(--dim)}
+
+/* ---------- form ---------- */
+#s-form{background:#0a0a0b;align-items:flex-start;padding-top:60px;padding-bottom:60px}
+.sheet{
+  width:min(640px,94vw);margin:auto;
+  background:var(--paper);color:var(--pink);
+  padding:58px 56px 48px;
+  box-shadow:0 40px 100px rgba(0,0,0,.75);
+  position:relative;
+}
+.sheet::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.035) 0 1px,transparent 1px 3px);
+}
+.sheet h1{
+  font-size:19px;font-weight:400;letter-spacing:.5em;
+  text-align:center;margin-bottom:8px;text-indent:.5em;
+}
+.sheet .rule{height:1px;background:rgba(0,0,0,.25);margin:22px 0 30px}
+.field{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px;font-size:15px}
+.field label{flex:0 0 42px;color:#4a463f;letter-spacing:.15em}
+.field input{
+  flex:1;background:none;border:0;border-bottom:1px solid rgba(0,0,0,.32);
+  font-family:var(--kai);font-size:17px;color:var(--pink);
+  padding:2px 4px 6px;outline:none;
+}
+.field input:focus{border-bottom-color:rgba(0,0,0,.6)}
+.lead{font-size:14.5px;line-height:2;color:#3b3730;margin-top:34px}
+.lead .small{font-size:13px;color:#6b655a;line-height:1.9;margin-top:14px}
+
+.qhead{
+  display:flex;align-items:baseline;gap:12px;
+  font-size:12px;color:#8a8377;letter-spacing:.2em;
+  font-family:var(--sans);margin-bottom:26px;
+}
+.qtext{font-size:18.5px;line-height:1.85;margin-bottom:26px;color:#16150f}
+.opts{display:flex;flex-direction:column}
+.opt{
+  display:flex;align-items:flex-start;gap:14px;
+  width:100%;text-align:left;background:none;border:0;
+  padding:13px 2px;font-family:var(--serif);font-size:15.5px;line-height:1.7;
+  color:#2a2823;cursor:pointer;transition:color .25s;
+}
+.opt:hover{color:#000}
+.circle{
+  flex:0 0 auto;width:13px;height:13px;margin-top:5px;
+  border:1px solid rgba(0,0,0,.45);border-radius:50%;position:relative;
+}
+.opt.sel .circle::after{
+  content:'';position:absolute;inset:3px;border-radius:50%;background:#16150f;
+}
+.skiprow{display:flex;justify-content:flex-end;margin-top:34px}
+.startbtn{
+  font-family:var(--sans);font-size:13px;letter-spacing:.42em;color:#16150f;
+  background:none;border:0;border-bottom:1px solid rgba(0,0,0,.35);
+  padding:8px 6px 9px 14px;cursor:pointer;transition:border-color .3s;
+}
+.startbtn:hover{border-bottom-color:rgba(0,0,0,.75)}
+.skip{
+  font-family:var(--sans);font-size:12px;color:#9a9384;
+  background:none;border:0;cursor:pointer;letter-spacing:.12em;
+}
+.skip:hover{color:#5a5449}
+
+/* ---------- result ---------- */
+#s-result .wrap{max-width:600px}
+.res{font-size:16.5px;line-height:1.95;margin-bottom:1.05em;animation:rise 1s ease both;animation-delay:var(--d,0s)}
+.res.soft{color:var(--dim);font-size:15px}
+.res.warn{color:var(--ink)}
+.res.tel{font-family:var(--sans);font-size:14.5px;color:var(--dim);letter-spacing:.04em}
+.res.last{font-size:13.5px;color:#5f5d59;margin-top:1.9em;line-height:1.9}
+
+/* ---------- box ---------- */
+#s-box{background:radial-gradient(ellipse at 50% 40%,#141312 0%,#08080a 70%)}
+.boxstage{display:flex;gap:clamp(24px,7vw,80px);align-items:center;justify-content:center;flex-wrap:wrap}
+.obj{
+  background:none;border:0;cursor:pointer;padding:0;
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  transition:transform .5s cubic-bezier(.2,.8,.3,1);
+}
+.obj:hover{transform:translateY(-8px)}
+.obj .vis{height:150px;display:flex;align-items:flex-end;justify-content:center}
+.obj .label{
+  font-family:var(--sans);font-size:11.5px;color:#5a5a60;
+  letter-spacing:.22em;transition:color .4s;
+}
+.obj:hover .label{color:var(--dim)}
+.obj.done .label{color:#8e8b84}
+.obj.done:hover .label{color:#a8a5a0}
+.obj.done .label::after{
+  content:'';display:inline-block;width:3px;height:3px;border-radius:50%;
+  background:#8e8b84;margin-left:10px;vertical-align:middle;
+}
+
+.sticky{
+  width:104px;height:104px;background:var(--paper);
+  transform:rotate(-3deg);position:relative;
+  box-shadow:0 14px 34px rgba(0,0,0,.6);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding-top:26px;
+}
+.sticky span{font-family:var(--kai);font-size:19px;color:#2a251d;letter-spacing:.1em}
+
+.miniphone{
+  width:70px;height:132px;background:#1c1c20;border-radius:11px;
+  border:1px solid #34343a;position:relative;
+  box-shadow:0 14px 34px rgba(0,0,0,.6),inset 0 0 0 2px #101012;
+}
+.miniphone::after{
+  content:'';position:absolute;inset:4px;border-radius:8px;
+  background:linear-gradient(155deg,rgba(126,130,142,.17),rgba(0,0,0,0) 56%);
+}
+.miniphone::after{content:'';position:absolute;left:50%;top:6px;transform:translateX(-50%);width:18px;height:3px;border-radius:2px;background:#242428}
+
+.minikey{filter:drop-shadow(0 14px 30px rgba(0,0,0,.65))}
+
+.boxend{text-align:center;margin-top:70px}
+.boxcap{
+  text-align:center;margin-top:76px;font-size:14.5px;line-height:2.05;
+  color:#5c5c62;letter-spacing:.05em;
+}
+.boxprog{
+  text-align:center;margin-top:18px;
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.22em;
+  color:#6d6d75;transition:color .6s;
+}
+.boxprog.full{color:#8e8b84}
+#boxDoneRow{display:none}
+#boxDoneRow.on{display:flex}
+
+/* ---------- note ---------- */
+.noteWrap{display:flex;justify-content:center;padding:20px 0 10px}
+.note{
+  position:relative;width:min(440px,84vw);aspect-ratio:1/1;
+  background:var(--paper);
+  transform:rotate(-1.6deg);
+  box-shadow:0 40px 90px rgba(0,0,0,.7);
+  overflow:hidden;
+  cursor:grab;touch-action:none;
+  will-change:transform;
+  user-select:none;
+}
+.note:active{cursor:grabbing}
+.note::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 100% at 18% 8%,rgba(255,255,255,.5),transparent 55%),
+             radial-gradient(90% 80% at 90% 100%,rgba(120,100,60,.09),transparent 60%);
+}
+.note .grain{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='.62'/%3E%3C/svg%3E");
+  background-size:150px 150px;
+}
+.note .fiber{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  opacity:.36;
+  background-image:repeating-linear-gradient(0deg,rgba(150,130,95,.055) 0 1px,transparent 1px 4px);
+}
+.note .emboss{
+  position:absolute;left:0;right:0;top:53%;filter:blur(.35px);
+  text-align:center;font-family:var(--kai);font-size:30px;letter-spacing:.22em;
+  color:rgba(38,29,17,.05);
+  text-indent:.22em;
+  pointer-events:none;z-index:2;
+  opacity:0;
+}
+.note .ink{
+  position:absolute;left:0;right:0;top:24%;
+  text-align:center;font-family:var(--kai);font-size:30px;letter-spacing:.3em;
+  color:#211d16;z-index:3;pointer-events:none;text-indent:.3em;
+}
+.note .sheen{
+  position:absolute;inset:-40%;pointer-events:none;z-index:4;
+  background:linear-gradient(102deg,transparent 34%,rgba(255,255,255,.62) 47%,rgba(255,255,255,.28) 53%,transparent 66%);
+  opacity:0;
+}
+.hint{
+  text-align:center;font-family:var(--sans);font-size:12.5px;color:#55555a;
+  letter-spacing:.1em;margin-top:34px;opacity:0;transition:opacity 1.2s;
+}
+.hint.on{opacity:1}
+.narr{
+  text-align:center;font-size:16px;line-height:2.1;color:var(--dim);
+  margin-top:30px;opacity:0;transition:opacity 1.2s;min-height:1.6em;
+}
+.narr.on{opacity:1}
+.backrow{display:flex;justify-content:center;margin-top:44px}
+
+/* ---------- phone ---------- */
+#s-phone{align-items:center}
+#scrOff{
+  cursor:pointer;background:#070709;
+  background-image:radial-gradient(130% 55% at 28% 10%,rgba(255,255,255,.05),transparent 62%);
+}
+.phonestage{display:flex;flex-direction:column;align-items:center;gap:30px;margin:auto}
+.phone{
+  position:relative;width:266px;height:540px;
+  background:#17171b;border-radius:34px;
+  border:1px solid #34343c;
+  box-shadow:0 50px 120px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset;
+  padding:9px;
+}
+.phone .sidebtn{
+  position:absolute;right:-3px;top:150px;width:4px;height:56px;
+  background:#2c2c31;border-radius:0 3px 3px 0;cursor:pointer;
+  transition:background .3s;
+  animation:sidepulse 5.5s ease-in-out 2.4s infinite;
+}
+.phone .sidebtn::after{content:'';position:absolute;inset:-18px -20px -18px -10px}
+@keyframes sidepulse{0%,88%,100%{background:#2c2c31}93%{background:#5d5d68}}
+.phone .sidebtn:hover{background:#4a4a52}
+.screen{
+  width:100%;height:100%;border-radius:27px;overflow:hidden;
+  background:#000;position:relative;
+  box-shadow:inset 0 0 0 1px #08080a;
+}
+.scr{
+  position:absolute;inset:0;opacity:0;pointer-events:none;
+  transition:opacity .45s;display:flex;flex-direction:column;
+}
+.scr.on{opacity:1;pointer-events:auto}
+
+.lock{
+  align-items:center;justify-content:flex-start;padding-top:76px;
+}
+.lock .wall{position:absolute;inset:0;z-index:0;overflow:hidden}
+.lock::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 40%,rgba(0,0,0,.6));
+}
+.lock .time{font-family:var(--sans);font-size:62px;font-weight:200;letter-spacing:.02em;color:#f0ece4;z-index:2;line-height:1;position:relative}
+.lock .date{font-family:var(--sans);font-size:13px;color:rgba(240,236,228,.65);margin-top:10px;z-index:2;letter-spacing:.08em;position:relative}
+.lock .swipe{
+  position:absolute;bottom:26px;left:0;right:0;text-align:center;z-index:2;
+  font-family:var(--sans);font-size:11px;color:rgba(240,236,228,.45);letter-spacing:.15em;
+  animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.8}}
+
+.home{
+  background:#101012;padding:44px 24px;
+}
+.home .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 18px}
+.app{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;background:none;border:0}
+.app .ico{width:52px;height:52px;border-radius:12px;background:#1c1c20;display:flex;align-items:center;justify-content:center}
+.app .nm{font-family:var(--sans);font-size:10.5px;color:#8d8b88}
+
+.album{background:#0c0c0e;padding:0}
+.pbar{
+  height:52px;display:flex;align-items:center;padding:0 16px;gap:10px;
+  font-family:var(--sans);font-size:13px;color:#c9c6c1;flex:0 0 auto;
+}
+.pbar .bk{background:none;border:0;color:#c9c6c1;font-size:19px;cursor:pointer;padding:0 8px 0 0;line-height:1}
+.grid1{flex:1;padding:4px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start}
+.thumb{aspect-ratio:1/1;background:#1a1a1e;cursor:pointer;overflow:hidden;position:relative}
+.thumb svg{width:100%;height:100%;display:block}
+
+.pview{background:#000}
+.pview svg{width:100%;height:100%;object-fit:cover}
+.pview .pbackhit{
+  position:absolute;inset:0;z-index:1;
+  background:none;border:0;padding:0;cursor:pointer;
+}
+.pbar.over{
+  position:absolute;top:0;left:0;right:0;z-index:3;height:56px;
+  background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,0));
+}
+.pbar.over .bk{font-size:22px;padding:0 10px 2px 0}
+.pmeta{
+  position:absolute;left:0;right:0;bottom:0;padding:14px 16px 18px;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+  font-family:var(--sans);font-size:10.5px;color:rgba(230,226,220,.75);
+  letter-spacing:.06em;line-height:1.7;
+  z-index:2;pointer-events:none;
+}
+.pmeta b{font-weight:400;color:#e8e4de}
+
+.phonetip{
+  font-family:var(--sans);font-size:12.5px;color:#6e6e76;letter-spacing:.1em;
+  text-align:center;transition:color .6s;min-height:1.4em;
+}
+.phonetip.on{color:var(--dim)}
+
+/* ---------- key ---------- */
+.keywrap{display:flex;justify-content:center;align-items:center;padding:30px 0}
+.keywrap svg{filter:drop-shadow(0 30px 60px rgba(0,0,0,.8));transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
+.keywrap.turned svg{transform:rotate(-14deg)}
+
+/* ---------- end ---------- */
+#s-end{background:#000}
+.endline{font-size:17px;line-height:2.2;text-align:center;animation:rise 1.4s ease both;animation-delay:var(--d,0s);margin-bottom:1.6em}
+.titlecard{text-align:center;animation:rise 2s ease both;animation-delay:2.6s}
+.titlecard .t{font-size:44px;letter-spacing:.5em;text-indent:.5em;color:#e8e4de}
+.titlecard .s{font-family:var(--sans);font-size:12px;color:#66666c;letter-spacing:.4em;margin-top:26px}
+
+/* ---------- ch1 ---------- */
+.chlabel{
+  font-family:var(--sans);font-size:11px;letter-spacing:.5em;color:#5a5a60;
+  text-align:center;margin-bottom:16px;
+  animation:rise .9s ease both;animation-delay:var(--d,0s);
+}
+.chtitle{
+  font-size:30px;letter-spacing:.5em;text-indent:.5em;text-align:center;
+  color:#e8e4de;margin-bottom:54px;
+  animation:rise 1.2s ease both;animation-delay:var(--d,0s);
+}
+
+/* ---------- essay ---------- */
+.paper{
+  position:relative;
+  background:#e7e1d2;
+  padding:38px 44px 40px;
+  box-shadow:0 30px 80px rgba(0,0,0,.72),0 2px 0 rgba(255,255,255,.5) inset;
+  transform:rotate(-.45deg);
+}
+.paper::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(103.4deg,transparent 45.9%,rgba(118,104,80,.055) 46.4%,rgba(255,255,255,.16) 46.8%,rgba(118,104,80,.045) 47.2%,transparent 47.7%),
+    radial-gradient(130% 70% at 50% -10%,rgba(255,255,255,.26),transparent 62%),
+    radial-gradient(90% 60% at 100% 110%,rgba(120,100,70,.13),transparent 60%);
+}
+.paper::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='.34'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+.ehead{
+  text-align:center;font-family:var(--kai);font-size:20px;letter-spacing:.34em;
+  text-indent:.34em;color:#241d14;margin-bottom:22px;
+}
+.ebody{position:relative;z-index:2}
+.para{
+  font-family:var(--kai);font-size:15.5px;line-height:1.98;
+  color:#221c13;text-indent:2em;margin:0 0 .82em;position:relative;
+}
+.leadch{
+  position:relative;display:inline-block;text-indent:0;cursor:pointer;
+  transition:color .3s;
+}
+.leadch:hover{color:#7d3b2e}
+.leadch.circled::after{
+  content:'';position:absolute;left:-8px;top:-4px;right:-8px;bottom:-5px;
+  border:2px solid #b3382f;
+  border-radius:52% 48% 55% 45%/48% 55% 45% 52%;
+  transform:rotate(-5deg);opacity:.88;
+  animation:inkin .45s ease both;
+}
+@keyframes inkin{
+  from{opacity:0;transform:rotate(-5deg) scale(1.6)}
+  to{opacity:.88;transform:rotate(-5deg) scale(1)}
+}
+.eteacher{
+  margin-top:20px;font-family:var(--kai);font-size:14.5px;line-height:1.9;
+  color:#b3382f;text-align:right;opacity:.92;position:relative;z-index:2;
+}
+.tmark{
+  cursor:pointer;border-bottom:1px dashed rgba(179,56,47,.6);
+  padding:0 2px 1px;background:rgba(179,56,47,.07);border-radius:1px;
+}
+.tmark:hover{background:rgba(179,56,47,.18)}
+.escore{
+  position:absolute;right:36px;top:30px;
+  font-family:var(--sans);font-size:23px;color:#b3382f;opacity:.82;
+  transform:rotate(7deg);letter-spacing:.04em;
+}
+.ehint{
+  text-align:center;margin-top:24px;font-size:13px;color:#6d6d75;
+  letter-spacing:.05em;line-height:1.9;min-height:1.9em;
+}
+.enarr{
+  text-align:center;margin-top:12px;font-size:16px;color:#c9c5be;
+  line-height:2.1;
+}
+.reveal4{
+  font-family:var(--kai);font-size:27px;letter-spacing:.42em;text-indent:.42em;
+  color:#e8e4de;
+}
+
+/* ---------- mp3 spectrum ---------- */
+.mp3box{
+  background:#0c0c0e;border:1px solid #23232a;border-radius:3px;
+  padding:16px 16px 10px;
+  box-shadow:0 30px 80px rgba(0,0,0,.8);
+}
+.mp3head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--sans);font-size:11px;letter-spacing:.14em;
+  color:#6d6d75;margin-bottom:12px;
+}
+.mp3name{color:#a8a5a0}
+#specCanvas{
+  display:block;width:100%;height:auto;
+  background:#050506;cursor:crosshair;
+  image-rendering:auto;
+}
+.mp3axis{
+  display:flex;justify-content:space-between;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.14em;
+  color:#4a4a50;margin-top:8px;
+}
+
+/* ---------- note2 ---------- */
+.stickyBig{
+  position:relative;
+  width:min(370px,78vw);aspect-ratio:1/1;
+  background:linear-gradient(158deg,#efe7bb,#e4d9a4 68%,#d9cc93);
+  transform:rotate(-2.4deg);
+  box-shadow:0 34px 80px rgba(0,0,0,.72);
+  display:flex;align-items:center;justify-content:center;
+}
+.stickyBig::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.30),transparent 58%),
+    radial-gradient(80% 50% at 100% 110%,rgba(120,100,40,.14),transparent 60%);
+}
+.stickyBig::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n2)' opacity='.4'/%3E%3C/svg%3E");
+  background-size:150px 150px;
+}
+.handwriting{
+  font-family:var(--kai);font-size:25px;letter-spacing:.01em;
+  color:#202e58;transform:rotate(1.6deg);position:relative;z-index:2;
+  text-shadow:0 0 1.3px rgba(32,46,88,.5),.5px .6px 0 rgba(32,46,88,.22);
+}
+
+/* ---------- uniform (ch1) ---------- */
+#s-uniform{background:radial-gradient(ellipse at 50% 40%,#161513 0%,#08080a 72%)}
+#s-score{background:radial-gradient(ellipse at 50% 40%,#141312 0%,#08080a 72%)}
+.clothstage{display:flex;justify-content:center;padding:6px 0 0}
+.cloth{
+  position:relative;transform:rotate(-1.5deg);filter:drop-shadow(0 30px 48px rgba(0,0,0,.75));
+  -webkit-mask-image:radial-gradient(ellipse 92% 90% at 48% 44%,#000 60%,transparent 100%);
+  mask-image:radial-gradient(ellipse 92% 90% at 48% 44%,#000 60%,transparent 100%);
+}
+.cloth svg{display:block;max-width:100%;height:auto}
+.hotrect{fill:#fff;opacity:0;cursor:pointer;transition:opacity .35s}
+.hotrect:hover{opacity:.11}
+.hotrect.done{opacity:0;cursor:default}
+.cluenote{
+  text-align:center;margin-top:20px;font-size:14px;color:#6d6d75;
+  line-height:2;min-height:4em;letter-spacing:.03em;
+}
+.candyPop{animation:candyIn .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes candyIn{
+  from{opacity:0;transform:translate(-14px,-10px) rotate(-26deg)}
+  to{opacity:1;transform:none}
+}
+
+/* ---------- report (ch1) ---------- */
+.report{
+  position:relative;background:#e7e1d2;color:#241d14;
+  padding:32px 30px 28px;transform:rotate(.4deg);
+  box-shadow:0 30px 80px rgba(0,0,0,.74),0 1px 0 rgba(255,255,255,.45) inset;
+}
+.report::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23r)' opacity='.4'/%3E%3C/svg%3E");
+  background-size:150px 150px;
+}
+.rhead{
+  text-align:center;font-size:16.5px;letter-spacing:.28em;text-indent:.28em;
+  margin-bottom:7px;position:relative;z-index:2;
+}
+.rsub{
+  text-align:center;font-family:var(--sans);font-size:11px;color:#6b655a;
+  letter-spacing:.1em;margin-bottom:20px;position:relative;z-index:2;
+}
+.rtable{width:100%;border-collapse:collapse;position:relative;z-index:2}
+.rtable th{
+  font-family:var(--sans);font-weight:400;font-size:11px;color:#6b655a;
+  letter-spacing:.14em;padding:7px 4px;border-bottom:1px solid rgba(0,0,0,.32);
+}
+.rtable td{
+  font-family:var(--kai);font-size:14.5px;padding:7px 4px;text-align:center;
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+.rtable td.rk{font-family:var(--sans);font-size:15px;letter-spacing:.02em}
+.rtable tr.drop td.rk{color:#a33a30}
+.rtable td.rk.hitnum{cursor:pointer;border-radius:2px}
+.rtable td.rk.hitnum:hover{background:rgba(163,58,48,.12)}
+.rtable td.rk.blow{font-size:23px;transition:font-size .5s}
+.rcomment{
+  margin-top:22px;font-family:var(--kai);font-size:13px;line-height:1.9;
+  color:#3a342b;position:relative;z-index:2;letter-spacing:.01em;
+}
+.rcomment .cm{cursor:pointer;border-bottom:1px dashed rgba(0,0,0,.22)}
+.rcomment .cm:hover{color:#000}
+.rsign{
+  display:block;text-align:right;font-family:var(--kai);font-size:12.5px;
+  color:#7a7264;margin-top:10px;
+}
+.signline{display:inline-block;width:58px;border-bottom:1px solid rgba(0,0,0,.32);vertical-align:middle;margin-bottom:4px}
+.wallnote{
+  position:absolute;right:20px;top:-16px;transform:rotate(4deg);
+  font-family:var(--sans);font-size:10.5px;color:#8a7f6a;
+  letter-spacing:.08em;opacity:0;transition:opacity 1s;z-index:3;
+}
+.wallnote.on{opacity:1}
+
+/* ---------- ledger (ch2) ---------- */
+.ledgerwrap{display:flex;justify-content:center;perspective:1400px}
+.ledger{
+  position:relative;width:min(420px,86vw);min-height:452px;
+  background:linear-gradient(178deg,#f2ecdf,#e8e0cf);
+  color:#221c13;padding:26px 28px 46px;
+  transform:rotate(-.7deg);
+  box-shadow:0 36px 84px rgba(0,0,0,.78),inset 0 0 60px rgba(150,128,92,.14);
+  transition:transform .55s cubic-bezier(.2,.8,.3,1),opacity .4s;
+}
+.ledger::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:22px;
+  background:linear-gradient(90deg,rgba(120,96,60,.22),transparent);
+  border-right:1px solid rgba(150,110,80,.18);
+}
+.ledger::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.4;mix-blend-mode:multiply;
+  background-image:repeating-linear-gradient(0deg,rgba(110,120,140,.2) 0 1px,transparent 1px 27px);
+}
+.ledger.flip{transform:rotate(2.6deg) translateX(26px);opacity:0}
+.lpage{position:relative;z-index:2;font-family:var(--kai);font-size:14.5px;line-height:1.86}
+.lrow{display:flex;justify-content:space-between;gap:12px;margin-bottom:1px}
+.lrow .d{color:#5a5346;flex:0 0 auto;letter-spacing:.02em}
+.lrow .t{flex:1;color:#241d14}
+.lrow .n{flex:0 0 auto;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.lrow.hi .n{color:#a33a30}
+.lhead{
+  font-size:12px;color:#7a7264;letter-spacing:.2em;font-family:var(--sans);
+  margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.18);
+}
+.lbig{
+  font-family:var(--kai);font-size:34px;letter-spacing:.3em;color:#241d14;
+  text-align:center;margin-top:110px;
+}
+.lsub{text-align:center;font-size:13px;color:#7a7264;margin-top:14px;letter-spacing:.06em}
+.lnext{
+  position:absolute;right:14px;bottom:12px;z-index:3;
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:#7a7264;
+  background:none;border:0;cursor:pointer;padding:10px 12px;transition:color .35s;
+}
+.lnext:hover{color:#241d14}
+
+/* ---------- pillbox (ch2) ---------- */
+.pillstage{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.pillbox{
+  width:150px;height:98px;border-radius:2px;position:relative;
+  background:linear-gradient(156deg,#ece8df,#cec8bd);
+  box-shadow:0 20px 44px rgba(0,0,0,.72),inset 0 0 0 1px rgba(255,255,255,.42);
+  padding:13px 13px 11px;text-align:left;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transform:rotate(var(--rot,-2deg));
+}
+.pillbox::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,#a8413a,#8e2a24);opacity:.34;
+}
+.pillbox .pb0{font-family:var(--sans);font-size:7px;color:#9c3a30;letter-spacing:.18em}
+.pillbox .pb1{font-family:var(--sans);font-size:12px;color:#2b2b33;letter-spacing:.02em;line-height:1.3;margin-top:2px}
+.pillbox .pb2{font-family:var(--sans);font-size:8px;color:#6e6e78;letter-spacing:.05em}
+.pillbox .pbstrip{
+  position:absolute;right:9px;bottom:9px;width:34px;height:20px;
+  background:repeating-linear-gradient(90deg,#bdb7ac 0 4px,#a8a297 4px 8px);
+  border-radius:1px;opacity:.5;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.insleaf{
+  position:relative;background:#f0ece2;color:#33302a;
+  padding:20px 20px 18px;font-size:11.5px;line-height:1.85;
+  box-shadow:0 20px 44px rgba(0,0,0,.66);
+  transform:rotate(1.2deg);width:min(292px,86vw);
+}
+.insleaf .it{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:#6b655a;margin-bottom:10px}
+.insleaf .pencil{
+  font-family:var(--kai);font-size:15px;color:#2a3a68;margin-top:14px;
+  padding-top:12px;border-top:1px dashed rgba(0,0,0,.16);
+  opacity:0;transition:opacity 1.1s;transform:rotate(-.6deg);
+}
+.insleaf .pencil.on{opacity:1}
+.lab{
+  background:#f6f3ec;color:#2a2823;padding:18px 18px 16px;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);width:min(258px,86vw);
+  font-family:var(--sans);font-size:11px;line-height:1.9;
+  transform:rotate(-.8deg);
+}
+.lab .lhead2{font-size:10px;letter-spacing:.18em;color:#7a7264;margin-bottom:12px}
+.labrow{display:flex;justify-content:space-between;border-bottom:1px dotted rgba(0,0,0,.14);padding:5px 0}
+.labrow b{font-weight:400;color:#a33a30;font-variant-numeric:tabular-nums}
+.labrow.ref{color:#8a8377;font-size:10px}
+
+/* ---------- lipstick (ch2) ---------- */
+.lipstage{display:flex;justify-content:center;padding:10px 0}
+.lip{position:relative;cursor:pointer;filter:drop-shadow(0 26px 46px rgba(0,0,0,.78))}
+.lip .bullet{transition:transform 1.6s cubic-bezier(.3,.9,.25,1)}
+.lip.up .bullet{transform:translateY(-16px)}
+
+/* ---------- chat (ch2) ---------- */
+.chatstage{display:flex;justify-content:center}
+.chat{
+  width:min(340px,88vw);background:#141416;border-radius:14px;
+  border:1px solid #2a2a30;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.85);
+}
+.chatbar{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  border-bottom:1px solid #202026;background:#18181c;
+  font-family:var(--sans);font-size:12.5px;color:#c9c6c1;
+}
+.chatbar .nm2{flex:1;text-align:center;margin-right:22px}
+.chatbody{padding:18px 14px 22px;min-height:250px;display:flex;flex-direction:column;gap:14px}
+.chattime{text-align:center;font-family:var(--sans);font-size:10px;color:#5a5a62;letter-spacing:.1em;margin:4px 0}
+.statusbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 16px 5px;font-family:var(--sans);font-size:10px;
+  color:#8d8b88;background:#18181c;letter-spacing:.08em;
+}
+.msg{position:relative;max-width:74%;padding:9px 12px;border-radius:11px;font-size:13.5px;line-height:1.65;font-family:var(--sans)}
+.msg.unread::after{
+  content:'';position:absolute;left:-15px;top:50%;transform:translateY(-50%);
+  width:7px;height:7px;border-radius:50%;background:#c0453a;
+  box-shadow:0 0 0 2px rgba(192,69,58,.16);
+}
+.msg.them{background:#26262c;color:#ded9d0;align-self:flex-start;border-bottom-left-radius:3px}
+
+.msg .tick{
+  display:block;font-size:9.5px;color:#7a7a82;margin-top:4px;letter-spacing:.06em;
+}
+.chatinput{
+  display:flex;align-items:center;gap:8px;padding:10px 14px 14px;
+  border-top:1px solid #202026;background:#18181c;
+}
+.chatinput .box{
+  flex:1;background:#222228;border-radius:16px;padding:8px 12px;
+  font-family:var(--sans);font-size:12px;color:#5a5a62;letter-spacing:.02em;
+  min-height:32px;display:flex;align-items:center;
+}
+.ghostline{
+  text-align:center;margin-top:16px;font-size:14.5px;line-height:2;
+  color:#6d6d75;min-height:2em;
+}
+.deleted{
+  margin-top:26px;border-top:1px solid #1c1c20;padding-top:22px;
+  text-align:center;
+}
+.deleted .dl{
+  font-family:var(--sans);font-size:13px;color:#5f5d59;line-height:2.1;
+  letter-spacing:.04em;
+}
+.deleted .dl s{color:#4a4a50;text-decoration-color:#5a3a3a}
+.deleted .dl b{font-weight:400;color:#a8a5a0}
+
+/* ---------- misc ---------- */
+.topbar{position:fixed;top:18px;right:20px;z-index:50;display:flex;gap:14px}
+.iconbtn{
+  background:none;border:0;color:#333336;cursor:pointer;padding:6px;
+  transition:color .4s;display:flex;
+}
+.iconbtn:hover{color:var(--dim)}
+.hidden{display:none !important}
+
+.stopbtn{
+  position:fixed;right:24px;bottom:22px;z-index:50;
+  font-family:var(--sans);font-size:13px;letter-spacing:.2em;
+  background:none;border:0;color:#2c2c2f;cursor:pointer;
+  padding:8px 10px;transition:color .5s,opacity .6s;opacity:0;
+  pointer-events:none;
+}
+.stopbtn.show{opacity:1;pointer-events:auto}
+.stopbtn:hover{color:var(--dim)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important}
+}
+@media (max-width:560px){
+  .sheet{padding:38px 26px 34px}
+  .stanza{font-size:16px}
+  .qtext{font-size:17px}
+  .phone{width:236px;height:480px}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ================= DOOR ================= -->
+  <section class="scene active" id="s-door">
+    <div class="wrap" id="doorWrap">
+      <p class="stanza" style="--d:.4s">这个游戏里，有八个人死了。</p>
+      <p class="stanza" style="--d:1.4s">他们都有各自的理由。<br>你会一个一个地认识他们，然后想同一件事：<br>那天我要是在，能不能拦住。</p>
+      <p class="stanza" style="--d:2.8s"><strong>拦不住。</strong></p>
+      <p class="stanza" style="--d:3.6s">进去之前，有几件事想跟你说清楚。</p>
+      <p class="stanza" style="--d:4.2s;font-size:16px;color:#a8a5a0">这一段大约半小时。没有追逐，没有惊吓，没有血。<br>只有文字、声音，和一些很普通的东西。<br>建议一个人，戴上耳机。</p>
+      <p class="stanza" style="--d:5.2s">还有一句。</p>
+      <p class="stanza" style="--d:6.0s">这不是一个让你“体验绝望”的游戏。<br>它是一个让你认出一个人的游戏。</p>
+      <p class="stanza" style="--d:7.0s"><strong>那个人可能是你。</strong></p>
+      <p class="stanza" style="--d:8.0s;color:#a8a5a0;font-size:16px">如果你现在状态不好，今天可以先不看。<br>它不会跑。</p>
+      <div class="acts" id="doorActs">
+        <button class="primary" onclick="go('form')">我进去</button>
+        <button onclick="go('exit')">今天算了</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXIT ================= -->
+  <section class="scene" id="s-exit">
+    <div class="wrap">
+      <p class="exitline" style="--d:.3s">好。</p>
+      <p class="exitline" style="--d:1.0s">门在这儿，什么时候都在。</p>
+      <p class="exitline" style="--d:2.2s">如果哪天想找个人说话：</p>
+      <p class="exitline tel" style="--d:2.9s">北京心理危机研究与干预中心　010-82951332</p>
+      <p class="exitline tel" style="--d:3.3s">希望 24 热线　400-161-9995</p>
+      <p class="exitline tel" style="--d:4.0s;font-size:12.5px;color:#4a4a4d">（这两个号码是真的。24 小时有人接。）</p>
+      <p class="exitline last" style="--d:5.4s">去吃点东西吧。</p>
+      <button class="backdoor" id="backdoor">回 到 门 口</button>
+    </div>
+  </section>
+
+  <!-- ================= FORM ================= -->
+  <section class="scene" id="s-form">
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="scene" id="s-result">
+    <div class="wrap" id="resultWrap"></div>
+  </section>
+
+  <!-- ================= PROLOGUE ================= -->
+  <section class="scene" id="s-pro">
+    <div class="wrap" style="max-width:560px">
+      <p class="stanza" style="--d:.2s">这个房间空了四天。</p>
+      <p class="stanza" style="--d:.9s;font-size:16px;color:#a8a5a0">你填的那张表，被夹在门后的夹子上。<br>夹子底下压着别的纸，你只看见了自己那张。</p>
+      <p class="stanza" style="--d:1.6s">桌上有一只鞋盒，盒盖敞着，没盖回去。</p>
+      <p class="stanza" style="--d:2.4s">盒子里三样东西，摆得很齐。</p>
+      <p class="stanza" style="--d:3.4s">像有人一件一件放进去的。</p>
+      <p class="stanza" style="--d:4.4s">你不记得是谁。</p>
+      <p class="stanza" style="--d:5.4s;color:#a8a5a0;font-size:16px">三样都是你的。</p>
+      <div class="acts" style="animation-delay:6.6s">
+        <button class="primary" onclick="go('box')">看 一 眼</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOX ================= -->
+  <section class="scene" id="s-box">
+    <div class="wrap" style="max-width:820px">
+      <div class="boxstage" id="boxStage">
+        <button class="obj" id="objNote" onclick="openObj('note')">
+          <div class="vis"><div class="sticky"><span>别找</span></div></div>
+          <div class="label">便 利 贴</div>
+        </button>
+        <button class="obj" id="objPhone" onclick="openObj('phone')">
+          <div class="vis"><div class="miniphone"></div></div>
+          <div class="label">手 机</div>
+        </button>
+        <button class="obj" id="objKey" onclick="openObj('key')">
+          <div class="vis"><svg class="minikey" width="66" height="120" viewBox="0 0 66 120" fill="none">
+            <circle cx="33" cy="26" r="19" stroke="#b08d57" stroke-width="4"/>
+            <circle cx="33" cy="26" r="7" stroke="#b08d57" stroke-width="2.4"/>
+            <rect x="29.6" y="44" width="6.8" height="62" rx="2" fill="#b08d57"/>
+            <rect x="36" y="82" width="13" height="6" fill="#b08d57"/>
+            <rect x="36" y="94" width="9" height="6" fill="#b08d57"/>
+          </svg></div>
+          <div class="label">钥 匙</div>
+        </button>
+      </div>
+      <p class="boxcap" id="boxCap">三样都是你的东西。<br>但你想不起来，它们为什么会在盒子里。</p>
+      <p class="boxprog" id="boxProg">看 过 0 / 3</p>
+      <div class="backrow" id="boxDoneRow"><button class="primary" id="boxDone">把 盒 子 盖 上</button></div>
+    </div>
+  </section>
+
+  <!-- ================= NOTE ================= -->
+  <section class="scene" id="s-note">
+    <div class="wrap" style="max-width:560px">
+      <div class="noteWrap">
+        <div class="note" id="note">
+          <div class="grain"></div>
+          <div class="fiber"></div>
+          <div class="emboss" id="noteEmboss">汤在锅里</div>
+          <div class="ink">别找</div>
+          <div class="sheen" id="noteSheen"></div>
+        </div>
+      </div>
+      <p class="hint" id="noteHint">铅笔在盒子里。</p>
+      <p class="narr" id="noteNarr"></p>
+      <div class="backrow"><button id="noteBack">放 回 去</button></div>
+    </div>
+  </section>
+
+  <!-- ================= PHONE ================= -->
+  <section class="scene" id="s-phone">
+    <div class="phonestage">
+      <div class="phone">
+        <div class="sidebtn" id="powerBtn" title="电源键"></div>
+        <div class="screen" id="screen">
+
+          <div class="scr on" id="scrOff"></div>
+
+          <div class="scr lock" id="scrLock">
+            <div class="wall">
+              <svg viewBox="0 0 240 520" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">
+                <defs>
+                  <clipPath id="crop"><polygon points="0,0 240,0 240,318 178,520 0,520"/></clipPath>
+                  <filter id="soft"><feGaussianBlur stdDeviation="1.1"/></filter>
+                </defs>
+                <g clip-path="url(#crop)">
+                  <rect width="240" height="520" fill="#3b332a"/>
+                  <rect width="240" height="520" fill="#2e281f" opacity=".55"/>
+                  <rect y="300" width="240" height="220" fill="#241f19"/>
+                  <g filter="url(#soft)" fill="#15120e">
+                    <rect x="16" y="238" width="26" height="94" rx="13"/>
+                    <rect x="48" y="222" width="28" height="110" rx="14"/>
+                    <rect x="82" y="248" width="24" height="84" rx="12"/>
+                    <rect x="112" y="214" width="28" height="118" rx="14"/>
+                    <rect x="146" y="256" width="22" height="76" rx="11"/>
+                    <rect x="174" y="240" width="26" height="92" rx="13"/>
+                    <rect x="6" y="318" width="34" height="58" rx="10"/>
+                    <rect x="196" y="322" width="34" height="54" rx="10"/>
+                    <rect x="92" y="332" width="26" height="46" rx="8"/>
+                  </g>
+                  <rect width="240" height="520" fill="#8a6a3a" opacity=".08"/>
+                </g>
+              </svg>
+            </div>
+            <div class="time">03:47</div>
+            <div class="date">11月28日　星期六</div>
+            <div class="swipe">向上滑动</div>
+          </div>
+
+          <div class="scr home" id="scrHome">
+            <div class="apps">
+              <button class="app" onclick="phoneGo('album')">
+                <div class="ico">
+                  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                    <rect x="2.5" y="4.5" width="21" height="17" rx="2.5" stroke="#7d7b78" stroke-width="1.4"/>
+                    <circle cx="9" cy="10.5" r="1.8" fill="#7d7b78"/>
+                    <path d="M3.5 18.5l6-5 5 4.2 3.5-2.8 4.5 3.6" stroke="#7d7b78" stroke-width="1.4" fill="none"/>
+                  </svg>
+                </div>
+                <div class="nm">相册</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="scr album" id="scrAlbum">
+            <div class="pbar"><button class="bk" onclick="phoneGo('home')">‹</button><span>相册</span></div>
+            <div class="grid1">
+              <div class="thumb" onclick="phoneGo('photo')">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="tbF" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#2c323a"/><stop offset="1" stop-color="#0a0c0f"/>
+                    </linearGradient>
+                    <linearGradient id="tbC" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#090a0c"/><stop offset="1" stop-color="#262b33"/>
+                    </linearGradient>
+                    <filter id="tbG" x="0" y="0" width="100%" height="100%">
+                      <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" seed="5"/>
+                      <feColorMatrix type="saturate" values="0"/>
+                    </filter>
+                  </defs>
+                  <rect width="100" height="100" fill="#0a0c0e"/>
+                  <polygon points="0,0 100,0 66,34 34,34" fill="url(#tbC)"/>
+                  <polygon points="0,0 34,34 0,100" fill="#121619"/>
+                  <polygon points="100,0 66,34 100,100" fill="#111518"/>
+                  <polygon points="34,34 66,34 100,100 0,100" fill="url(#tbF)"/>
+                  <rect x="36" y="14" width="28" height="20" fill="#111519"/>
+                  <rect x="43" y="20" width="14" height="14" fill="#0a0d10"/>
+                  <rect x="37" y="3" width="26" height="2.4" fill="#dfe9e3" opacity=".85"/>
+                  <ellipse cx="50" cy="4" rx="24" ry="6" fill="#cfdcd5" opacity=".13"/>
+                  <rect x="45" y="13" width="10" height="1.4" fill="#b9c7c0" opacity=".6"/>
+                  <line x1="50" y1="34" x2="50" y2="100" stroke="#39414a" stroke-width=".5" opacity=".4"/>
+                  <line x1="50" y1="34" x2="8" y2="100" stroke="#39414a" stroke-width=".5" opacity=".3"/>
+                  <line x1="50" y1="34" x2="92" y2="100" stroke="#39414a" stroke-width=".5" opacity=".3"/>
+                  <rect width="100" height="100" filter="url(#tbG)" opacity=".16"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="scr pview" id="scrPhoto">
+            <svg viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+              <defs>
+                <linearGradient id="pvCeil" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#08090b"/><stop offset=".55" stop-color="#15181c"/><stop offset="1" stop-color="#232830"/>
+                </linearGradient>
+                <linearGradient id="pvFloor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2a3037"/><stop offset=".22" stop-color="#1b1f24"/><stop offset=".65" stop-color="#12151a"/><stop offset="1" stop-color="#08090c"/>
+                </linearGradient>
+                <linearGradient id="pvWL" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0" stop-color="#20262c"/><stop offset=".55" stop-color="#121619"/><stop offset="1" stop-color="#07080a"/>
+                </linearGradient>
+                <linearGradient id="pvWR" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#1e242a"/><stop offset=".55" stop-color="#111518"/><stop offset="1" stop-color="#060709"/>
+                </linearGradient>
+                <radialGradient id="pvGlow" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#eef5f0" stop-opacity=".62"/>
+                  <stop offset=".34" stop-color="#a9bcb4" stop-opacity=".17"/>
+                  <stop offset="1" stop-color="#8a9d96" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="pvPool" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#c8d8d1" stop-opacity=".22"/>
+                  <stop offset="1" stop-color="#c8d8d1" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="pvVig" cx=".5" cy=".44" r=".76">
+                  <stop offset=".24" stop-color="#000" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#000" stop-opacity=".86"/>
+                </radialGradient>
+                <filter id="pvGrain" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" seed="11" result="n"/>
+                  <feColorMatrix in="n" type="saturate" values="0"/>
+                </filter>
+                <filter id="pvGrain2" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="3" seed="29" result="n"/>
+                  <feColorMatrix in="n" type="saturate" values="0"/>
+                </filter>
+                <filter id="pvBloom" x="-90%" y="-90%" width="280%" height="280%">
+                  <feGaussianBlur stdDeviation="7"/>
+                </filter>
+                <filter id="pvBloom2" x="-90%" y="-90%" width="280%" height="280%">
+                  <feGaussianBlur stdDeviation="2.4"/>
+                </filter>
+                <filter id="pvSoft"><feGaussianBlur stdDeviation=".9"/></filter>
+                <filter id="pvScene"><feGaussianBlur stdDeviation="1.05"/><feComponentTransfer><feFuncR type="linear" slope="1.26"/><feFuncG type="linear" slope="1.28"/><feFuncB type="linear" slope="1.3"/></feComponentTransfer></filter>
+              </defs>
+
+              <rect width="300" height="600" fill="#060709"/>
+
+              <g filter="url(#pvScene)">
+                <g transform="rotate(-1.15 150 300)">
+                  <polygon points="0,0 300,0 196,200 116,200" fill="url(#pvCeil)"/>
+                  <polygon points="0,0 116,200 0,600" fill="url(#pvWL)"/>
+                  <polygon points="300,0 196,200 300,600" fill="url(#pvWR)"/>
+                  <polygon points="116,200 196,200 300,600 0,600" fill="url(#pvFloor)"/>
+
+                  <rect x="116" y="96" width="80" height="104" fill="#111519"/>
+                  <rect x="136" y="124" width="40" height="76" fill="#0a0d10"/>
+                  <rect x="136" y="124" width="40" height="76" fill="none" stroke="#272e35" stroke-width="1"/>
+                  <rect x="145" y="146" width="22" height="24" fill="#161b20" opacity=".75"/>
+                  <rect x="136" y="196" width="40" height="4" fill="#0a0c0f"/>
+
+                  <g stroke="#39414a" stroke-width=".75" opacity=".42">
+                    <line x1="156" y1="200" x2="-150" y2="600"/>
+                    <line x1="156" y1="200" x2="26" y2="600"/>
+                    <line x1="156" y1="200" x2="158" y2="600"/>
+                    <line x1="156" y1="200" x2="286" y2="600"/>
+                    <line x1="156" y1="200" x2="470" y2="600"/>
+                  </g>
+                  <g stroke="#39414a" stroke-width=".65" opacity=".3">
+                    <line x1="95" y1="258" x2="215" y2="258"/>
+                    <line x1="78" y1="304" x2="232" y2="304"/>
+                    <line x1="55" y1="368" x2="256" y2="368"/>
+                    <line x1="22" y1="462" x2="288" y2="462"/>
+                  </g>
+
+                  <g stroke="#57626d" stroke-width="1.7" opacity=".5">
+                    <line x1="118" y1="213" x2="0" y2="262"/>
+                    <line x1="194" y1="213" x2="300" y2="262"/>
+                  </g>
+                  <g stroke="#3c444d" stroke-width=".9" opacity=".38">
+                    <line x1="118" y1="219" x2="0" y2="271"/>
+                    <line x1="194" y1="219" x2="300" y2="271"/>
+                  </g>
+
+                  <polygon points="0,108 54,146 54,338 0,404" fill="#0d1115" opacity=".9"/>
+                  <polygon points="0,108 54,146 54,338 0,404" fill="none" stroke="#282f36" stroke-width="1"/>
+                  <polygon points="300,130 250,162 250,346 300,412" fill="#0c1014" opacity=".85"/>
+                  <polygon points="300,130 250,162 250,346 300,412" fill="none" stroke="#262d34" stroke-width="1"/>
+
+                  <ellipse cx="152" cy="440" rx="104" ry="150" fill="url(#pvPool)"/>
+                  <ellipse cx="154" cy="300" rx="58" ry="66" fill="url(#pvPool)" opacity=".7"/>
+
+                  <ellipse cx="152" cy="34" rx="130" ry="50" fill="url(#pvGlow)"/>
+                  <rect x="102" y="30" width="100" height="7" rx="2.5" fill="#d3dfd8" opacity=".92" class="flick"/>
+                  <rect x="102" y="30" width="100" height="7" rx="2.5" fill="#f2f8f4" filter="url(#pvBloom)" opacity=".6"/>
+                  <rect x="102" y="30" width="100" height="7" rx="2.5" fill="#fff" filter="url(#pvBloom2)" opacity=".35"/>
+
+                  <ellipse cx="153" cy="84" rx="66" ry="26" fill="url(#pvGlow)" opacity=".55"/>
+                  <rect x="127" y="81" width="52" height="4.5" rx="1.6" fill="#c2cec7" opacity=".8"/>
+                  <rect x="127" y="81" width="52" height="4.5" rx="1.6" fill="#e8f1ec" filter="url(#pvBloom)" opacity=".42"/>
+
+                  <ellipse cx="154" cy="128" rx="36" ry="15" fill="url(#pvGlow)" opacity=".4"/>
+                  <rect x="139" y="126" width="30" height="3" rx="1" fill="#aab8b1" opacity=".62"/>
+
+                  <g opacity=".42" filter="url(#pvSoft)">
+                    <rect x="122" y="182" width="26" height="16" rx="2" fill="#07090b"/>
+                    <rect x="124" y="173" width="22" height="11" rx="2" fill="#090b0e"/>
+                  </g>
+                </g>
+              </g>
+
+              <rect width="300" height="600" fill="url(#pvVig)"/>
+              <rect width="300" height="600" filter="url(#pvGrain)" opacity=".2"/>
+              <rect width="300" height="600" filter="url(#pvGrain2)" opacity=".09" style="mix-blend-mode:screen"/>
+              <rect width="300" height="600" fill="#5f847e" opacity=".05"/>
+            </svg>
+
+            <button class="pbackhit" id="photoHit" onclick="phoneGo('album')" aria-label="返回相册"></button>
+
+            <div class="pbar over">
+              <button class="bk" onclick="phoneGo('album')">‹</button>
+              <span>IMG_0417</span>
+            </div>
+
+            <div class="pmeta">
+              <b>IMG_0417</b><br>
+              11月27日　03:44<br>
+              未命名位置
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="phonetip" id="phoneTip">点一下屏幕。</p>
+      <div class="backrow" style="margin-top:0"><button id="phoneBack">放 回 去</button></div>
+    </div>
+  </section>
+
+  <!-- ================= KEY ================= -->
+  <section class="scene" id="s-key">
+    <div class="wrap" style="max-width:560px">
+      <div class="keywrap" id="keyWrap">
+        <svg width="220" height="380" viewBox="0 0 220 380" fill="none">
+          <circle cx="110" cy="88" r="64" stroke="#b08d57" stroke-width="12"/>
+          <circle cx="110" cy="88" r="26" fill="#b08d57"/>
+          <rect x="99" y="148" width="22" height="196" rx="6" fill="#b08d57"/>
+          <rect x="121" y="268" width="44" height="19" fill="#b08d57"/>
+          <rect x="121" y="305" width="30" height="19" fill="#b08d57"/>
+          <text x="110" y="93" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#0a0a0b" letter-spacing="1">502</text>
+        </svg>
+      </div>
+      <p class="narr on" id="keyNarr" style="opacity:0"></p>
+      <div class="backrow"><button onclick="backToBox('key')">放 回 去</button></div>
+    </div>
+  </section>
+
+  <!-- ================= CH1 ================= -->
+  <section class="scene" id="s-ch1">
+    <div class="wrap" style="max-width:560px">
+      <p class="chlabel" style="--d:.3s">第 一 章　·　1 / 8</p>
+      <p class="chtitle" style="--d:.9s">姐 姐</p>
+      <p class="stanza" style="--d:1.7s">她的东西在书房，第三层书架。</p>
+      <p class="stanza" style="--d:2.5s">一个纸箱，贴着胶带。胶带上写着日期：<strong>11月19日</strong>。</p>
+      <p class="stanza" style="--d:3.2s">字是她的。</p>
+      <p class="stanza" style="--d:3.9s">你没敢拆。</p>
+      <p class="stanza" style="--d:4.9s;color:#a8a5a0;font-size:16px">她大你两岁。同一个学校，同一个班主任。<br>她四楼，你三楼。你每天多绕一层，从她教室门口过。</p>
+      <p class="stanza" style="--d:5.9s">箱子不重。</p>
+      <p class="stanza" style="--d:6.7s">十八年装进去，<br>还没有一床冬天的被子重。</p>
+      <p class="stanza" style="--d:7.6s">你想知道她为什么走。<br>先看她收起来的东西。</p>
+      <div class="acts" style="animation-delay:8.5s">
+        <button class="primary" id="ch1Go" onclick="go('uniform')">拆 开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= UNIFORM ================= -->
+  <section class="scene" id="s-uniform">
+    <div class="wrap" style="max-width:600px">
+      <div class="clothstage">
+        <div class="cloth">
+          <svg width="520" height="425" viewBox="0 0 440 360" fill="none">
+            <defs>
+              <radialGradient id="uVig" cx=".48" cy=".42" r=".66">
+                <stop offset=".28" stop-color="#000" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".78"/>
+              </radialGradient>
+              <linearGradient id="uFace" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a3aeb5"/><stop offset="1" stop-color="#8b969d"/>
+              </linearGradient>
+              <linearGradient id="uFold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#b3bec4"/><stop offset="1" stop-color="#98a3aa"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="220" cy="310" rx="166" ry="19" fill="#000" opacity=".7"/>
+            <path d="M74 156 L368 144 L374 272 L68 284 Z" fill="#717b83"/>
+            <path d="M80 148 L362 136 L368 268 L74 280 Z" fill="url(#uFace)"/>
+            <path d="M74 280 L368 268 L368 284 L74 296 Z" fill="#5d666d"/>
+            <path d="M80 148 L362 136 L363 202 L79 214 Z" fill="url(#uFold)"/>
+            <path d="M80 148 L362 136 L362 143 L80 155 Z" fill="#c2ccd1"/>
+            <path d="M80 148 L362 136 L368 268 L74 280 Z" fill="none" stroke="#6d777e" stroke-width="1" opacity=".55"/>
+            <line x1="79" y1="214" x2="363" y2="202" stroke="#6f7a81" stroke-width="1.6" opacity=".8"/>
+            <line x1="79" y1="215.6" x2="363" y2="203.6" stroke="#cdd6da" stroke-width=".8" opacity=".38"/>
+            <path d="M100 224 Q150 232 196 226" stroke="#7d888f" stroke-width=".9" fill="none" opacity=".6"/>
+            <path d="M250 262 Q300 256 344 250" stroke="#7d888f" stroke-width=".9" fill="none" opacity=".5"/>
+            <path d="M92 178 Q120 184 146 180" stroke="#7d888f" stroke-width=".8" fill="none" opacity=".4"/>
+            <path d="M196 146 L220 132 L244 142 L220 156 Z" fill="#202a36"/>
+            <path d="M196 146 L220 156 L212 176 L184 158 Z" fill="#293650"/>
+            <path d="M244 142 L220 156 L228 176 L256 156 Z" fill="#293650"/>
+            <path d="M205 147 L220 139 L235 146 L220 153 Z" fill="#aeb8b6"/>
+            <rect x="248" y="210" width="64" height="22" rx="1.5" fill="#e3e8e9" opacity=".72"/>
+            <text x="280" y="225" text-anchor="middle" font-size="10" fill="#39485a" font-family="system-ui,sans-serif" letter-spacing=".8">高三(7)</text>
+            <path d="M232 240 L322 234 L320 264 L234 270 Z" fill="none" stroke="#7f8a91" stroke-width="1.2"/>
+            <path d="M80 208 L36 222 L40 258 L84 244 Z" fill="#9ba6ad"/>
+            <path d="M80 208 L36 222 L40 258 L84 244 Z" fill="none" stroke="#6d777e" stroke-width="1"/>
+            <ellipse cx="52" cy="234" rx="8" ry="5" fill="#141f33" opacity=".66" transform="rotate(-16 52 234)"/>
+            <ellipse cx="57" cy="240" rx="3.4" ry="2.2" fill="#141f33" opacity=".5" transform="rotate(-16 57 240)"/>
+
+            <g id="candyG" opacity="0">
+              <ellipse cx="398" cy="272" rx="15" ry="5" fill="#000" opacity=".45"/>
+              <g transform="rotate(-15 398 263)">
+                <rect x="384" y="257" width="28" height="13" rx="6.5" fill="#cdb26a"/>
+                <path d="M384 263.5 L376 256 L376 270 Z" fill="#bda159"/>
+                <path d="M412 263.5 L420 256 L420 270 Z" fill="#bda159"/>
+                <line x1="389" y1="258" x2="389" y2="269" stroke="#b29550" stroke-width=".8" opacity=".7"/>
+              </g>
+            </g>
+
+            <rect x="26" y="200" width="64" height="64" class="hotrect" id="hotCuff" pointer-events="all"/>
+            <path d="M226 230 L330 224 L328 278 L228 284 Z" class="hotrect" id="hotPocket" pointer-events="all"/>
+          </svg>
+        </div>
+      </div>
+      <p class="cluenote" id="uniformNote">她的校服，叠得很平。<br>叠得比她妈妈叠得还好。</p>
+      <div class="backrow" style="margin-top:26px">
+        <button id="uniformBack">放 回 去</button>
+        <button class="primary hidden" id="uniformNext" onclick="go('essay')">她 写 过 的 字</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESSAY ================= -->
+  <section class="scene" id="s-essay">
+    <div class="wrap" style="max-width:620px">
+      <div class="paper" id="essayPaper">
+        <div class="ehead">我 的 妈 妈</div>
+        <div class="ebody" id="essayBody">
+          <p class="para" data-i="0"><span class="leadch" data-i="0">我</span>妈的手很粗。她在超市站一天，回来洗手要洗很久，指甲缝里总是黑的。她给我削苹果，皮一圈不断。我问她怎么削的，她说削多了就会了。</p>
+          <p class="para" data-i="1"><span class="leadch" data-i="1">不</span>记得她什么时候开始不吃饭。我们吃，她坐在旁边看。我说妈你怎么不吃，她说她吃过了。后来我发现锅里剩下的，她都留着第二天中午带去。</p>
+          <p class="para" data-i="2"><span class="leadch" data-i="2">想</span>让她歇一天。有一次我说妈你别去上班了，我养你。她笑了一下，说你还小。那天她还是去了，回来的时候鞋跟磨掉一块。</p>
+          <p class="para" data-i="3"><span class="leadch" data-i="3">活</span>到这个岁数，我才知道她也会累。</p>
+        </div>
+        <div class="eteacher">
+          情感真挚。但<span class="tmark" id="tmark">第四段</span>离题了，注意围绕中心。
+        </div>
+        <div class="escore">78</div>
+      </div>
+      <p class="ehint" id="essayHint">这是她高二的作文。纸角有折痕，折过很多次。</p>
+      <p class="enarr" id="essayNarr"></p>
+      <div class="backrow">
+        <button id="essayBack">放 回 去</button>
+        <button class="primary hidden" id="essayNext" onclick="go('score')">她 还 有 别 的 东 西</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCORE ================= -->
+  <section class="scene" id="s-score">
+    <div class="wrap" style="max-width:520px">
+      <div class="report">
+        <div class="rhead">期 末 成 绩 通 知 单</div>
+        <div class="rsub">高三（7）班　　学号 07</div>
+        <table class="rtable">
+          <tr><th style="text-align:left">考试</th><th>年级排名</th><th>班级</th></tr>
+          <tr><td style="text-align:left">高一上 · 期末</td><td class="rk">12</td><td class="rk" style="font-size:13px;color:#6b655a">2</td></tr>
+          <tr><td style="text-align:left">高一下 · 期末</td><td class="rk">14</td><td class="rk" style="font-size:13px;color:#6b655a">2</td></tr>
+          <tr class="drop"><td style="text-align:left">高二上 · 期中</td><td class="rk">96</td><td class="rk" style="font-size:13px;color:#8a8377">11</td></tr>
+          <tr class="drop"><td style="text-align:left">高二上 · 期末</td><td class="rk">287</td><td class="rk" style="font-size:13px;color:#8a8377">34</td></tr>
+          <tr class="drop"><td style="text-align:left">高三上 · 期中</td><td class="rk hitnum" id="rkLast">380</td><td class="rk" style="font-size:13px;color:#8a8377">41</td></tr>
+        </table>
+        <div class="rcomment">
+          <span class="cm" id="cmt">该生近期状态不佳，上课注意力不集中，作业质量下降。望家长多关心。</span>
+          <span class="rsign">班主任　<i class="signline"></i></span>
+        </div>
+        <div class="wallnote" id="wallNote">墙上那张，是高一上的。</div>
+      </div>
+      <p class="ehint" id="scoreHint">这张是从她书包夹层里翻出来的，折了四折。</p>
+      <p class="enarr" id="scoreNarr"></p>
+      <div class="backrow">
+        <button id="scoreBack">放 回 去</button>
+        <button class="primary hidden" id="scoreNext" onclick="go('mp3')">还 有 一 样</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MP3 ================= -->
+  <section class="scene" id="s-mp3">
+    <div class="wrap" style="max-width:720px">
+      <div class="mp3box">
+        <div class="mp3head">
+          <span class="mp3name">track_03.mp3</span>
+          <span class="mp3meta" id="mp3meta">单曲循环 327 次</span>
+        </div>
+        <canvas id="specCanvas" width="1280" height="640"></canvas>
+        <div class="mp3axis" id="mp3axis"><span>0:00</span><span>0:15</span><span>0:30</span></div>
+      </div>
+      <p class="ehint" id="mp3Hint">你把这盘 MP3 接到电脑上，跑了一遍频谱。</p>
+      <p class="enarr" id="mp3Narr"></p>
+      <div class="backrow">
+        <button id="mp3Back">放 回 去</button>
+        <button class="primary hidden" id="mp3Next" onclick="go('note2')">抽 屉 里 还 有</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NOTE2 ================= -->
+  <section class="scene" id="s-note2">
+    <div class="wrap" style="max-width:560px">
+      <div class="noteWrap">
+        <div class="stickyBig">
+          <div class="handwriting">姐，我数学考了92。</div>
+        </div>
+      </div>
+      <p class="ehint" id="note2Hint">纸箱最底下，压在一叠卷子下面。</p>
+      <p class="enarr" id="note2Narr"></p>
+      <div class="backrow"><button class="primary hidden" id="note2Next" onclick="go('ch1end')">…</button></div>
+    </div>
+  </section>
+
+  <!-- ================= CH1 END ================= -->
+  <section class="scene" id="s-ch1end">
+    <div class="wrap">
+      <p class="endline" style="--d:.6s">第一章 · 完</p>
+      <p class="endline" style="--d:1.8s;color:#8e8b84;font-size:15.5px">她的东西你都看过了。<br>还是不知道为什么。</p>
+      <p class="endline" style="--d:3.0s;color:#6a6864;font-size:14.5px">你把箱子推回书架第三层。<br>出来倒水的时候，看见客厅墙上还贴着一张。<br>她的，高一上。年级第十二名。</p>
+      <div class="titlecard" style="animation-delay:4.8s">
+        <div class="t" style="font-size:34px">妈 妈</div>
+        <div class="s">第 二 章　·　2 / 8</div>
+      </div>
+      <div class="acts" style="justify-content:center;animation-delay:6.6s">
+        <button class="primary" onclick="go('ch2')">走 过 去</button>
+        <button onclick="go('stop')">今 天 到 这 儿</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CH2 ================= -->
+  <section class="scene" id="s-ch2">
+    <div class="wrap" style="max-width:560px">
+      <p class="chlabel" style="--d:.3s">第 二 章　·　2 / 8</p>
+      <p class="chtitle" style="--d:.9s">妈 妈</p>
+      <p class="stanza" style="--d:1.8s">她的房间在走廊尽头。门开着。</p>
+      <p class="stanza" style="--d:2.6s">衣柜里，衣服按颜色排，从深到浅。</p>
+      <p class="stanza" style="--d:3.4s">不是她的习惯。<br>她从来不这么收。</p>
+      <p class="stanza" style="--d:4.4s">床头柜上有一个本子。翻开的地方，压着一支笔。</p>
+      <p class="stanza" style="--d:5.3s;color:#a8a5a0;font-size:16px">她记账，记了十九年。<br>每一笔都记。连一块五的葱。</p>
+      <p class="stanza" style="--d:6.3s">你想知道她最后那几天在想什么。<br>先看她记下的数。</p>
+      <div class="acts" style="animation-delay:7.2s">
+        <button class="primary" id="ch2Go" onclick="go('ledger')">翻 开</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEDGER ================= -->
+  <section class="scene" id="s-ledger">
+    <div class="wrap" style="max-width:520px">
+      <div class="ledgerwrap">
+        <div class="ledger" id="ledger">
+          <div class="lpage" id="lpage"></div>
+          <button class="lnext" id="lnext">翻 页 ›</button>
+        </div>
+      </div>
+      <p class="ehint" id="ledgerHint">她的字很小。为了在一页里多写几行。</p>
+      <p class="enarr" id="ledgerNarr"></p>
+      <div class="backrow">
+        <button id="ledgerBack">放 回 去</button>
+        <button class="primary hidden" id="ledgerNext" onclick="go('pill')">还 有 一 样</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PILL ================= -->
+  <section class="scene" id="s-pill">
+    <div class="wrap" style="max-width:620px">
+      <div class="pillstage" style="margin-bottom:26px">
+        <div class="pillbox" style="--rot:-3deg">
+          <div>
+            <div class="pb0">处 方 药</div>
+            <div class="pb1">盐酸舍曲林片</div>
+          </div>
+          <div class="pb2">50mg × 14片</div>
+          <div class="pbstrip"></div>
+        </div>
+        <div class="pillbox" style="--rot:1.6deg">
+          <div>
+            <div class="pb0">处 方 药</div>
+            <div class="pb1">盐酸舍曲林片</div>
+          </div>
+          <div class="pb2">50mg × 14片</div>
+          <div class="pbstrip"></div>
+        </div>
+        <div class="pillbox" style="--rot:-.8deg">
+          <div>
+            <div class="pb0">处 方 药</div>
+            <div class="pb1">盐酸舍曲林片</div>
+          </div>
+          <div class="pb2">50mg × 14片</div>
+          <div class="pbstrip"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
+        <div class="insleaf" id="insleaf">
+          <div class="it">说 明 书</div>
+          【用法用量】口服。成人每日一次，每次 50mg。<br>
+          【注意事项】本品起效较慢，通常需连续服用 2–4 周方可见效，请遵医嘱坚持服药，不可自行减量或停药。
+          <div class="pencil" id="pencil">隔一天一片，能省一半</div>
+        </div>
+        <div class="lab" id="lab">
+          <div class="lhead2">血 药 浓 度 检 测</div>
+          <div class="labrow"><span>舍曲林</span><b id="labVal">12</b></div>
+          <div class="labrow ref"><span>参考范围（稳态谷浓度）</span><span>20 – 50 ng/mL</span></div>
+          <div class="labrow" style="border:0;padding-top:8px;color:#8a8377;font-size:10px">
+            <span>采样时间　11月25日　08:12</span>
+          </div>
+        </div>
+      </div>
+      <p class="ehint" id="pillHint">三盒，空了两盒半。说明书背面有铅笔字。</p>
+      <p class="enarr" id="pillNarr"></p>
+      <div class="backrow">
+        <button id="pillBack">放 回 去</button>
+        <button class="primary hidden" id="pillNext" onclick="go('lip')">还 有 一 样</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIPSTICK ================= -->
+  <section class="scene" id="s-lip">
+    <div class="wrap" style="max-width:520px">
+      <div class="lipstage">
+        <div class="lip" id="lip">
+          <svg width="240" height="330" viewBox="0 0 240 330" fill="none">
+            <defs>
+              <linearGradient id="lipBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#1f1f25"/>
+                <stop offset=".18" stop-color="#4a4a55"/>
+                <stop offset=".42" stop-color="#3a3a44"/>
+                <stop offset=".78" stop-color="#26262d"/>
+                <stop offset="1" stop-color="#17171c"/>
+              </linearGradient>
+              <linearGradient id="lipBul" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c06a55"/><stop offset="1" stop-color="#8e4234"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="120" cy="306" rx="44" ry="10" fill="#000" opacity=".62"/>
+            <g class="bullet">
+              <path d="M104 118 L136 130 L136 158 L104 158 Z" fill="url(#lipBul)"/>
+              <path d="M104 118 L136 130 L136 136 L104 125 Z" fill="#cd7a63"/>
+            </g>
+            <rect x="100" y="130" width="40" height="34" fill="#33333c"/>
+            <rect x="100" y="130" width="40" height="34" fill="none" stroke="#55555f" stroke-width="1"/>
+            <rect x="100" y="130" width="40" height="3.4" fill="#66666f"/>
+            <rect x="90" y="162" width="60" height="136" rx="3" fill="url(#lipBody)"/>
+            <rect x="90" y="162" width="60" height="136" rx="3" fill="none" stroke="#4e4e59" stroke-width="1"/>
+            <rect x="93" y="166" width="3" height="128" fill="#9a9aa6" opacity=".28"/>
+            <rect x="90" y="176" width="60" height="2.6" fill="#b08d57" opacity=".5"/>
+            <rect x="102" y="206" width="36" height="24" fill="#e8e2d4" opacity=".1"/>
+            <text x="120" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#c9c4ba" letter-spacing="1">豆沙 03</text>
+            <rect x="90" y="288" width="60" height="10" fill="#1c1c22"/>
+          </svg>
+        </div>
+      </div>
+      <p class="ehint" id="lipHint">拧一下。</p>
+      <p class="enarr" id="lipNarr"></p>
+      <div class="backrow">
+        <button id="lipBack">放 回 去</button>
+        <button class="primary hidden" id="lipNext" onclick="go('wechat')">还 有 一 样</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WECHAT ================= -->
+  <section class="scene" id="s-wechat">
+    <div class="wrap" style="max-width:520px">
+      <div class="chatstage">
+        <div class="chat">
+          <div class="statusbar"><span>03:47</span><span>▮▮▮</span></div>
+          <div class="chatbar">
+            <span style="font-size:17px;line-height:1;color:#8d8b88">‹</span>
+            <span class="nm2">妈</span>
+          </div>
+          <div class="chatbody" id="chatBody">
+            <div class="chattime">11月27日　22:10</div>
+            <div class="msg them">今天冷不冷</div>
+            <div class="chattime">22:41</div>
+            <div class="msg them">被子换了没有</div>
+            <div class="chattime">11月28日　03:41</div>
+            <div class="msg them">今天炖了汤，都回来吃饭</div>
+            <div class="chattime">03:47</div>
+            <div class="msg them unread" id="msgLast" style="cursor:pointer">睡了吗</div>
+          </div>
+          <div class="chatinput"><div class="box" id="chatBox">输入…</div></div>
+        </div>
+      </div>
+      <p class="ehint" id="wechatHint">她的手机。消息都还在。</p>
+      <p class="enarr" id="wechatNarr"></p>
+      <div class="deleted hidden" id="deletedBox">
+        <div class="dl">
+          这条消息发出之前，她删掉了两句：
+        </div>
+        <div class="dl" style="margin-top:14px">
+          <s>妈今天有点难受</s><br>
+          <s>没事</s>
+        </div>
+        <div class="dl" style="margin-top:16px;color:#8e8b84">
+          最后发出来的是三个字：<b>睡了吗</b>
+        </div>
+      </div>
+      <div class="backrow">
+        <button id="wechatBack">放 回 去</button>
+        <button class="primary hidden" id="wechatNext" onclick="go('ch2end')">…</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CH2 END ================= -->
+  <section class="scene" id="s-ch2end">
+    <div class="wrap">
+      <p class="endline" style="--d:.6s">第二章 · 完</p>
+      <p class="endline" style="--d:1.9s;color:#8e8b84;font-size:15.5px">她那天晚上醒着。</p>
+      <p class="endline" style="--d:3.0s;color:#8e8b84;font-size:15.5px">你也醒着。</p>
+      <p class="endline" style="--d:4.1s;color:#a8a5a0;font-size:15.5px">隔着一堵墙。你们都没睡着。</p>
+      <p class="endline" style="--d:4.7s;color:#6a6864;font-size:14.5px">她没敲门。<br>她只敢发消息。</p>
+      <p class="endline" style="--d:5.4s">你没回。</p>
+      <div class="titlecard" style="animation-delay:7.6s">
+        <div class="t" style="font-size:34px">哥 哥</div>
+        <div class="s">第 三 章　·　3 / 8</div>
+      </div>
+      <p class="endline" style="--d:8.4s;color:#6a6864;font-size:13.5px;margin-top:22px">（第三章还没做完。到这儿，刚好。）</p>
+      <div class="acts" style="justify-content:center;animation-delay:10s">
+        <button class="primary" onclick="go('stop')">今 天 到 这 儿</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s-stop">
+    <div class="wrap" style="max-width:520px">
+      <p class="stanza" style="--d:.2s">停在这儿了。</p>
+      <p class="stanza" style="--d:1.1s">故事不会往前跑。那个晚上还在 03:47，没动。</p>
+      <p class="stanza" style="--d:2.2s;color:#a8a5a0;font-size:16px">想回去的时候，点一下就行。</p>
+      <p class="stanza" style="--d:3.4s;color:#6a6864;font-size:15px">不想回去了也没关系。<br>这本来就不是一件必须做完的事。</p>
+      <div class="acts" style="animation-delay:4.4s">
+        <button class="primary" id="resumeBtn">回去</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= END ================= -->
+  <section class="scene" id="s-end">
+    <div class="wrap">
+      <p class="endline" style="--d:.6s">盒子盖上了。</p>
+      <p class="endline" style="--d:1.6s;color:#8e8b84;font-size:15.5px">三样都在里面。</p>
+      <p class="endline" style="--d:2.6s">可你总觉得，少了一样。</p>
+      <div class="titlecard" style="animation-delay:4.2s">
+        <div class="t">活着</div>
+        <div class="s">序 章 · 完</div>
+      </div>
+      <p class="endline" style="--d:5.2s;color:#6a6864;font-size:13.5px;margin-top:22px">（这三样是你的。<br>接下来八章，不是。）</p>
+      <div class="acts" style="justify-content:center;animation-delay:6.2s">
+        <button class="primary" onclick="go('ch1')">去 书 房</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="topbar">
+  <button class="iconbtn" id="muteBtn" title="静音">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M4 7h3l4-3v10l-4-3H4z" stroke-linejoin="round"/>
+      <path d="M13 6.5c1.2 1.4 1.2 3.6 0 5" stroke-linecap="round" id="wave"/>
+    </svg>
+  </button>
+</div>
+<button class="stopbtn" id="stopBtn">停</button>
+
+<style>
+.flick{animation:flick 6.5s infinite}
+@keyframes flick{0%,42%,46%,100%{opacity:1}43%,45%{opacity:.15}70%,72%{opacity:.55}}
+</style>
+
+<script>
+/* ============ 章节进度 ============ */
+const CH1=['uniform','essay','score','mp3','note2'];
+const CH2=['ledger','pill','lip','wechat'];
+const seenItem={};
+function syncChapter(ch,list,btnId,firstLabel){
+  const b=document.getElementById(btnId);
+  if(!b) return;
+  const left=list.filter(k=>!seenItem[k]);
+  if(!left.length){
+    b.textContent='都 看 过 了';
+    b.onclick=()=>go(ch==='ch1'?'ch1end':'ch2end');
+  }else if(left.length===list.length){
+    b.textContent=firstLabel;
+    b.onclick=()=>go(left[0]);
+  }else{
+    b.textContent='还 有 '+left.length+' 样';
+    b.onclick=()=>go(left[0]);
+  }
+}
+
+/* ============ scene manager ============ */
+let current='door';
+let prevScene='door';
+let pendingSwitch=null;
+function go(id){
+  const to=document.getElementById('s-'+id);
+  if(current===id) return;
+  document.querySelectorAll('.scene').forEach(el=>el.classList.remove('active'));
+  if(pendingSwitch) clearTimeout(pendingSwitch);
+  pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
+  current=id;
+  document.getElementById('stopBtn').classList.toggle('show',
+    ['form','result','box','note','phone','key','end','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end'].includes(id));
+  if(REPLAY.includes(id)) replay(to);
+  if(id==='form' && !formInit){ formInit=true; renderIntro(); }
+  if(id==='box'){ refreshBox(); }
+  if(id==='uniform'){ initUniform(); }
+  if(id==='essay'){ initEssay(); }
+  if(id==='score'){ initScore(); }
+  if(id==='mp3'){ initMp3(); }
+  if(id==='note2'){ initNote2(); }
+  if(id==='ledger'){ initLedger(); }
+  if(id==='pill'){ initPill(); }
+  if(id==='lip'){ initLip(); }
+  if(id==='wechat'){ initWechat(); }
+  if(CH1.includes(id)) seenItem[id]=true;
+  if(CH2.includes(id)) seenItem[id]=true;
+  if(id==='ch1') syncChapter('ch1',CH1,'ch1Go','拆 开');
+  if(id==='ch2') syncChapter('ch2',CH2,'ch2Go','翻 开');
+}
+
+/* ============ stop ============ */
+function replay(scene){
+  scene.querySelectorAll('.stanza,.exitline,.endline,.titlecard').forEach(el=>{
+    el.style.animation='none';
+    void el.offsetWidth;
+    el.style.animation='';
+  });
+}
+const REPLAY=['exit','stop','end','pro'];
+
+document.getElementById('stopBtn').addEventListener('click',()=>{
+  if(current==='stop') return;
+  prevScene=current;
+  go('stop');
+});
+function resumeFromStop(){
+  const back=['note','phone','key'].includes(prevScene)?'box':prevScene;
+  go(back);
+  if(back==='box') refreshBox();
+}
+document.getElementById('resumeBtn').addEventListener('click',resumeFromStop);
+
+/* ============ door ============ */
+document.getElementById('doorWrap').addEventListener('click',e=>{
+  if(e.target.tagName==='BUTTON') return;
+  document.getElementById('s-door').classList.add('all');
+});
+setTimeout(()=>{document.getElementById('s-door').classList.add('all');},9000);
+
+document.getElementById('backdoor').addEventListener('click',()=>go('door'));
+
+/* 序章：点一下直接把字放完，不用等 */
+document.getElementById('s-pro').addEventListener('click',e=>{
+  if(e.target.tagName==='BUTTON') return;
+  e.currentTarget.classList.add('all');
+});
+
+/* ============ audio ============ */
+let ac=null,muted=false;
+function ensureAudio(){
+  if(!ac){ try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+  if(ac.state==='suspended') ac.resume();
+  return ac;
+}
+function ding(){
+  if(muted) return;
+  const a=ensureAudio(); if(!a) return;
+  const t=a.currentTime;
+  [1318,1975].forEach((f,i)=>{
+    const o=a.createOscillator(),g=a.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(i?0.045:0.09,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+    o.connect(g).connect(a.destination);
+    o.start(t); o.stop(t+0.6);
+  });
+}
+document.getElementById('muteBtn').addEventListener('click',()=>{
+  muted=!muted;
+  document.getElementById('wave').style.opacity=muted?'0.15':'1';
+});
+
+/* ============ form ============ */
+const QUESTIONS=[
+  {n:'一',k:'睡眠',q:'你晚上几点睡？早上几点醒？',o:[
+    '睡得着，醒得也正常','躺很久才睡着','睡得着，但总在闹钟前醒，醒了就再睡不着','分不清白天黑夜']},
+  {n:'二',k:'食欲',q:'你上一次觉得饿，是什么时候？',o:[
+    '今天','这几天','想不起来了','饿，但不想吃']},
+  {n:'三',k:'表达',q:'有人问你“你怎么了”，你怎么回答？',o:[
+    '说清楚了','说“没事”','不说话','没有人问过']},
+  {n:'四',k:'快感',q:'你上一次因为一件小事高兴，是什么时候？',o:[
+    '这周有过','想不起来了','有过，但当时就知道不该高兴','你高兴的时候，会先看一眼别人的脸色']},
+  {n:'五',k:'社交',q:'如果有人现在敲你的门，你第一个念头是？',o:[
+    '谁啊','希望他走','不想动','你已经很久没有等人敲门了']},
+  {n:'六',k:'独处',q:'一个人的时候，你会开着电视或者音乐吗？',o:[
+    '不会','会，习惯了','会，而且必须有人说话的声音','会，但声音要很小，小到听不清']},
+  {n:'七',k:'承担',q:'家里有事的时候，你第一个念头是不是“我来”？',o:[
+    '不是','有时候是','总是。别人还没开口，我已经在做了','我做完了，但没有人知道是我做的']},
+  {n:'八',k:'未来',q:'你能想象出明年这个时候，你在做什么吗？',o:[
+    '能，很清楚','能，但很模糊','想象不出来','我想象过，但那个画面里没有我']},
+  {n:'九',k:'存在',q:'你有没有想过，如果你不在了，谁会最难过？',o:[
+    '想过，很清楚','想过，但想不出来','没想过','想过，觉得他们过一阵就好了']}
+];
+const answers=new Array(9).fill(null);
+let formInit=false, qIndex=0;
+const sheet=document.getElementById('sheet');
+
+function renderIntro(){
+  sheet.innerHTML=`
+    <h1>入院登记</h1>
+    <div class="rule"></div>
+    <div class="field"><label>姓名</label><input id="fName" maxlength="12" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label>年龄</label><input id="fAge" maxlength="3" inputmode="numeric" autocomplete="off"></div>
+    <div class="lead">
+      以下九个问题，是关于你的。<br>
+      请按最近两周的实际情况回答。
+      <div class="small">
+        不想答的，可以跳过。跳过任何一题，都不会影响什么。<br>
+        这些答案不会离开这台设备。
+      </div>
+    </div>
+    <div class="skiprow" style="justify-content:center;margin-top:44px"><button class="startbtn" id="startBtn">开 始</button></div>
+  `;
+  document.getElementById('startBtn').onclick=()=>{ qIndex=0; renderQ(); };
+  sheet.style.opacity=1;
+}
+
+function renderQ(){
+  const q=QUESTIONS[qIndex];
+  sheet.innerHTML=`
+    <div class="qhead"><span>第 ${q.n} 题</span><span style="color:#c9c1b0">·</span><span style="letter-spacing:.3em">${q.k}</span></div>
+    <div class="qtext">${q.q}</div>
+    <div class="opts" id="opts"></div>
+    <div class="skiprow"><button class="skip" id="skipBtn">跳过</button></div>
+  `;
+  const box=document.getElementById('opts');
+  q.o.forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="circle"></span><span class="txt">${txt}</span>`;
+    b.onclick=()=>pick(i,b);
+    box.appendChild(b);
+  });
+  document.getElementById('skipBtn').onclick=()=>{ answers[qIndex]=null; next(); };
+  sheet.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease'});
+}
+function pick(i,el){
+  answers[qIndex]=i;
+  el.classList.add('sel');
+  document.querySelectorAll('#opts .opt').forEach(o=>{ if(o!==el) o.style.opacity=.35; });
+  setTimeout(next,340);
+}
+function next(){
+  qIndex++;
+  if(qIndex<QUESTIONS.length) renderQ();
+  else showResult();
+}
+
+function isHighRisk(){
+  const a=answers;
+  if(a[8]===3) return true;
+  if(a[7]===3) return true;
+  if(a[6]===3) return true;
+  if(a[1]===2 && (a[8]===1||a[8]===3)) return true;
+  return false;
+}
+function riskLine(){
+  const a=answers;
+  if(a[8]===3) return '刚才第九题，你选的是“想过，觉得他们过一阵就好了”。';
+  if(a[7]===3) return '刚才第八题，你选的是“我想象过，但那个画面里没有我”。';
+  if(a[6]===3) return '刚才第七题，你选的是“我做完了，但没有人知道是我做的”。';
+  return '刚才那两道题，你选得有点重。';
+}
+function showResult(){
+  const hi=isHighRisk();
+  const w=document.getElementById('resultWrap');
+  const base=`
+    <p class="res" style="--d:.2s">登记好了。</p>
+    <p class="res" style="--d:.9s">七楼，712。探视时间二十分钟。</p>
+    <p class="res soft" style="--d:1.6s">随时可以出来。<br>按 Esc，或者右下角那个字：停。</p>
+  `;
+  const warn=`
+    <p class="res" style="--d:2.4s">进去之前，还有一句。</p>
+    <p class="res warn" style="--d:3.1s">${riskLine()}</p>
+    <p class="res" style="--d:4.0s">这句话，是这个游戏里那个人也信的。<br>他信了四天。</p>
+    <p class="res soft" style="--d:4.9s">我不给你下结论。<br>我只是想让你知道——这句话不太对。</p>
+    <p class="res" style="--d:5.7s">他们不会“过一阵就好”。<br>你妈不会。你奶奶不会。你外婆不会。</p>
+    <p class="res" style="--d:6.5s">她们会难过很久，久到你想象不到。</p>
+    <p class="res" style="--d:7.2s">这不是你的错，也不是你的债。<br>这只说明，你在她们那儿，很重。</p>
+    <p class="res soft" style="--d:8.0s">要是愿意，进去之前可以先跟人说说话：</p>
+    <p class="res tel" style="--d:8.6s">010-82951332　·　400-161-9995</p>
+    <p class="res soft" style="--d:9.3s">说完再进去也行。门不锁。</p>
+  `;
+  w.innerHTML=base+(hi?warn:'')+`
+    <p class="res last" style="--d:${hi?10.2:2.4}s">这张表不诊断任何东西。<br>它只是让你看清楚，你刚才写了什么。</p>
+    <div style="margin-top:40px"><button class="primary" onclick="go('pro')">我进去</button></div>
+  `;
+  go('result');
+}
+
+/* ============ box ============ */
+const visited={note:false,phone:false,key:false};
+function markSeen(k){
+  if(visited[k]) return;
+  visited[k]=true;
+  refreshBox();
+}
+function refreshBox(){
+  document.getElementById('objNote').classList.toggle('done',visited.note);
+  document.getElementById('objPhone').classList.toggle('done',visited.phone);
+  document.getElementById('objKey').classList.toggle('done',visited.key);
+  const n=(visited.note?1:0)+(visited.phone?1:0)+(visited.key?1:0);
+  const prog=document.getElementById('boxProg');
+  const row=document.getElementById('boxDoneRow');
+  const cap=document.getElementById('boxCap');
+  if(!prog||!row) return;
+  if(n>=3){
+    if(cap) cap.innerHTML='三样都看过了。<br>你还是想不起来。';
+    prog.textContent='';
+    prog.classList.add('full');
+    row.classList.add('on');
+  }else{
+    if(cap) cap.innerHTML='三样都是你的东西。<br>但你想不起来，它们为什么会在盒子里。';
+    prog.textContent='还 有 '+(3-n)+' 样 没 看';
+    prog.classList.remove('full');
+    row.classList.remove('on');
+  }
+}
+function openObj(k){
+  if(k==='note'){ go('note'); initNote(); }
+  if(k==='phone'){ go('phone'); resetPhone(); }
+  if(k==='key'){ go('key'); initKey(); }
+}
+function backToBox(){ refreshBox(); go('box'); }
+
+/* ============ note: 侧光看压痕 ============ */
+let noteReady=false;
+let noteTimers=[];
+function initNote(){
+  const note=document.getElementById('note');
+  const emb=document.getElementById('noteEmboss');
+  const sheen=document.getElementById('noteSheen');
+  const narr=document.getElementById('noteNarr');
+  const hint=document.getElementById('noteHint');
+
+  noteTimers.forEach(t=>clearTimeout(t)); noteTimers=[];
+  const later=(fn,ms)=>noteTimers.push(setTimeout(fn,ms));
+
+  narr.classList.remove('on'); narr.textContent='';
+  hint.classList.remove('on'); hint.textContent='';
+  note.style.transform='rotate(-1.6deg)';
+  note.style.boxShadow='0 40px 90px rgba(0,0,0,.7)';
+  emb.style.opacity='0'; sheen.style.opacity='0';
+
+  const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+  let curX=0,curY=0,bx=0,by=0,sx=0,sy=0;
+  let holding=false,demoing=false,done=false,seenTimer=null;
+
+  function apply(){
+    const mag=Math.min(1,Math.hypot(curX,curY));
+    note.style.transform=
+      'perspective(1100px) rotateX('+(-curY*19).toFixed(2)+'deg) rotateY('+(curX*19).toFixed(2)+'deg) rotate(-1.6deg)';
+    note.style.boxShadow=
+      (-curX*46).toFixed(1)+'px '+(44+curY*26).toFixed(1)+'px 90px rgba(0,0,0,.72)';
+
+    const raw=clamp((mag-0.17)/0.5,0,1);
+    const v=done?Math.max(raw,0.5):raw;
+    emb.style.opacity=(v*0.98).toFixed(3);
+    emb.style.color='rgba(46,36,22,'+(0.02+v*0.15).toFixed(3)+')';
+    emb.style.textShadow=
+      '0 '+(1.2+v*2.2).toFixed(2)+'px 0 rgba(255,255,255,'+(0.45+v*0.5).toFixed(2)+'),'+
+      '0 -'+(0.4+v*1.5).toFixed(2)+'px 0 rgba(0,0,0,'+(0.05+v*0.16).toFixed(2)+')';
+    sheen.style.opacity=(v*0.55).toFixed(3);
+    sheen.style.transform=
+      'translate('+(-curX*22).toFixed(1)+'%,'+(curY*13).toFixed(1)+'%) rotate('+(curY*3).toFixed(1)+'deg)';
+
+    if(demoing||done) return;
+    if(raw>0.55){
+      if(!seenTimer) seenTimer=setTimeout(()=>{seenTimer=null;done=true;reveal();},420);
+    }else if(raw<=0.47 && seenTimer){
+      clearTimeout(seenTimer); seenTimer=null;
+    }
+  }
+
+  function reveal(){
+    hint.classList.remove('on');
+    markSeen('note');
+    later(()=>{ narr.textContent='上一页的字，被压进了这张纸里。'; narr.classList.add('on'); },420);
+    later(()=>{ narr.innerHTML='汤在锅里。'; },3500);
+    later(()=>{ narr.innerHTML='汤在锅里。<br><span style="color:#5f5d58">笔压得很重。像怕人看不见。</span>'; },7400);
+  }
+
+  /* 自动演示一次：纸自己侧了一下，字闪了一下 */
+  function demo(){
+    if(holding||done) return;
+    demoing=true;
+    const t0=performance.now(), dur=2000;
+    (function step(now){
+      if(holding||done){demoing=false;return;}
+      const p=Math.min(1,(now-t0)/dur);
+      const s=Math.sin(p*Math.PI);
+      curX=s*0.44; curY=-s*0.31;
+      apply();
+      if(p<1) requestAnimationFrame(step);
+      else{ curX=0;curY=0;demoing=false;apply(); }
+    })(t0);
+  }
+
+  /* 兜底：一直没弄出来，就自己侧过去 */
+  function autoTilt(){
+    if(holding||done) return;
+    const t0=performance.now(), dur=1500, x0=curX, y0=curY;
+    (function step(now){
+      if(holding||done) return;
+      const p=Math.min(1,(now-t0)/dur);
+      const e=1-Math.pow(1-p,3);
+      curX=x0+(0.74-x0)*e; curY=y0+(-0.48-y0)*e;
+      apply();
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  note.onpointerdown=e=>{
+    holding=true; demoing=false;
+    try{ note.setPointerCapture(e.pointerId); }catch(err){}
+    sx=e.clientX; sy=e.clientY; bx=curX; by=curY;
+    hint.classList.remove('on');
+  };
+  note.onpointermove=e=>{
+    if(!holding) return;
+    curX=clamp(bx+(e.clientX-sx)/170,-1,1);
+    curY=clamp(by+(e.clientY-sy)/170,-1,1);
+    apply();
+  };
+  note.onpointerup=()=>{holding=false;};
+  note.onpointercancel=()=>{holding=false;};
+
+  later(()=>{ if(!done){ hint.textContent='纸上除了那两个字，还有别的。'; hint.classList.add('on'); } },3400);
+  later(demo,5200);
+  later(()=>{ if(!done) hint.textContent='正面看不出来。'; },7600);
+  later(()=>{ if(!done) hint.textContent='按住它，往一边侧。'; },11800);
+  later(()=>{ if(!done) hint.textContent='侧过来，对着光。'; },16800);
+  later(autoTilt,20000);
+
+  noteReady=true;
+}
+document.getElementById('noteBack').onclick=()=>backToBox('note');
+
+/* ============ phone ============ */
+let phoneOn=false;
+function resetPhone(){
+  phoneOn=false;
+  document.querySelectorAll('#screen .scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById('scrOff').classList.add('on');
+  const tip=document.getElementById('phoneTip');
+  tip.textContent='点一下屏幕。';
+  tip.classList.remove('on');
+}
+function phoneGo(which){
+  document.querySelectorAll('#screen .scr').forEach(s=>s.classList.remove('on'));
+  const tip=document.getElementById('phoneTip');
+  if(which==='home'){ document.getElementById('scrHome').classList.add('on'); tip.textContent='桌面上只有一个应用。通知是关着的。'; }
+  if(which==='album'){ document.getElementById('scrAlbum').classList.add('on'); tip.textContent='相册里只有一张照片。'; }
+  if(which==='photo'){
+    document.getElementById('scrPhoto').classList.add('on');
+    tip.textContent='轻点照片，或按左上角，回到相册。';
+    markSeen('phone');
+  }
+  tip.classList.add('on');
+}
+document.getElementById('phoneBack').onclick=()=>backToBox();
+document.getElementById('boxDone').onclick=()=>go('end');
+function powerOn(){
+  if(phoneOn) return;
+  phoneOn=true;
+  ding();
+  setTimeout(()=>{
+    document.getElementById('scrOff').classList.remove('on');
+    document.getElementById('scrLock').classList.add('on');
+    const tip=document.getElementById('phoneTip');
+    tip.textContent='时间停在 03:47。向上滑。';
+    tip.classList.add('on');
+  },420);
+}
+document.getElementById('powerBtn').addEventListener('click',powerOn);
+document.getElementById('scrOff').addEventListener('click',powerOn);
+document.getElementById('scrLock').addEventListener('pointerup',()=>{
+  if(!phoneOn) return;
+  if(document.getElementById('scrHome').classList.contains('on')) return;
+  document.getElementById('scrLock').classList.remove('on');
+  document.getElementById('scrHome').classList.add('on');
+  const tip=document.getElementById('phoneTip');
+  tip.textContent='桌面上只有一个应用。通知是关着的。';
+  tip.classList.add('on');
+});
+
+/* ============ key ============ */
+function initKey(){
+  const w=document.getElementById('keyWrap');
+  const n=document.getElementById('keyNarr');
+  w.classList.remove('turned');
+  n.style.opacity=0; n.textContent='';
+  setTimeout(()=>{ w.classList.add('turned'); },600);
+  setTimeout(()=>{
+    n.textContent='柄上刻着 502。齿磨圆了。';
+    n.style.transition='opacity 1.2s'; n.style.opacity=1;
+    markSeen('key');
+  },1600);
+  setTimeout(()=>{
+    n.innerHTML='不是用得久。<br>是同一个方向，转了太多遍。';
+  },5200);
+  setTimeout(()=>{
+    n.innerHTML='不是用得久。<br>是同一个方向，转了太多遍。<br><br>'+
+      '<span style="color:#8e8b84;font-size:15px">钥匙圈上还挂着一个塑料牌。<br>床号，姓名，一个条形码。</span>';
+  },8800);
+  setTimeout(()=>{
+    n.innerHTML='不是用得久。<br>是同一个方向，转了太多遍。<br><br>'+
+      '<span style="color:#8e8b84;font-size:15px">钥匙圈上还挂着一个塑料牌。<br>床号，姓名，一个条形码。</span><br><br>'+
+      '<span style="color:#c9c5be;font-size:16px">你把牌子翻过去，压在手心里。<br>凉的。</span>';
+  },12400);
+}
+
+/* ============ essay ============ */
+function initEssay(){
+  document.querySelectorAll('#essayBody .leadch').forEach(s=>s.classList.remove('circled'));
+  document.getElementById('essayNarr').innerHTML='';
+  document.getElementById('essayHint').textContent='这是她高二的作文。纸角有折痕，折过很多次。';
+  document.getElementById('essayNext').classList.add('hidden');
+}
+document.querySelectorAll('#essayBody .leadch').forEach(el=>{
+  el.addEventListener('click',()=>{
+    if(el.classList.contains('circled')) return;
+    el.classList.add('circled');
+    document.getElementById('essayHint').textContent='';
+    checkEssay();
+  });
+});
+document.getElementById('tmark').addEventListener('click',()=>{
+  const p=document.querySelector('#essayBody .leadch[data-i="3"]');
+  if(!p.classList.contains('circled')){
+    p.classList.add('circled');
+    document.getElementById('essayHint').textContent='老师圈的是每段的第一个字。';
+  }
+  checkEssay();
+});
+document.getElementById('essayBack').onclick=()=>go('ch1');
+function checkEssay(){
+  const n=document.querySelectorAll('#essayBody .leadch.circled').length;
+  if(n<4) return;
+  const narr=document.getElementById('essayNarr');
+  document.getElementById('essayHint').textContent='';
+  narr.innerHTML='<span class="reveal4">我不想活</span>';
+  setTimeout(()=>{ document.getElementById('essayNext').classList.remove('hidden'); },2600);
+  setTimeout(()=>{
+    narr.innerHTML='<span class="reveal4">我不想活</span><br><span style="color:#7a7770;font-size:15px">四段，四个字。</span>';
+  },2000);
+  setTimeout(()=>{
+    narr.innerHTML='<span class="reveal4">我不想活</span><br><span style="color:#7a7770;font-size:15px">四段，四个字。</span><br><span style="color:#8e8b84;font-size:15px">她的语文老师看了三遍，只看出第四段离题。</span>';
+  },4200);
+}
+
+/* ============ mp3 spectrum ============ */
+const SPEC={W:1280,H:640,fmax:22050,tmax:30,zoom:false,band:18000,ready:false};
+const MASKTXT='看见我';
+let MASK=null;
+const PAL=(function(){
+  function h2r(p,q,t){ if(t<0)t+=1; if(t>1)t-=1;
+    if(t<1/6)return p+(q-p)*6*t; if(t<1/2)return q;
+    if(t<2/3)return p+(q-p)*(2/3-t)*6; return p; }
+  function hsl(h,s,l){
+    if(s===0){const v=Math.round(l*255);return[v,v,v];}
+    const q=l<0.5?l*(1+s):l+s-l*s, p2=2*l-q;
+    return [Math.round(h2r(p2,q,h+1/3)*255),Math.round(h2r(p2,q,h)*255),Math.round(h2r(p2,q,h-1/3)*255)];
+  }
+  const arr=[];
+  for(let i=0;i<256;i++){
+    const v=i/255;
+    arr.push(hsl((268-228*v)/360, (0.62+0.30*v), 0.05+Math.pow(v,0.82)*0.66));
+  }
+  return arr;
+})();
+function buildMask(){
+  if(MASK) return MASK;
+  const w=480,h=64;
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const g=c.getContext('2d');
+  g.fillStyle='#000'; g.fillRect(0,0,w,h);
+  g.fillStyle='#fff';
+  g.font='600 52px "Microsoft YaHei","PingFang SC",sans-serif';
+  g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(MASKTXT,w/2,h/2+3);
+  MASK={w,h,data:g.getImageData(0,0,w,h).data};
+  return MASK;
+}
+function specY(f,y0,y1){ return SPEC.H*(1-(f-y0)/(y1-y0)); }
+function specF(y,y0,y1){ return y1-(y/SPEC.H)*(y1-y0); }
+function drawSpec(){
+  const cv=document.getElementById('specCanvas');
+  if(!cv) return;
+  const g=cv.getContext('2d');
+  const W=SPEC.W,H=SPEC.H;
+  const y0=SPEC.zoom?16000:0;
+  const y1=SPEC.zoom?20000:SPEC.fmax;
+  const m=buildMask();
+
+  /* ---- 底噪 + 谐波，逐像素 ---- */
+  const img=g.createImageData(W,H);
+  const d=img.data;
+  const harm=[170,340,510,680,850,1020,1360,1700,2380,3060,4080,5440];
+  const hy=harm.map(f=>specY(f,y0,y1));
+  const baseNoise=new Float32Array(W);
+  for(let i=0;i<W;i++) baseNoise[i]=Math.random();
+  for(let y=0;y<H;y++){
+    const f=specF(y,y0,y1);
+    let base;
+    if(SPEC.zoom){
+      base=0.17;
+    }else{
+      base=Math.pow(1-Math.min(1,f/SPEC.fmax),1.75);
+    }
+    /* 谐波增益 */
+    let hg=0;
+    for(let i=0;i<hy.length;i++){
+      const dd=Math.abs(y-hy[i]);
+      if(dd<3.2) hg=Math.max(hg,(1-dd/3.2)*(0.55-i*0.035));
+    }
+    const rowBase=base*(0.30+Math.random()*0.62)+hg*0.55;
+    for(let x=0;x<W;x++){
+      const t=x/W*SPEC.tmax;
+      const wob=0.80+0.13*Math.sin(t*0.62+1.3)+0.08*Math.sin(t*2.17+0.4)+0.05*Math.sin(t*4.9+2.1);
+      let v=rowBase*(0.55+0.75*(baseNoise[x]*0.72+Math.random()*0.28))*wob;
+      if(v>1) v=1;
+      const c=PAL[(v*255)|0];
+      const o=(y*W+x)*4;
+      d[o]=c[0]; d[o+1]=c[1]; d[o+2]=c[2]; d[o+3]=255;
+    }
+  }
+  g.putImageData(img,0,0);
+
+  /* ---- 18 kHz 那条带 ---- */
+  const f1=SPEC.band-250, f2=SPEC.band+250;
+  const yA=specY(f2,y0,y1), yB=specY(f1,y0,y1);
+  const hb=yB-yA;
+  const t0=11.5, t1=22.5;
+  if(hb>0.8){
+    const bi=g.getImageData(0,Math.max(0,Math.floor(yA)),W,Math.max(1,Math.ceil(hb)));
+    const bd=bi.data;
+    const bw=bi.width, bh=bi.height;
+    for(let r=0;r<bh;r++){
+      const my=Math.min(m.h-1,Math.floor(r/bh*m.h));
+      for(let x=0;x<W;x++){
+        const t=x/W*SPEC.tmax;
+        let v;
+        if(t>=t0&&t<=t1){
+          const mx=Math.min(m.w-1,Math.floor((t-t0)/(t1-t0)*m.w));
+          const a0=m.data[(my*m.w+mx)*4]/255;
+          if(a0>0.42){
+            v=0.46+a0*0.50*(0.72+Math.random()*0.42);
+          }else{
+            v=0.05+Math.random()*0.10;
+          }
+          if(v>1) v=1;
+        }else{
+          v=0.09+Math.random()*0.07;
+        }
+        const c=PAL[(Math.min(1,v)*255)|0];
+        const o=(r*bw+x)*4;
+        bd[o]=c[0]; bd[o+1]=c[1]; bd[o+2]=c[2]; bd[o+3]=255;
+      }
+    }
+    g.putImageData(bi,0,Math.max(0,Math.floor(yA)));
+  }
+
+  /* ---- 放大时的刻度 ---- */
+  if(SPEC.zoom){
+    g.strokeStyle='rgba(255,255,255,.09)';
+    g.lineWidth=1;
+    g.font='19px system-ui,sans-serif';
+    for(const f of [16500,17000,17500,18000,18500,19000,19500]){
+      const y=Math.round(specY(f,y0,y1))+.5;
+      g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke();
+      g.fillStyle='rgba(215,212,206,.55)';
+      g.fillText((f/1000).toFixed(1)+' kHz',12,y-7);
+    }
+    g.strokeStyle='rgba(255,255,255,.22)';
+    g.beginPath(); g.moveTo(0,Math.round(specY(18000,y0,y1))+.5); g.lineTo(W,Math.round(specY(18000,y0,y1))+.5); g.stroke();
+  }
+}
+function initMp3(){
+  SPEC.zoom=false;
+  document.getElementById('mp3meta').textContent='单曲循环 327 次';
+  document.getElementById('mp3Hint').textContent='你把这盘 MP3 接到电脑上，跑了一遍频谱。';
+  document.getElementById('mp3Narr').innerHTML='';
+  document.getElementById('mp3Next').classList.add('hidden');
+  drawSpec();
+  SPEC.ready=true;
+}
+document.getElementById('specCanvas').addEventListener('click',e=>{
+  const cv=e.currentTarget;
+  const r=cv.getBoundingClientRect();
+  const y=(e.clientY-r.top)/r.height*SPEC.H;
+  const hint=document.getElementById('mp3Hint');
+  const narr=document.getElementById('mp3Narr');
+  if(!SPEC.zoom){
+    const f=specF(y,0,SPEC.fmax);
+    if(f>13500){
+      SPEC.zoom=true; drawSpec();
+      document.getElementById('mp3meta').textContent='16.0 – 20.0 kHz';
+      hint.textContent='18 kHz。人的耳朵听不到这里。';
+      narr.innerHTML='<span style="color:#8e8b84;font-size:15px">音乐里不该有这一段。<br>它不是录进去的，是压进去的。</span>';
+      document.getElementById('mp3Next').classList.remove('hidden');
+    }else{
+      hint.textContent='不是这儿。上面，接近顶端的地方。';
+    }
+  }else{
+    SPEC.zoom=false; drawSpec();
+    document.getElementById('mp3meta').textContent='单曲循环 327 次';
+    hint.textContent='你把这盘 MP3 接到电脑上，跑了一遍频谱。';
+    narr.innerHTML='';
+  }
+});
+document.getElementById('mp3Back').onclick=()=>go('ch1');
+
+/* ============ note2 ============ */
+let note2Timers=[];
+function initNote2(){
+  note2Timers.forEach(t=>clearTimeout(t)); note2Timers=[];
+  const narr=document.getElementById('note2Narr');
+  const hint=document.getElementById('note2Hint');
+  narr.innerHTML='';
+  hint.textContent='纸箱最底下，压在一叠卷子下面。';
+  document.getElementById('note2Next').classList.add('hidden');
+  const later=(fn,ms)=>note2Timers.push(setTimeout(fn,ms));
+  later(()=>{ narr.innerHTML='你的字。'; },2600);
+  later(()=>{ narr.innerHTML='你的字。<br><span style="color:#7a7770;font-size:15px">但你不记得写过这张。</span>'; },5400);
+  later(()=>{
+    narr.innerHTML='你的字。<br><span style="color:#7a7770;font-size:15px">但你不记得写过这张。</span><br><span style="color:#8e8b84;font-size:15px">她练过。练了很久。</span>';
+    hint.textContent='';
+  },8400);
+  later(()=>{
+    narr.innerHTML='你的字。<br><span style="color:#7a7770;font-size:15px">但你不记得写过这张。</span><br><span style="color:#8e8b84;font-size:15px">她练过。练了很久。</span><br><br><span style="color:#c9c5be;font-size:16px">她不是想要一句夸奖。<br>她是想有个人，跟她说说话。</span>';
+    document.getElementById('note2Next').classList.remove('hidden');
+  },11800);
+}
+
+/* ============ uniform (ch1) ============ */
+let uniCuff=false, uniPocket=false;
+function initUniform(){
+  uniCuff=false; uniPocket=false;
+  const g=document.getElementById('candyG');
+  g.setAttribute('opacity','0'); g.classList.remove('candyPop');
+  document.getElementById('hotCuff').classList.remove('done');
+  document.getElementById('hotPocket').classList.remove('done');
+  document.getElementById('uniformNote').innerHTML='她的校服，叠得很平。<br>叠得比她妈妈叠得还好。';
+  document.getElementById('uniformNext').classList.add('hidden');
+}
+function uniCheck(){
+  if(!(uniCuff&&uniPocket)) return;
+  setTimeout(()=>{
+    document.getElementById('uniformNote').innerHTML=
+      '<span style="color:#8e8b84">她把校服叠好了。对齐肩线，压平袖口，再折一次。</span><br>'+
+      '<span style="color:#8e8b84">像要收起来很久。</span><br>'+
+      '<span style="color:#c9c5be">或者，像要还回去。</span>';
+    document.getElementById('uniformNext').classList.remove('hidden');
+  },1500);
+}
+document.getElementById('hotCuff').addEventListener('click',function(){
+  if(uniCuff) return;
+  uniCuff=true; this.classList.add('done');
+  document.getElementById('uniformNote').innerHTML='袖口内侧有墨渍。蓝黑墨水，钢笔。<br>她的笔一直是黑的。';
+  uniCheck();
+});
+document.getElementById('hotPocket').addEventListener('click',function(){
+  if(uniPocket) return;
+  uniPocket=true; this.classList.add('done');
+  const g=document.getElementById('candyG');
+  g.setAttribute('opacity','1'); g.classList.add('candyPop');
+  document.getElementById('uniformNote').innerHTML='口袋里有一颗糖。没拆。<br>她不吃糖。她说腻。';
+  uniCheck();
+});
+document.getElementById('uniformBack').onclick=()=>go('ch1');
+
+/* ============ score (ch1) ============ */
+let scA=false, scB=false;
+function initScore(){
+  scA=false; scB=false;
+  document.getElementById('rkLast').classList.remove('blow');
+  document.getElementById('wallNote').classList.remove('on');
+  document.getElementById('scoreNarr').innerHTML='';
+  document.getElementById('scoreHint').textContent='这张是从她书包夹层里翻出来的，折了四折。';
+  document.getElementById('scoreNext').classList.add('hidden');
+}
+function scoreCheck(){
+  if(!(scA&&scB)) return;
+  setTimeout(()=>{
+    document.getElementById('wallNote').classList.add('on');
+    document.getElementById('scoreNarr').innerHTML=
+      '从 12 到 380，用了一年零十个月。<br>'+
+      '<span style="color:#7a7770;font-size:15px">家里没有人发现。</span><br><br>'+
+      '<span style="color:#c9c5be">因为墙上贴的那张，是高一上的。</span>';
+    document.getElementById('scoreNext').classList.remove('hidden');
+  },1800);
+}
+document.getElementById('rkLast').addEventListener('click',function(){
+  if(scA) return;
+  scA=true;
+  this.classList.add('blow');
+  document.getElementById('scoreHint').textContent='';
+  document.getElementById('scoreNarr').innerHTML='从 12 到 380，用了一年零十个月。<br><span style="color:#7a7770;font-size:15px">家里没有人发现。</span>';
+  scoreCheck();
+});
+document.getElementById('cmt').addEventListener('click',function(){
+  if(scB) return;
+  scB=true;
+  document.getElementById('scoreHint').textContent='';
+  document.getElementById('scoreNarr').innerHTML='这行字是打印的。<br><span style="color:#7a7770;font-size:15px">全班每个人都有。老师也不知道该说什么。</span>';
+  scoreCheck();
+});
+document.getElementById('scoreBack').onclick=()=>go('ch1');
+
+/* ============ ledger (ch2) ============ */
+const LEDGER=[
+  {head:'三 月', rows:[
+    ['2日','菜','12.5'],['3日','电','87'],['4日','葱','1.5'],['5日','学费','3200'],
+    ['7日','菜','8'],['9日','煤气','62'],['11日','菜','9.5'],['12日','针线','3'],
+    ['14日','菜','11'],['15日','水','24'],['17日','菜','7.5'],['19日','本子','2']
+  ]},
+  {head:'十 一 月', rows:[
+    ['18日','菜','7'],['19日','胶带','2'],['20日','菜','6.5'],['21日','公交','4'],
+    ['22日','菜','5'],['23日','电','93'],
+    ['24日','药','96',true,'（能不能买半盒）'],
+    ['25日','菜','6.5'],['26日','菜','4'],['27日','菜','3.5']
+  ]}
+];
+let ledgerPage=0, ledgerTimer=[];
+function renderLedgerPage(i){
+  const el=document.getElementById('lpage');
+  const btn=document.getElementById('lnext');
+  if(i>=2){
+    el.innerHTML='<div class="lbig">药 ——</div><div class="lsub">没有金额</div>';
+    btn.classList.add('hidden');
+    return;
+  }
+  btn.classList.remove('hidden');
+  const p=LEDGER[i];
+  el.innerHTML='<div class="lhead">'+p.head+'</div>'+p.rows.map(r=>{
+    const note=r[4]?'<span style="font-size:11px;color:#8a8377;margin-left:6px">'+r[4]+'</span>':'';
+    return '<div class="lrow'+(r[3]?' hi':'')+'"><span class="d">'+r[0]+
+      '</span><span class="t">'+r[1]+note+'</span><span class="n">'+r[2]+'</span></div>';
+  }).join('');
+}
+function initLedger(){
+  ledgerTimer.forEach(t=>clearTimeout(t)); ledgerTimer=[];
+  ledgerPage=0;
+  renderLedgerPage(0);
+  document.getElementById('ledger').classList.remove('flip');
+  document.getElementById('ledgerHint').textContent='她的字很小。为了在一页里多写几行。';
+  document.getElementById('ledgerNarr').innerHTML='';
+  document.getElementById('ledgerNext').classList.add('hidden');
+}
+document.getElementById('lnext').addEventListener('click',()=>{
+  if(ledgerPage>=2) return;
+  const led=document.getElementById('ledger');
+  const narr=document.getElementById('ledgerNarr');
+  led.classList.add('flip');
+  setTimeout(()=>{
+    ledgerPage++;
+    renderLedgerPage(ledgerPage);
+    led.classList.remove('flip');
+    if(ledgerPage===1){
+      document.getElementById('ledgerHint').textContent='';
+      narr.innerHTML='你往后翻。<br><span style="color:#7a7770;font-size:15px">翻了很多页。前面的每一页都一样。</span>';
+      setTimeout(()=>{
+        narr.innerHTML='你往后翻。<br><span style="color:#7a7770;font-size:15px">翻了很多页。前面的每一页都一样。</span><br><br><span style="color:#8e8b84;font-size:15px">整本账，没有一笔是给她自己的。</span>';
+      },3600);
+    }else if(ledgerPage===2){
+      document.getElementById('ledgerHint').textContent='';
+      narr.innerHTML='翻到最后。';
+      setTimeout(()=>{
+        narr.innerHTML='翻到最后。<br><br><span style="color:#8e8b84;font-size:15px">最后一页，只有两个字。没有金额。</span>';
+      },3200);
+      setTimeout(()=>{
+        narr.innerHTML='翻到最后。<br><br><span style="color:#8e8b84;font-size:15px">最后一页，只有两个字。没有金额。</span><br><br><span style="color:#c9c5be;font-size:16px">她大概算过。<br>算不下去。</span>';
+        document.getElementById('ledgerNext').classList.remove('hidden');
+      },6600);
+    }
+  },420);
+});
+document.getElementById('ledgerBack').onclick=()=>go('ch2');
+
+/* ============ pill (ch2) ============ */
+let plA=false, plB=false;
+function initPill(){
+  plA=false; plB=false;
+  document.getElementById('pencil').classList.remove('on');
+  const v=document.getElementById('labVal');
+  v.style.fontSize=''; v.style.color='';
+  document.getElementById('pillNarr').innerHTML='';
+  document.getElementById('pillHint').textContent='三盒，空了两盒半。说明书背面有铅笔字。';
+  document.getElementById('pillNext').classList.add('hidden');
+}
+function pillCheck(){
+  if(!(plA&&plB)) return;
+  setTimeout(()=>{
+    document.getElementById('pillNarr').innerHTML=
+      '按医嘱一天一片，这个数应该在 20 到 40 之间。<br>'+
+      '<span style="color:#7a7770;font-size:15px">12 不是"没效果"。</span><br>'+
+      '<span style="color:#c9c5be">12 是"她只吃了一半"。</span><br><br>'+
+      '<span style="color:#8e8b84;font-size:15px">一盒 96 块。一个月两盒，192。<br>隔天一片，一个月一盒，96。<br>她省下 96 块。</span><br><br>'+
+      '<span style="color:#c9c5be;font-size:16px">她用这 96 块，换了自己一半的药。</span>';
+    document.getElementById('pillNext').classList.remove('hidden');
+  },1900);
+}
+document.getElementById('insleaf').addEventListener('click',function(){
+  if(plA) return;
+  plA=true;
+  document.getElementById('pencil').classList.add('on');
+  document.getElementById('pillHint').textContent='';
+  document.getElementById('pillNarr').innerHTML='说明书背面，她用铅笔写了一行。<br><span style="color:#7a7770;font-size:15px">写完又描了一遍。像是怕自己反悔。</span>';
+  pillCheck();
+});
+document.getElementById('lab').addEventListener('click',function(){
+  if(plB) return;
+  plB=true;
+  const v=document.getElementById('labVal');
+  v.style.fontSize='30px'; v.style.color='#c0453a';
+  document.getElementById('pillHint').textContent='';
+  document.getElementById('pillNarr').innerHTML='舍曲林半衰期大约 26 小时。<br><span style="color:#7a7770;font-size:15px">按医嘱一天一片，这个数应该在 20 到 40 之间。</span>';
+  pillCheck();
+});
+document.getElementById('pillBack').onclick=()=>go('ch2');
+
+/* ============ lipstick (ch2) ============ */
+let lipTimers=[];
+function initLip(){
+  lipTimers.forEach(t=>clearTimeout(t)); lipTimers=[];
+  document.getElementById('lip').classList.remove('up');
+  document.getElementById('lipHint').textContent='拧一下。';
+  document.getElementById('lipNarr').innerHTML='';
+  document.getElementById('lipNext').classList.add('hidden');
+}
+document.getElementById('lip').addEventListener('click',function(){
+  if(this.classList.contains('up')) return;
+  this.classList.add('up');
+  document.getElementById('lipHint').textContent='';
+  const n=document.getElementById('lipNarr');
+  const later=(html,ms)=>lipTimers.push(setTimeout(()=>{ n.innerHTML=html; },ms));
+  later('豆沙色。03。',900);
+  later('豆沙色。03。<br><span style="color:#7a7770;font-size:15px">用到只剩一圈。她舍不得扔。</span>',3600);
+  later('豆沙色。03。<br><span style="color:#7a7770;font-size:15px">用到只剩一圈。她舍不得扔。</span><br><br>'+
+        '<span style="color:#8e8b84;font-size:15px">她只在去医院那天涂。</span>',6800);
+  later('豆沙色。03。<br><span style="color:#7a7770;font-size:15px">用到只剩一圈。她舍不得扔。</span><br><br>'+
+        '<span style="color:#8e8b84;font-size:15px">她只在去医院那天涂。</span><br>'+
+        '<span style="color:#8e8b84;font-size:15px">你问过她为什么。</span><br>'+
+        '<span style="color:#c9c5be;font-size:16px">她说："不能让人家看出来我不行。"</span>',10200);
+  later('豆沙色。03。<br><span style="color:#7a7770;font-size:15px">用到只剩一圈。她舍不得扔。</span><br><br>'+
+        '<span style="color:#8e8b84;font-size:15px">她只在去医院那天涂。</span><br>'+
+        '<span style="color:#8e8b84;font-size:15px">你问过她为什么。</span><br>'+
+        '<span style="color:#c9c5be;font-size:16px">她说："不能让人家看出来我不行。"</span><br><br>'+
+        '<span style="color:#a8a5a0;font-size:15px">涂了口红，医生会以为她好多了。<br>好多了，就能出院。<br>出院，就能回去上班。</span>',13800);
+  lipTimers.push(setTimeout(()=>{
+    document.getElementById('lipNext').classList.remove('hidden');
+  },14400));
+});
+document.getElementById('lipBack').onclick=()=>go('ch2');
+
+/* ============ wechat (ch2) ============ */
+let msgOpened=false, wxTimers=[];
+function initWechat(){
+  wxTimers.forEach(t=>clearTimeout(t)); wxTimers=[];
+  msgOpened=false;
+  document.getElementById('deletedBox').classList.add('hidden');
+  document.getElementById('wechatHint').textContent='她的手机。消息都还在。';
+  document.getElementById('wechatNarr').innerHTML='';
+  document.getElementById('wechatNext').classList.add('hidden');
+  const box=document.getElementById('chatBox');
+  box.textContent='输入…'; box.style.color='#5a5a62';
+  const last=document.getElementById('msgLast');
+  last.classList.add('unread');
+  const tick=last.querySelector('.tick');
+  if(tick) tick.textContent='未读';
+}
+document.getElementById('msgLast').addEventListener('click',function(){
+  if(msgOpened) return;
+  msgOpened=true;
+  this.classList.remove('unread');
+  const tick=this.querySelector('.tick');
+  if(tick) tick.textContent='已读';
+  document.getElementById('wechatHint').textContent='';
+  const box=document.getElementById('chatBox');
+  const narr=document.getElementById('wechatNarr');
+  box.textContent='对方正在输入…'; box.style.color='#8d8b88';
+  wxTimers.push(setTimeout(()=>{
+    box.textContent='';
+    wxTimers.push(setTimeout(()=>{
+      box.textContent='输入…'; box.style.color='#5a5a62';
+      document.getElementById('deletedBox').classList.remove('hidden');
+      narr.innerHTML='她打了很久。';
+    },1500));
+  },2800));
+  wxTimers.push(setTimeout(()=>{
+    narr.innerHTML='她打了很久。<br><span style="color:#7a7770;font-size:15px">删了，又打。打了，又删。</span>';
+  },7200));
+  wxTimers.push(setTimeout(()=>{
+    narr.innerHTML='她打了很久。<br><span style="color:#7a7770;font-size:15px">删了，又打。打了，又删。</span><br><br>'+
+      '<span style="color:#c9c5be">"没事"是她最会说的两个字。<br>那天晚上，她把它删掉了。</span>';
+  },10800));
+  wxTimers.push(setTimeout(()=>{
+    narr.innerHTML='她打了很久。<br><span style="color:#7a7770;font-size:15px">删了，又打。打了，又删。</span><br><br>'+
+      '<span style="color:#c9c5be">"没事"是她最会说的两个字。<br>那天晚上，她把它删掉了。</span><br><br>'+
+      '<span style="color:#8e8b84;font-size:15px">你的手机，也停在这一刻。</span><br>'+
+      '<span style="color:#a8a5a0;font-size:15px">同一条消息，两个屏幕。<br>一边是发出的，一边是没回的。</span>';
+    document.getElementById('wechatNext').classList.remove('hidden');
+  },14200));
+});
+document.getElementById('wechatBack').onclick=()=>go('ch2');
+
+/* ============ keyboard ============ */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if(current==='door'||current==='exit') return;
+  if(current==='stop'){ resumeFromStop(); return; }
+  prevScene=current; go('stop');
+});
+
+/* ============ deep link (预览用) ============ */
+(function(){
+  const h=location.hash.replace('#','');
+  if(!h) return;
+  if(h==='form'){ go('form'); }
+  else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
+  else if(h==='result'){ go('form'); setTimeout(showResult,80); }
+  else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
+  else if(['pro','box','note','phone','key','end','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end'].includes(h)){
+    if(CH1.includes(h)) seenItem[h]=true;
+    if(CH2.includes(h)) seenItem[h]=true;
+    go(h);
+    if(h==='note') setTimeout(initNote,80);
+    if(h==='phone') setTimeout(resetPhone,80);
+    if(h==='key') setTimeout(initKey,80);
+    if(h==='uniform') setTimeout(initUniform,80);
+    if(h==='essay') setTimeout(initEssay,80);
+    if(h==='score') setTimeout(initScore,80);
+    if(h==='mp3') setTimeout(initMp3,80);
+    if(h==='note2') setTimeout(initNote2,80);
+    if(h==='ledger') setTimeout(initLedger,80);
+    if(h==='pill') setTimeout(initPill,80);
+    if(h==='lip') setTimeout(initLip,80);
+    if(h==='wechat') setTimeout(initWechat,80);
+  }
+  else if(['lock','album','photo'].includes(h)){
+    go('phone');
+    setTimeout(()=>{
+      phoneOn=true;
+      document.getElementById('scrOff').classList.remove('on');
+      const tip=document.getElementById('phoneTip');
+      if(h==='lock'){ document.getElementById('scrLock').classList.add('on'); tip.textContent='时间停在 03:47。向上滑。'; }
+      else phoneGo(h);
+      tip.classList.add('on');
+    },120);
+  }
+})();
+</script>
+</body>
+</html>
