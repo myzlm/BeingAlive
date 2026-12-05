@@ -18,7 +18,8 @@ const SUITES = [
   ['ch45', 'test-ch45.js', '卷四与卷五（28 项）'],
   ['ch6789', 'test-ch6789.js', '卷六至卷九（28 项）'],
   ['pc', 'test-pc.js', '电脑尾巴（18 项）'],
-  ['deeplink', 'test-deeplink.js', '深链接全扫（66 项）']
+  ['deeplink', 'test-deeplink.js', '深链接全扫（66 项）'],
+  ['myjm', 'test-myjm.js', '门牌页 myjm（31 项）']
 ];
 
 const filter = process.argv[2];
