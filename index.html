@@ -868,6 +868,100 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   .qtext{font-size:17px}
   .phone{width:236px;height:480px}
 }
+
+/* ---------- 章节：还在 ---------- */
+.chwho{
+  font-family:var(--sans);font-size:11px;letter-spacing:.42em;color:#5a5a60;
+  text-align:center;margin:-36px 0 46px;
+  animation:rise .9s ease both;animation-delay:var(--d,1.5s);
+}
+.still{
+  margin:36px auto 0;max-width:430px;padding-left:16px;
+  border-left:1px solid #232325;text-align:left;
+  font-size:12.5px;line-height:2.5;letter-spacing:.12em;color:#55555a;
+  animation:rise 1.2s ease both;animation-delay:var(--d,5s);
+}
+.still b{font-weight:400;color:#8a8780}
+.all .still{animation:none;opacity:1;transform:none}
+.pcgo{font-size:12px !important;padding:11px 18px !important;letter-spacing:.2em}
+.saveline{
+  text-align:center;font-family:var(--sans);font-size:11.5px;line-height:2.1;
+  color:#55555c;letter-spacing:.08em;margin-top:20px;
+  animation:rise .8s ease both;animation-delay:8.9s;
+}
+.saveline b{font-weight:400;color:#8a8780}
+.all .saveline{animation:none;opacity:1;transform:none}
+
+/* ---------- 你的电脑 ---------- */
+#s-pc{background:#070708}
+.pcwin{
+  width:100%;max-width:880px;height:min(660px,86vh);
+  border:1px solid #2a2a2e;border-radius:3px;
+  background:#0d0d10;display:flex;flex-direction:column;
+  box-shadow:0 24px 90px #000;overflow:hidden;
+}
+.pctitle{
+  height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 14px;background:#151519;border-bottom:1px solid #232328;
+  font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:#6a6a72;
+}
+.pctitle .dots{display:flex;gap:6px}
+.pctitle .dots i{width:7px;height:7px;border-radius:50%;background:#33333a;display:block}
+.pclock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.pclock .big{font-size:15px;letter-spacing:.3em;color:#8a8a90}
+.pclock .sub{font-size:12px;color:#4c4c54;line-height:2.1}
+.pclock input{
+  width:190px;text-align:center;background:#0a0a0c;border:1px solid #2c2c32;
+  color:#ded9d0;font-family:var(--sans);font-size:16px;letter-spacing:.5em;
+  padding:12px;outline:none;border-radius:2px;
+}
+.pclock input:focus{border-color:#4a4a52}
+.pcerr{font-size:11.5px;color:#9a6a5c;min-height:18px;letter-spacing:.1em}
+.pcmain{flex:1;display:none;min-height:0}
+.pcmain.on{display:flex}
+.pctree{
+  flex:0 0 218px;overflow-y:auto;padding:16px 10px 16px 16px;
+  border-right:1px solid #202026;font-family:var(--sans);font-size:12px;color:#8a8a90;
+}
+.pctree .dir{margin-top:14px;color:#c9c5be;letter-spacing:.14em;font-size:11px}
+.pctree .dir:first-child{margin-top:0}
+.pctree .f{
+  padding:5px 6px 5px 18px;cursor:pointer;border-radius:2px;color:#6e6e76;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pctree .f:hover{background:#17171c;color:#dcd8d1}
+.pctree .f.read{color:#9a968d}
+.pcpane{flex:1;display:flex;flex-direction:column;min-width:0}
+.pcout{
+  flex:1;overflow-y:auto;padding:20px 22px;white-space:pre-wrap;
+  font-family:var(--sans);font-size:12.5px;line-height:2.05;color:#a8a5a0;
+}
+.pcout .cmd{color:#c9c5be}
+.pcout .ok{color:#b9a98a}
+.pcout .hl{color:#ded9d0}
+.pcout .dim{color:#5b5b62}
+.pcout pre{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:12px;line-height:1.9;color:#9a968d}
+.pccmdrow{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 16px;
+  border-top:1px solid #202026;font-family:var(--sans);font-size:12px;color:#6a6a72;
+}
+.pccmdrow input{
+  flex:1;background:none;border:0;outline:none;color:#ded9d0;
+  font-family:var(--sans);font-size:12.5px;min-width:0;
+}
+.pcfoot{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;border-top:1px solid #202026;
+  font-family:var(--sans);font-size:11px;color:#55555c;letter-spacing:.1em;
+}
+.pcfoot button{font-size:11px;padding:7px 16px;letter-spacing:.2em}
+.pcfoot button:disabled{opacity:.28;cursor:default}
+.pcleave{margin-top:20px;font-size:12px !important;padding:10px 22px !important}
+@media (max-width:640px){
+  .pctree{flex-basis:132px;padding-left:8px}
+  .pcout{padding:14px;font-size:11.5px}
+  .pcwin{height:88vh}
+}
 </style>
 </head>
 <body>
@@ -886,10 +980,13 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:6.0s">这不是一个让你“体验绝望”的游戏。<br>它是一个让你认出一个人的游戏。</p>
       <p class="stanza" style="--d:7.0s"><strong>那个人可能是你。</strong></p>
       <p class="stanza" style="--d:8.0s;color:#a8a5a0;font-size:16px">如果你现在状态不好，今天可以先不看。<br>它不会跑。</p>
+      <p class="stanza" style="--d:8.4s;color:#6a6864;font-size:15px">里面会有九句很平常的话。<br>都是他们还在的时候说的。</p>
       <div class="acts" id="doorActs">
-        <button class="primary" onclick="go('form')">我进去</button>
+        <button class="primary" id="resumeSave" style="display:none" onclick="resumeSave()">接 着 上 次</button>
+        <button class="primary" id="freshBtn" onclick="startFresh()">我 进 去</button>
         <button onclick="go('exit')">今天算了</button>
       </div>
+      <p class="saveline" id="saveLine" style="display:none"></p>
     </div>
   </section>
 
@@ -1230,8 +1327,9 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   <!-- ================= CH1 ================= -->
   <section class="scene" id="s-ch1">
     <div class="wrap" style="max-width:560px">
-      <p class="chlabel" style="--d:.3s">第 一 章　·　1 / 8</p>
-      <p class="chtitle" style="--d:.9s">姐 姐</p>
+      <p class="chlabel" style="--d:.3s">卷 一　·　还 在</p>
+      <p class="chtitle" style="--d:.9s">她 还 在 数</p>
+      <p class="chwho" style="--d:1.4s">姐 姐　·　1 / 8</p>
       <p class="stanza" style="--d:1.7s">她的东西在书房，第三层书架。</p>
       <p class="stanza" style="--d:2.5s">一个纸箱，贴着胶带。胶带上写着日期：<strong>11月19日</strong>。</p>
       <p class="stanza" style="--d:3.2s">字是她的。</p>
@@ -1242,6 +1340,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:7.6s">你想知道她为什么走。<br>先看她收起来的东西。</p>
       <div class="acts" style="animation-delay:8.5s">
         <button class="primary" id="ch1Go" onclick="go('uniform')">拆 开</button>
+        <button class="pcgo" onclick="enterPC('ch1')">开 电 脑</button>
       </div>
     </div>
   </section>
@@ -1402,15 +1501,19 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   <!-- ================= CH1 END ================= -->
   <section class="scene" id="s-ch1end">
     <div class="wrap">
-      <p class="endline" style="--d:.6s">第一章 · 完</p>
+      <p class="endline" style="--d:.6s">卷 一 · 完</p>
       <p class="endline" style="--d:1.8s;color:#8e8b84;font-size:15.5px">她的东西你都看过了。<br>还是不知道为什么。</p>
       <p class="endline" style="--d:3.0s;color:#6a6864;font-size:14.5px">你把箱子推回书架第三层。<br>出来倒水的时候，看见客厅墙上还贴着一张。<br>她的，高一上。年级第十二名。</p>
       <div class="titlecard" style="animation-delay:4.8s">
-        <div class="t" style="font-size:34px">妈 妈</div>
-        <div class="s">第 二 章　·　2 / 8</div>
+        <div class="t" style="font-size:26px;letter-spacing:.28em;text-indent:.28em">锅 里 还 有 汤</div>
+        <div class="s">卷 二　·　妈 妈　·　2 / 8</div>
       </div>
-      <div class="acts" style="justify-content:center;animation-delay:6.6s">
+      <div class="still" style="--d:5.6s">
+        <div><b>还 在</b>　·　她 还 在 数</div>
+      </div>
+      <div class="acts" style="justify-content:center;animation-delay:7.0s">
         <button class="primary" onclick="go('ch2')">走 过 去</button>
+        <button class="pcgo" onclick="enterPC('ch1end')">再 查 一 遍</button>
         <button onclick="go('stop')">今 天 到 这 儿</button>
       </div>
     </div>
@@ -1419,8 +1522,9 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   <!-- ================= CH2 ================= -->
   <section class="scene" id="s-ch2">
     <div class="wrap" style="max-width:560px">
-      <p class="chlabel" style="--d:.3s">第 二 章　·　2 / 8</p>
-      <p class="chtitle" style="--d:.9s">妈 妈</p>
+      <p class="chlabel" style="--d:.3s">卷 二　·　还 在</p>
+      <p class="chtitle" style="--d:.9s">锅 里 还 有 汤</p>
+      <p class="chwho" style="--d:1.4s">妈 妈　·　2 / 8</p>
       <p class="stanza" style="--d:1.8s">她的房间在走廊尽头。门开着。</p>
       <p class="stanza" style="--d:2.6s">衣柜里，衣服按颜色排，从深到浅。</p>
       <p class="stanza" style="--d:3.4s">不是她的习惯。<br>她从来不这么收。</p>
@@ -1429,6 +1533,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:6.3s">你想知道她最后那几天在想什么。<br>先看她记下的数。</p>
       <div class="acts" style="animation-delay:7.2s">
         <button class="primary" id="ch2Go" onclick="go('ledger')">翻 开</button>
+        <button class="pcgo" onclick="enterPC('ch2')">开 电 脑</button>
       </div>
     </div>
   </section>
@@ -1597,18 +1702,23 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   <!-- ================= CH2 END ================= -->
   <section class="scene" id="s-ch2end">
     <div class="wrap">
-      <p class="endline" style="--d:.6s">第二章 · 完</p>
+      <p class="endline" style="--d:.6s">卷 二 · 完</p>
       <p class="endline" style="--d:1.9s;color:#8e8b84;font-size:15.5px">她那天晚上醒着。</p>
       <p class="endline" style="--d:3.0s;color:#8e8b84;font-size:15.5px">你也醒着。</p>
       <p class="endline" style="--d:4.1s;color:#a8a5a0;font-size:15.5px">隔着一堵墙。你们都没睡着。</p>
       <p class="endline" style="--d:4.7s;color:#6a6864;font-size:14.5px">她没敲门。<br>她只敢发消息。</p>
       <p class="endline" style="--d:5.4s">你没回。</p>
       <div class="titlecard" style="animation-delay:7.6s">
-        <div class="t" style="font-size:34px">哥 哥</div>
-        <div class="s">第 三 章　·　3 / 8</div>
+        <div class="t" style="font-size:24px;letter-spacing:.24em;text-indent:.24em">下 个 月 还 得 转</div>
+        <div class="s">卷 三　·　哥 哥　·　3 / 8</div>
       </div>
-      <div class="acts" style="justify-content:center;animation-delay:9.4s">
+      <div class="still" style="--d:8.4s">
+        <div><b>还 在</b>　·　她 还 在 数</div>
+        <div><b>还 在</b>　·　锅 里 还 有 汤</div>
+      </div>
+      <div class="acts" style="justify-content:center;animation-delay:9.8s">
         <button class="primary" onclick="go('ch3')">去 哥 哥 那 间</button>
+        <button class="pcgo" onclick="enterPC('ch2end')">再 查 一 遍</button>
         <button onclick="go('stop')">今 天 到 这 儿</button>
       </div>
     </div>
@@ -1618,8 +1728,9 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   <!-- ================= CH3 ================= -->
   <section class="scene" id="s-ch3">
     <div class="wrap" style="max-width:560px">
-      <p class="chlabel" style="--d:.3s">第 三 章　·　3 / 8</p>
-      <p class="chtitle" style="--d:.9s">哥 哥</p>
+      <p class="chlabel" style="--d:.3s">卷 三　·　还 在</p>
+      <p class="chtitle" style="--d:.9s">下 个 月 还 得 转</p>
+      <p class="chwho" style="--d:1.4s">哥 哥　·　3 / 8</p>
       <p class="stanza" style="--d:1.8s">他住同城。四十分钟地铁。</p>
       <p class="stanza" style="--d:2.6s">每月往家里转 3000。转了十九个月。</p>
       <p class="stanza" style="--d:3.4s">他的房间门关着。桌上三样东西：手机，一双鞋，一张卡。</p>
@@ -1627,6 +1738,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:5.0s">先从手机开始。</p>
       <div class="acts" style="animation-delay:6.2s">
         <button class="primary" id="ch3Go" onclick="go('phone3')">按 一 下</button>
+        <button class="pcgo" onclick="enterPC('ch3')">开 电 脑</button>
       </div>
     </div>
   </section>
@@ -1821,18 +1933,24 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   <!-- ================= CH3 END ================= -->
   <section class="scene" id="s-ch3end">
     <div class="wrap">
-      <p class="endline" style="--d:.6s">第三章 · 完</p>
+      <p class="endline" style="--d:.6s">卷 三 · 完</p>
       <p class="endline" style="--d:1.8s;color:#a8a5a0;font-size:15.5px">三样东西。没有一样对得上你记得的。</p>
       <p class="endline" style="--d:3.0s;color:#6a6864;font-size:14.5px">那封"遗书"是你发的。<br>那双鞋没怎么穿过。<br>第 20 期，是你转的。</p>
       <p class="endline" style="--d:4.4s">你开始想，会不会不是他们不对。</p>
       <p class="endline" style="--d:5.4s;color:#6a6864;font-size:14.5px">—— 先别想这个。</p>
       <div class="titlecard" style="animation-delay:6.8s">
-        <div class="t" style="font-size:34px">奶 奶</div>
-        <div class="s">第 四 章　·　4 / 8</div>
+        <div class="t" style="font-size:26px;letter-spacing:.28em;text-indent:.28em">周 三 那 格 空 着</div>
+        <div class="s">卷 四　·　奶 奶　·　4 / 8</div>
       </div>
-      <p class="endline" style="--d:8.0s;color:#6a6864;font-size:13.5px;margin-top:22px">（第四章留着。第五章已经备好。）</p>
-      <div class="acts" style="justify-content:center;animation-delay:9.2s">
-        <button class="primary" onclick="go('stop')">今 天 到 这 儿</button>
+      <div class="still" style="--d:7.6s">
+        <div><b>还 在</b>　·　她 还 在 数</div>
+        <div><b>还 在</b>　·　锅 里 还 有 汤</div>
+        <div><b>还 在</b>　·　下 个 月 还 得 转</div>
+      </div>
+      <p class="endline" style="--d:8.8s;color:#6a6864;font-size:13.5px;margin-top:22px">（卷四留着。卷五已经备好。<br>八句"还在"，你读到第三句了。）</p>
+      <div class="acts" style="justify-content:center;animation-delay:9.6s">
+        <button class="pcgo" onclick="enterPC('ch3end')">再 查 一 遍</button>
+        <button onclick="go('stop')">今 天 到 这 儿</button>
       </div>
     </div>
   </section>
@@ -1861,8 +1979,42 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       </div>
       <p class="endline" style="--d:5.2s;color:#6a6864;font-size:13.5px;margin-top:22px">（这三样是你的。<br>接下来八章，不是。）</p>
       <div class="acts" style="justify-content:center;animation-delay:6.2s">
-        <button class="primary" onclick="go('ch1')">去 书 房</button>
+        <button class="primary" onclick="enterPC('ch1')">先 开 电 脑</button>
+        <button class="pcgo" onclick="go('ch1')">直 接 去 书 房</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= 你的电脑 ================= -->
+  <section class="scene" id="s-pc">
+    <div style="width:100%;max-width:880px">
+      <div class="pcwin">
+        <div class="pctitle">
+          <span>我 的 电 脑　·　ZM</span>
+          <span class="dots"><i></i><i></i><i></i></span>
+        </div>
+
+        <div class="pclock" id="pcLock">
+          <div class="big">已 锁 定</div>
+          <div class="sub">这台电脑没关。<br>屏幕暗下去之前，应该还开着什么。</div>
+          <input id="pcPass" maxlength="8" autocomplete="off" spellcheck="false" placeholder="· · · ·">
+          <div class="pcerr" id="pcErr"></div>
+          <div class="sub" style="font-size:11px">提示：手机锁屏上那个时间。</div>
+        </div>
+
+        <div class="pcmain" id="pcMain">
+          <div class="pctree" id="pcTree"></div>
+          <div class="pcpane">
+            <div class="pcout" id="pcOut"></div>
+            <div class="pccmdrow"><span>&gt;</span><input id="pcCmd" autocomplete="off" spellcheck="false" placeholder="输入 help 看能做什么"></div>
+            <div class="pcfoot">
+              <span id="pcClue">线 索　0 / 4</span>
+              <button id="pcVerify" disabled onclick="pcAccount()">对 账</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center"><button class="pcleave" id="pcLeave" onclick="leavePC()">合 上 电 脑</button></div>
     </div>
   </section>
 
@@ -1884,6 +2036,98 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 </style>
 
 <script>
+/* ============ 存档（只留在这台设备上） ============ */
+const SAVE_KEY='beingalive.save.v1';
+let suspendSave=false;
+const SCENE_LABEL={
+  door:'门口',exit:'门口',form:'入院登记',result:'登记结果',pro:'序章',
+  box:'鞋盒',note:'便利贴',phone:'旧手机',key:'黄铜钥匙',end:'序章 · 完',
+  pc:'你的电脑',stop:'停下来的地方',
+  ch1:'卷一 · 她还在数',ch2:'卷二 · 锅里还有汤',ch3:'卷三 · 下个月还得转',
+  ch1end:'卷一 · 完',ch2end:'卷二 · 完',ch3end:'卷三 · 完'
+};
+const CH_HOME={
+  uniform:'ch1',essay:'ch1',score:'ch1',mp3:'ch1',note2:'ch1',
+  ledger:'ch2',pill:'ch2',lip:'ch2',wechat:'ch2',
+  phone3:'ch3',shoe3:'ch3',card3:'ch3'
+};
+function sceneToResume(s){
+  if(!s) return 'door';
+  let id=s.scene;
+  if(id==='stop'||id==='exit') id=s.prevScene||'door';
+  if(CH_HOME[id]) return CH_HOME[id];
+  if(id==='note'||id==='phone'||id==='key') return 'box';
+  if(id==='form'||id==='result') return 'form';
+  if(id==='door'||id==='stop') return 'door';
+  return id;
+}
+function loadSave(){
+  try{
+    const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
+    return (d&&d.scene)?d:null;
+  }catch(e){ return null; }
+}
+function save(){
+  if(suspendSave) return;
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify({
+      v:1,scene:current,prevScene:prevScene,
+      seenItem:seenItem,visited:visited,
+      answers:answers,qIndex:qIndex,formInit:formInit,
+      pcUnlocked:pcUnlocked,pcClues:pcClues,pcRead:pcRead,
+      pcAccounted:pcAccounted,pcReturn:pcReturn
+    }));
+  }catch(e){ /* 无痕模式写不了，不影响玩 */ }
+}
+function resetState(){
+  Object.keys(seenItem).forEach(k=>delete seenItem[k]);
+  answers.fill(null); qIndex=0; formInit=false;
+  visited.note=visited.phone=visited.key=false;
+  pcUnlocked=false; pcClues=[]; pcRead=[]; pcAccounted=false; pcReturn='ch1';
+}
+function applySave(s){
+  resetState();
+  if(s.seenItem) Object.assign(seenItem,s.seenItem);
+  if(s.visited) Object.assign(visited,s.visited);
+  if(Array.isArray(s.answers)) s.answers.forEach((v,i)=>{ if(i<9) answers[i]=v; });
+  qIndex=Math.min(Math.max(s.qIndex||0,0),9);
+  formInit=!!s.formInit;
+  pcUnlocked=!!s.pcUnlocked;
+  pcClues=Array.isArray(s.pcClues)?s.pcClues.slice():[];
+  pcRead=Array.isArray(s.pcRead)?s.pcRead.slice():[];
+  pcAccounted=!!s.pcAccounted;
+  pcReturn=s.pcReturn||'ch1';
+  prevScene=s.prevScene||'door';
+}
+function renderDoorSave(){
+  const s=loadSave(),has=!!(s&&sceneToResume(s)!=='door');
+  const rb=document.getElementById('resumeSave');
+  const fb=document.getElementById('freshBtn');
+  const line=document.getElementById('saveLine');
+  rb.style.display=has?'':'none';
+  fb.textContent=has?'从 头 走':'我 进 去';
+  fb.className=has?'':'primary';
+  line.style.display=has?'':'none';
+  if(has) line.innerHTML='上次停在 <b>'+(SCENE_LABEL[sceneToResume(s)]||'故事里')+'</b>。<br>进度只留在这台设备上，没有上传。';
+}
+function startFresh(){
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  resetState(); renderDoorSave(); go('form');
+}
+function resumeSave(){
+  const s=loadSave(); if(!s){ startFresh(); return; }
+  applySave(s);
+  const to=sceneToResume(s);
+  if(to==='form'){ formInit=false; go('form'); if(qIndex>0&&qIndex<9) renderQ(); save(); }
+  else{
+    go(to);
+    if(to==='box') refreshBox();
+    if(to==='pc') initPC();
+    save();
+  }
+  renderDoorSave();
+}
+
 /* ============ 章节进度 ============ */
 const CH1=['uniform','essay','score','mp3','note2'];
 const CH2=['ledger','pill','lip','wechat'];
@@ -1918,7 +2162,7 @@ function go(id){
   pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
   current=id;
   document.getElementById('stopBtn').classList.toggle('show',
-    ['form','result','box','note','phone','key','end','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end'].includes(id));
+    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end'].includes(id));
   if(REPLAY.includes(id)) replay(to);
   if(id==='form' && !formInit){ formInit=true; renderIntro(); }
   if(id==='box'){ refreshBox(); }
@@ -1934,10 +2178,12 @@ function go(id){
   if(id==='phone3'){ initPhone3(); }
   if(id==='shoe3'){ initShoe3(); }
   if(id==='card3'){ initCard3(); }
+  if(id==='pc'){ initPC(); }
   if(CH1.includes(id)||CH2.includes(id)||CH3.includes(id)) seenItem[id]=true;
   if(id==='ch1') syncChapter('ch1',CH1,'ch1Go','拆 开');
   if(id==='ch2') syncChapter('ch2',CH2,'ch2Go','翻 开');
   if(id==='ch3') syncChapter('ch3',CH3,'ch3Go','按 一 下');
+  save();
 }
 
 /* ============ stop ============ */
@@ -2064,17 +2310,17 @@ function renderQ(){
     b.onclick=()=>pick(i,b);
     box.appendChild(b);
   });
-  document.getElementById('skipBtn').onclick=()=>{ answers[qIndex]=null; next(); };
+  document.getElementById('skipBtn').onclick=()=>{ answers[qIndex]=null; save(); next(); };
   sheet.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease'});
 }
 function pick(i,el){
-  answers[qIndex]=i;
+  answers[qIndex]=i; save();
   el.classList.add('sel');
   document.querySelectorAll('#opts .opt').forEach(o=>{ if(o!==el) o.style.opacity=.35; });
   setTimeout(next,340);
 }
 function next(){
-  qIndex++;
+  qIndex++; save();
   if(qIndex<QUESTIONS.length) renderQ();
   else showResult();
 }
@@ -2125,7 +2371,7 @@ function showResult(){
 const visited={note:false,phone:false,key:false};
 function markSeen(k){
   if(visited[k]) return;
-  visited[k]=true;
+  visited[k]=true; save();
   refreshBox();
 }
 function refreshBox(){
@@ -2968,6 +3214,182 @@ document.getElementById('receipts').addEventListener('click',advanceCard);
 document.getElementById('blankRc').addEventListener('click',e=>{ e.stopPropagation(); advanceCard(); });
 document.getElementById('cardBack').onclick=()=>go('ch3');
 
+/* ============ 你的电脑 ============ */
+const PC_TREE=[
+  {dir:'桌面',files:['README.txt']},
+  {dir:'姐姐',files:['作文_我的妈妈.txt','成绩单.txt','频谱.png']},
+  {dir:'妈妈',files:['账本.txt','化验单.txt']},
+  {dir:'哥哥',files:['备忘录.txt','回执.txt']},
+  {dir:'书房',files:['照片_走廊.jpg']},
+  {dir:'系统',files:['文件索引.log']},
+  {dir:'我',files:[]}
+];
+const PC_FILE={
+ 'README.txt':'给自己的备忘：\n\n把每个人的东西各归一处，别混。\n照片单独放，别改名字。\n\n　　　　　　　　　　　　　　　　—— 11月19日',
+ '作文_我的妈妈.txt':'<span class="dim">我的妈妈　　　　　　　　　　　　　　　78 分</span>\n\n'+
+   '<span class="hl">我</span> 妈 每 天 很 早 起 来 ， 锅 铲 碰 着 锅 沿 。\n'+
+   '<span class="hl">不</span> 记 得 她 上 一 次 坐 下 来 吃 饭 是 什 么 时 候 。\n'+
+   '<span class="hl">想</span> 给 她 留 一 块 糖 ， 放 在 口 袋 里 ， 忘 了 给 出 去 。\n'+
+   '<span class="hl">活</span> 很 久 以 后 我 才 知 道 ， 她 那 天 也 没 吃 。\n\n'+
+   '<span class="dim">　　情感真挚。但第四段离题了，注意围绕中心。</span>',
+ '成绩单.txt':'高一上　12　　高一下　14　　高二上　96\n高二下　287　 高三上　期中　380\n\n该生近期状态不佳，上课注意力不集中，作业质量下降。\n望家长多关心。\n\n<span class="dim">客厅墙上贴着的那张，是高一上的。</span>',
+ '频谱.png':'<span class="dim">二进制文件，读不了。</span>\n试试 fft。\n<span class="dim">（第一章那张频谱，最右边有一格是空的。）</span>',
+ '账本.txt':'鸡蛋 6.8　　青菜 3.2　　给儿子买袜子 19.9\n酱油 8.5　　公交 2　　　　煤气 42\n排骨 31.6　　葱 1.5　　　 作业本 3\n……\n药 96　（能不能买半盒）\n\n<span class="dim">最后一页只有两个字，没有金额：药 ——</span>',
+ '化验单.txt':'盐酸舍曲林片　50mg × 14\n血药浓度　12 ng/mL\n稳态谷浓度参考　20 – 50 ng/mL\n半衰期约 26 h\n\n<span class="dim">隔一天一片，能省一半。</span>',
+ '备忘录.txt':'书替我还了\n汤别剩\n都挺好的\n—— 不用回\n\n<span class="dim">发送方：我　·　03:47　·　已送达</span>',
+ '回执.txt':'十九个月前　入账 60,000\n每月 3,000 × 19 = 57,000\n每期少 174，一期都没按数还过。\n\n第 20 期　——　没有回执\n可流水上还有一笔 3,000。备注空着。',
+ '照片_走廊.jpg':'<span class="dim">二进制文件，读不了。</span>\n试试 exif。',
+ '文件索引.log':'创建人　ZM\n共 6 个文件夹，10 个文件。\n\n<span class="dim">「我」这个文件夹是空的。一直没往里放东西。</span>'
+};
+const PC_HELP='<pre>能用的：\n\n  ls                      列目录\n  ls 姐姐                  看某个文件夹\n  cat README.txt           读文件（也可以直接点左边）\n  fft 18000                跑一遍频谱\n  stat -a                  看所有文件的时间\n  grep 药 妈妈/账本.txt      找字\n  exif 照片_走廊.jpg        看拍摄信息\n  whoami\n  clear                    清屏\n  verify                   对账（线索齐了才能用）</pre>';
+const PC_WELCOME='<span class="dim">11月19日　15:58　·　最后一台还开着的设备</span>\n\n输入 help 看能做什么。也可以直接点左边的文件。';
+const PC_ROOT='<pre>桌面/\n姐姐/　妈妈/　哥哥/　书房/　系统/　我/\nREADME.txt\n\n共 6 个文件夹，10 个文件。\n最后修改　11-19 15:58　·　ZM</pre>';
+const PC_STAT='<pre>11-19 14:02　README.txt\n11-19 14:07　姐姐/作文_我的妈妈.txt\n11-19 14:11　姐姐/成绩单.txt\n11-19 14:19　姐姐/频谱.png\n11-19 14:31　妈妈/账本.txt\n11-19 14:33　妈妈/化验单.txt\n11-19 14:48　哥哥/备忘录.txt\n11-19 14:52　哥哥/回执.txt\n11-19 15:20　书房/照片_走廊.jpg\n11-19 15:58　系统/文件索引.log\n11-19 15:58　我/　　（空）</pre>\n<span class="ok">十个文件，全部落在同一个下午。</span>\n<span class="dim">姐姐箱子上那条胶带，写的也是 11月19日。</span>';
+const PC_ACCOUNT='<span class="dim">对 账　·　4 / 4</span>\n\n'+
+  '<pre>创建人　　ZM\n修改时间　11月19日　14:02 — 15:58\n　　　　　十个文件，同一个下午。\n\n姐姐箱子上那条胶带：11月19日。\n手机锁屏：03:47。\n照片拍摄：四天前，03:52。</pre>\n'+
+  '八个人的东西，是你一件一件，放进这台电脑的。\n'+
+  '<span class="hl">不是他们留下的。</span>\n\n'+
+  '<span class="dim">文件索引里还有一个文件夹是空的。\n名字叫「我」。</span>\n\n'+
+  '你把电脑合上了。\n去书房吧。箱子还在第三层。';
+
+let pcUnlocked=false,pcClues=[],pcRead=[],pcAccounted=false,pcReturn='ch1';
+const CLUE4=['readme','fft','stat','grep'];
+const PC_BACK={end:'ch1',ch1:'ch1',ch2:'ch2',ch3:'ch3',ch1end:'ch2',ch2end:'ch3',ch3end:'ch3end'};
+function clueCount(){ return CLUE4.filter(k=>pcClues.includes(k)).length; }
+function refreshClue(){
+  const n=clueCount();
+  const c=document.getElementById('pcClue'),b=document.getElementById('pcVerify');
+  if(c) c.textContent='线 索　'+n+' / 4';
+  if(b){ b.disabled=n<4; b.classList.toggle('primary',n===4); }
+}
+function addClue(k){
+  if(pcClues.includes(k)) return false;
+  pcClues.push(k); refreshClue(); save(); return true;
+}
+function escHtml(s){ return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function pcPrint(html,cls){
+  const out=document.getElementById('pcOut');
+  const d=document.createElement('div');
+  if(cls) d.className=cls;
+  d.innerHTML=html;
+  out.appendChild(d);
+  out.scrollTop=out.scrollHeight;
+}
+function pcEcho(s){ pcPrint('&gt; <span class="cmd">'+escHtml(s)+'</span>'); }
+function renderPCTree(){
+  const t=document.getElementById('pcTree'); if(!t) return;
+  let h='';
+  PC_TREE.forEach(g=>{
+    h+='<div class="dir">'+g.dir+'</div>';
+    g.files.forEach(f=>{
+      h+='<div class="f'+(pcRead.includes(f)?' read':'')+'" onclick="pcOpen(\''+f+'\')">'+f+'</div>';
+    });
+    if(!g.files.length) h+='<div class="f" style="cursor:default;color:#3c3c42">（空）</div>';
+  });
+  t.innerHTML=h;
+}
+function pcOpen(f){
+  pcEcho('cat '+f);
+  if(f==='README.txt'&&addClue('readme'))
+    pcPrint('<span class="ok">这些文件夹，是你自己建的。</span>');
+  if(!pcRead.includes(f)){ pcRead.push(f); renderPCTree(); save(); }
+  pcPrint(PC_FILE[f]||'<span class="dim">（空文件）</span>');
+}
+function pcAccount(){
+  if(clueCount()<4) return;
+  pcAccounted=true; save();
+  document.getElementById('pcOut').innerHTML='';
+  pcPrint(PC_ACCOUNT);
+  document.getElementById('pcLeave').textContent='回 去';
+  const b=document.getElementById('pcVerify'); b.disabled=true;
+  document.getElementById('pcClue').textContent='线 索　4 / 4';
+}
+function pcRun(raw){
+  const cmd=raw.trim(); if(!cmd) return;
+  pcEcho(cmd);
+  const parts=cmd.split(/\s+/),op=parts[0].toLowerCase();
+  if(op==='help'){ pcPrint(PC_HELP); return; }
+  if(op==='clear'){ document.getElementById('pcOut').innerHTML=''; return; }
+  if(op==='whoami'){ pcPrint('zm'); return; }
+  if(op==='ls'||op==='dir'){
+    const d=parts[1];
+    if(!d){ pcPrint(PC_ROOT); return; }
+    const g=PC_TREE.find(x=>x.dir===d||x.dir.replace(/\//g,'')===d);
+    if(!g){ pcPrint('没有这个文件夹。输入 ls。'); return; }
+    let s='<pre>'+g.dir+'/\n'+(g.files.length?g.files.map(f=>'　'+f).join('\n'):'　（空）')+'\n\n最后修改　11-19 15:58</pre>';
+    pcPrint(s); return;
+  }
+  if(op==='cat'||op==='open'||op==='type'){
+    const f=parts.slice(1).join(' ').replace(/^.*\//,'');
+    if(PC_FILE[f]!==undefined) pcOpen(f);
+    else pcPrint('没有这个文件。输入 ls 看看。');
+    return;
+  }
+  if(op==='fft'){
+    const rawHz=(parts[1]||'').toLowerCase();
+    const hz=parseInt(rawHz.replace(/[^0-9]/g,''),10);
+    if(rawHz.includes('18k')||(hz>=17900&&hz<=18100)){
+      pcPrint('<pre>采样率 44.1 kHz　·　窗长 4096\n\n17.8k　────────\n18.0k　████████████████　← 不是噪声\n18.2k　────────</pre>\n'+
+        '把这一格单独放大，是一行字：\n\n　　<span class="hl">看 见 我</span>');
+      addClue('fft');
+    }else pcPrint('频率不对。看看第一章那张频谱，横轴最右边。');
+    return;
+  }
+  if(op==='stat'){
+    pcPrint(PC_STAT); addClue('stat'); return;
+  }
+  if(op==='grep'){
+    if(cmd.includes('药')){
+      pcPrint('<pre>grep 药 妈妈/账本.txt\n\n1 处匹配：\n\n　药 96　（能不能买半盒）</pre>\n'+
+        '整本账十九年，给她自己只有这一笔。\n'+
+        '<span class="dim">最后一页还有两个字，没写金额：药 ——</span>');
+      addClue('grep');
+    }else pcPrint('试试：grep 药 妈妈/账本.txt');
+    return;
+  }
+  if(op==='exif'){
+    pcPrint('<pre>照片_走廊.jpg\n\n拍摄时间　11-15 03:52\n文件创建　11-19 15:20\n设备　　ZM</pre>\n'+
+      '<span class="dim">拍的时候，天还没亮。</span>');
+    return;
+  }
+  if(op==='verify'||op==='diff'){
+    if(clueCount()===4) pcAccount();
+    else pcPrint('还差 '+(4-clueCount())+' 条线索。');
+    return;
+  }
+  pcPrint('没有这个命令。输入 help。');
+}
+function initPC(){
+  const lock=document.getElementById('pcLock'),main=document.getElementById('pcMain');
+  document.getElementById('pcLeave').textContent='合 上 电 脑';
+  if(pcUnlocked){
+    lock.style.display='none'; main.classList.add('on');
+    renderPCTree(); refreshClue();
+    if(!document.getElementById('pcOut').childNodes.length) pcPrint(PC_WELCOME);
+  }else{
+    lock.style.display='flex'; main.classList.remove('on');
+    document.getElementById('pcPass').value='';
+    document.getElementById('pcErr').textContent='';
+    document.getElementById('pcOut').innerHTML='';
+  }
+}
+function enterPC(from){ pcReturn=PC_BACK[from]||'ch1'; go('pc'); }
+function leavePC(){ go(pcReturn); }
+document.getElementById('pcPass').addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const v=e.target.value.replace(/[^0-9]/g,'');
+  if(v==='0347'||v==='347'){
+    pcUnlocked=true; save(); initPC(); pcPrint(PC_WELCOME);
+  }else{
+    document.getElementById('pcErr').textContent='不对。再看看那部手机。';
+    e.target.value='';
+  }
+});
+document.getElementById('pcCmd').addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const v=e.target.value; e.target.value=''; pcRun(v);
+});
+
 /* ============ keyboard ============ */
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
@@ -2979,12 +3401,14 @@ document.addEventListener('keydown',e=>{
 /* ============ deep link (预览用) ============ */
 (function(){
   const h=location.hash.replace('#','');
-  if(!h) return;
-  if(h==='form'){ go('form'); }
+  if(!h){ renderDoorSave(); return; }
+  suspendSave=true;
+  if(h==='pcopen'){ pcUnlocked=true; pcClues=['readme','fft','stat','grep']; go('pc'); }
+  else if(h==='form'){ go('form'); }
   else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
   else if(h==='result'){ go('form'); setTimeout(showResult,80); }
   else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
-  else if(['pro','box','note','phone','key','end','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end'].includes(h)){
+  else if(['pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end'].includes(h)){
     if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)) seenItem[h]=true;
     go(h);
     if(h==='note') setTimeout(initNote,80);
@@ -3014,6 +3438,7 @@ document.addEventListener('keydown',e=>{
       tip.classList.add('on');
     },120);
   }
+  setTimeout(()=>{ suspendSave=false; renderDoorSave(); },0);
 })();
 </script>
 </body>
