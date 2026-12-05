@@ -1604,6 +1604,24 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 }
 
 /* ---------- 章节：还在 ---------- */
+#s-splash{background:#0a0a0b}
+.splashbox{
+  display:flex;justify-content:center;
+  animation:splashIn 1.8s ease both;
+}
+@keyframes splashIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.splashimg{
+  display:block;width:min(300px,72vw);height:auto;
+  border:1px solid rgba(232,226,212,.1);
+}
+.splashline{
+  margin-top:30px;font-family:var(--sans);font-size:11.5px;letter-spacing:.3em;color:#6a6864;
+  animation:splashIn 1.6s ease .5s both;
+}
+.splashhint{
+  margin-top:12px;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;color:#4a4844;
+  animation:splashIn 1.6s ease .8s both;
+}
 .chwho{
   font-family:var(--sans);font-size:11px;letter-spacing:.42em;color:#5a5a60;
   text-align:center;margin:-36px 0 46px;
@@ -1703,7 +1721,20 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 <div id="app">
 
   <!-- ================= DOOR ================= -->
-  <section class="scene active" id="s-door">
+  <section class="scene active" id="s-splash">
+    <div class="wrap" style="max-width:560px;text-align:center">
+      <div class="splashbox">
+        <img src="assets/cover-square.png" alt="活着" class="splashimg">
+      </div>
+      <p class="splashline">八个人。 一 只 鞋 盒 。 四 天 。</p>
+      <p class="splashhint">准 备 好 了 再 进 去 。</p>
+      <div class="acts" style="justify-content:center;animation-delay:1.2s">
+        <button class="primary" onclick="go('door')">推 门</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s-door">
     <div class="wrap" id="doorWrap">
       <p class="stanza" style="--d:.4s">这个游戏里，有八个人死了。</p>
       <p class="stanza" style="--d:1.4s">他们都有各自的理由。<br>你会一个一个地认识他们，然后想同一件事：<br>那天我要是在，能不能拦住。</p>
@@ -3650,7 +3681,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 const SAVE_KEY='beingalive.save.v1';
 let suspendSave=false;
 const SCENE_LABEL={
-  door:'门口',exit:'门口',form:'入院登记',result:'登记结果',pro:'序章',
+  splash:'封面',door:'门口',exit:'门口',form:'入院登记',result:'登记结果',pro:'序章',
   box:'鞋盒',note:'便利贴',phone:'旧手机',key:'黄铜钥匙',end:'序章 · 完',
   pc:'你的电脑',stop:'停下来的地方',
   ch1:'卷一 · 她还在数',ch2:'卷二 · 锅里还有汤',ch3:'卷三 · 下个月还得转',
@@ -3683,7 +3714,7 @@ function sceneToResume(s){
   if(CH_HOME[id]) return CH_HOME[id];
   if(id==='note'||id==='phone'||id==='key') return 'box';
   if(id==='form'||id==='result') return 'form';
-  if(id==='door'||id==='stop') return 'door';
+  if(id==='door'||id==='stop'||id==='splash') return 'door';
   if(id==='lastframe') return 'lastframe';
   return id;
 }
@@ -3695,6 +3726,7 @@ function loadSave(){
 }
 function save(){
   if(suspendSave) return;
+  if(current==='splash') return;
   try{
     localStorage.setItem(SAVE_KEY,JSON.stringify({
       v:1,scene:current,prevScene:prevScene,
@@ -6692,7 +6724,7 @@ document.getElementById('pcCmd').addEventListener('keydown',e=>{
 /* ============ keyboard ============ */
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
-  if(current==='door'||current==='exit') return;
+  if(current==='door'||current==='exit'||current==='splash') return;
   if(current==='stop'){ resumeFromStop(); return; }
   prevScene=current; go('stop');
 });
@@ -6700,14 +6732,21 @@ document.addEventListener('keydown',e=>{
 /* ============ deep link (预览用) ============ */
 (function(){
   const h=location.hash.replace('#','');
-  if(!h){ renderDoorSave(); return; }
+  if(!h){
+    renderDoorSave();
+    // 第一次来：先过封面。已经玩过的直接进门口。
+    const s=loadSave();
+    if(s&&sceneToResume(s)!=='door'){ current='door'; go('door'); }
+    else{ current='door'; go('splash'); }
+    return;
+  }
   suspendSave=true;
   if(h==='pcopen'){ pcUnlocked=true; pcClues=['readme','fft','stat','grep']; go('pc'); }
   else if(h==='form'){ go('form'); }
   else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
   else if(h==='result'){ go('form'); setTimeout(showResult,80); }
   else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
-  else if(['pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','ch9end','final','letter','discharge','lastframe'].includes(h)){
+  else if(['splash','pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','ch9end','final','letter','discharge','lastframe'].includes(h)){
     if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)||CH4.includes(h)||CH5.includes(h)||CH6.includes(h)||CH7.includes(h)||CH8.includes(h)||CH9.includes(h)) seenItem[h]=true;
     go(h);
     if(h==='note') setTimeout(initNote,80);
