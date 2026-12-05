@@ -3790,19 +3790,7 @@ function syncChapter(ch,list,btnId,firstLabel){
 let current='door';
 let prevScene='door';
 let pendingSwitch=null;
-function go(id){
-  const to=document.getElementById('s-'+id);
-  if(current===id) return;
-  document.querySelectorAll('.scene').forEach(el=>el.classList.remove('active'));
-  if(pendingSwitch) clearTimeout(pendingSwitch);
-  pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
-  current=id;
-  document.getElementById('stopBtn').classList.toggle('show',
-    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','ch9end','final','letter','discharge','lastframe'].includes(id));
-  if(id!=='voice4'){ snowLevel(0); }
-  if(id!=='voice5'){ dialectLevel(0); }
-  if(id!=='radio6'&&id!=='radio8'&&id!=='tape8'){ t6RadioLevel(0); t8TapeLevel(0); }
-  if(REPLAY.includes(id)) replay(to);
+function goInit(id){
   if(id==='form' && !formInit){ formInit=true; renderIntro(); }
   if(id==='box'){ refreshBox(); }
   if(id==='uniform'){ initUniform(); }
@@ -3835,6 +3823,25 @@ function go(id){
   if(id==='discharge'){ initDischarge(); }
   if(id==='lastframe'){ initLastframe(); }
   if(id==='pc'){ initPC(); }
+}
+function go(id){
+  const to=document.getElementById('s-'+id);
+  if(current===id){
+    // 已经在这一场里了：仍然重置该场的状态（很多场都有一次性流程，反复进出要拿到干净状态）
+    goInit(id);
+    return;
+  }
+  document.querySelectorAll('.scene').forEach(el=>el.classList.remove('active'));
+  if(pendingSwitch) clearTimeout(pendingSwitch);
+  pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
+  current=id;
+  document.getElementById('stopBtn').classList.toggle('show',
+    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','ch9end','final','letter','discharge','lastframe'].includes(id));
+  if(id!=='voice4'){ snowLevel(0); }
+  if(id!=='voice5'){ dialectLevel(0); }
+  if(id!=='radio6'&&id!=='radio8'&&id!=='tape8'){ t6RadioLevel(0); t8TapeLevel(0); }
+  if(REPLAY.includes(id)) replay(to);
+  goInit(id);
   if(CH1.includes(id)||CH2.includes(id)||CH3.includes(id)||CH4.includes(id)||CH5.includes(id)||CH6.includes(id)||CH7.includes(id)||CH8.includes(id)||CH9.includes(id)) seenItem[id]=true;
   if(id==='ch1') syncChapter('ch1',CH1,'ch1Go','拆 开');
   if(id==='ch2') syncChapter('ch2',CH2,'ch2Go','翻 开');
