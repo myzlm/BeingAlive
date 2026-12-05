@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img">
 <title>活着 · 横版封面 / 分享图</title>
-<desc>左侧近黑的桌面上是两行极小的介绍，右侧压着一张撕下来的空白便利贴，上面写着「活着」，斜光里能看出几行家常话的压痕。</desc>
+<desc>大片近黑的桌面上，只留一行四天的刻度、一句「汤还热着」和一条几乎看不见的呼吸线；右侧压着一张小小的便利贴，正面写着「活着」，斜光里能看出几行家常话的压痕。</desc>
 <defs>
 <style>
 .han{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
@@ -11,38 +11,41 @@
 
 <rect width="1200" height="630" fill="#0a0a0b"/>
 
-<text class="sans" x="80" y="96" font-size="12" letter-spacing="4" fill="#5f5c58">一 个 ARG</text>
-<text class="han" x="80" y="330" font-size="24" fill="#a8a49c">八个人，一只鞋盒，四天。</text>
-<text class="han" x="80" y="378" font-size="17" fill="#787671">你翻开他们的东西，想知道那天发生了什么。</text>
-<line x1="80" y1="430" x2="140" y2="430" stroke="#b08d57" stroke-width="1"/>
-<text class="kai" x="80" y="480" font-size="19" fill="#b08d57">他们还在。</text>
+<g class="sans" font-size="13" letter-spacing="2" fill="#4a4845">
+<text x="80" y="300">第 一 天</text>
+<text x="205" y="300">第 二 天</text>
+<text x="330" y="300">第 三 天</text>
+<text x="455" y="300">第 四 天</text>
+</g>
+<line x1="80" y1="322" x2="560" y2="322" stroke="#232325" stroke-width=".8" fill="none"/>
+<text class="kai" x="80" y="390" font-size="20" fill="#8a857e">汤还热着。</text>
+<path d="M80 480 L180 480 L200 474 L220 486 L240 480 L340 480 L360 473 L380 487 L400 480 L600 480" stroke="#2a2a2c" stroke-width=".8" fill="none"/>
 
-<path d="M640 70 L1044 70 L1080 106 L1080 560 L640 560 Z" fill="#e8e2d4"/>
-<path d="M640 70 L1044 70" stroke="#c9c1b0" stroke-width="1" fill="none"/>
-<path d="M640 70 L640 560" stroke="#c9c1b0" stroke-width="1" fill="none"/>
-<path d="M1080 106 L1080 560" stroke="#f4efe3" stroke-width="1" fill="none"/>
-<path d="M640 560 L1080 560" stroke="#f4efe3" stroke-width="1" fill="none"/>
-<path d="M1044 70 L1080 106 L1044 106 Z" fill="#d3cbb9"/>
-<path d="M1044 70 L1080 106" stroke="#b9b1a0" stroke-width=".8" fill="none"/>
+<path d="M780 100 L1070 100 L1100 130 L1100 540 L780 540 Z" fill="#e8e2d4"/>
+<path d="M780 100 L1070 100" stroke="#c9c1b0" stroke-width="1" fill="none"/>
+<path d="M780 100 L780 540" stroke="#c9c1b0" stroke-width="1" fill="none"/>
+<path d="M1100 130 L1100 540" stroke="#f4efe3" stroke-width="1" fill="none"/>
+<path d="M780 540 L1100 540" stroke="#f4efe3" stroke-width="1" fill="none"/>
+<path d="M1070 100 L1100 130 L1070 130 Z" fill="#d3cbb9"/>
+<path d="M1070 100 L1100 130" stroke="#b9b1a0" stroke-width=".8" fill="none"/>
 
-<text class="han" x="860" y="238" text-anchor="middle" font-size="76" letter-spacing="20" fill="#1c1b19">活着</text>
-<line x1="830" y1="278" x2="890" y2="278" stroke="#b08d57" stroke-width="1"/>
-<text class="sans" x="860" y="306" text-anchor="middle" font-size="11" letter-spacing="4" fill="#8a8479">Being alive</text>
+<text class="han" x="940" y="250" text-anchor="middle" font-size="64" letter-spacing="18" fill="#1c1b19">活着</text>
+<line x1="915" y1="292" x2="965" y2="292" stroke="#b08d57" stroke-width="1"/>
 
-<g class="kai" font-size="15">
+<g class="kai" font-size="13">
 <g fill="#f8f3e8" opacity=".62">
-<text x="689" y="354">从家到学校，两千一百四十三步</text>
-<text x="689" y="394">锅里还有汤，回来热一下</text>
-<text x="689" y="434">下个月还得转，别忘</text>
-<text x="689" y="474">周三那格空着，我没舍得填</text>
-<text x="689" y="514">吃了没有</text>
+<text x="809" y="339">从家到学校，两千一百四十三步</text>
+<text x="809" y="374">锅里还有汤，回来热一下</text>
+<text x="809" y="409">下个月还得转，别忘</text>
+<text x="809" y="444">周三那格空着，我没舍得填</text>
+<text x="809" y="479">吃了没有</text>
 </g>
 <g fill="#bdb4a1" opacity=".5">
-<text x="690" y="355">从家到学校，两千一百四十三步</text>
-<text x="690" y="395">锅里还有汤，回来热一下</text>
-<text x="690" y="435">下个月还得转，别忘</text>
-<text x="690" y="475">周三那格空着，我没舍得填</text>
-<text x="690" y="515">吃了没有</text>
+<text x="810" y="340">从家到学校，两千一百四十三步</text>
+<text x="810" y="375">锅里还有汤，回来热一下</text>
+<text x="810" y="410">下个月还得转，别忘</text>
+<text x="810" y="445">周三那格空着，我没舍得填</text>
+<text x="810" y="480">吃了没有</text>
 </g>
 </g>
 </svg>
