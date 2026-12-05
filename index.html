@@ -4042,6 +4042,29 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 </style>
 
 <script>
+/* ============ 元素缺失审计 ============
+   这套坑有一个原型：某段功能用 document.getElementById 取一个容器，
+   id 拼错了、或容器只写了 class 没写 id，取到 null，函数第一行
+   if(!box) return; 于是——功能写了，但一次都没生效，不报错，日志干净，
+   测试也过。上一轮就踩过：最后一帧的动态结局就是这么"做完"的。
+
+   这里把所有"取不到"的 id 记下来。地址栏加 ?audit=1 开启
+   （平时关闭，对玩家没有任何影响）。测试跑完整条线之后断言这张表为空，
+   以后这类坑就再也藏不住了。 */
+var __aliveMiss=[];
+(function(){
+  try{
+    if(!/[?&]audit=1/.test(location.search)) return;
+    var raw=document.getElementById.bind(document);
+    document.getElementById=function(id){
+      var el=raw(id);
+      if(!el && typeof id==='string') __aliveMiss.push(id);
+      return el;
+    };
+    window.__aliveMiss=__aliveMiss;
+  }catch(e){}
+})();
+
 /* ============ 存档（只留在这台设备上） ============ */
 const SAVE_KEY='beingalive.save.v1';
 let suspendSave=false;
@@ -4063,6 +4086,25 @@ const SCENE_LABEL={
   audit9:'归档',check:'复诊',
   final:'03:47',letter:'那封信',discharge:'出院登记',lastframe:'门外'
 };
+/* ============ 场景清单（从 DOM 推导，不要手写） ============
+   这里原本有两份手维护的白名单：深链接可直达的场景，和"要显示停按钮"的场景。
+   两份各漏过一次——#door 不在深链接名单里，于是落进兜底分支，
+   current 说 door、画面却停在封面；新场景加进 HTML 时也照样会漏登记。
+
+   改成从 DOM 推导：页面里有 <section class="scene" id="s-xxx"> 就算数。
+   以后加场景只需要加 HTML，不必记得同步两处名单。 */
+const SCENE_NO_STOP={door:1,exit:1,pro:1,stop:1};
+function allSceneIds(){
+  return Array.prototype.map.call(document.querySelectorAll('section.scene'),function(s){
+    return s.id.replace(/^s-/,'');
+  });
+}
+function sceneId(id){
+  return allSceneIds().indexOf(id)>=0;
+}
+function stopBtnShown(id){
+  return !SCENE_NO_STOP[id];
+}
 let prevIndexScene='ch9';
 const CH_HOME={
   uniform:'ch1',essay:'ch1',score:'ch1',mp3:'ch1',note2:'ch1',
@@ -4198,6 +4240,12 @@ let pendingSwitch=null;
 function goInit(id){
   if(id==='form' && !formInit){ formInit=true; renderIntro(); }
   if(id==='box'){ refreshBox(); }
+  /* 序章这三样原来靠调用方手动初始化，goInit 里没有——
+     于是从任何非标准路径（go('key')、章节跳转）进去，钥匙不会转、叙述不出现。
+     initKey/initNote/resetPhone 都是幂等的（每次重置状态），放进来最稳。 */
+  if(id==='note'){ initNote(); }
+  if(id==='phone'){ resetPhone(); }
+  if(id==='key'){ initKey(); }
   if(id==='uniform'){ initUniform(); }
   if(id==='essay'){ initEssay(); }
   if(id==='score'){ initScore(); }
@@ -4237,7 +4285,8 @@ function goInit(id){
 }
 function go(id){
   const to=document.getElementById('s-'+id);
-  if(current===id){
+  if(!to){ console.error('【活着】场景不存在：'+id); return; }
+  if(current===id && document.querySelector('.scene.active')===to){
     // 已经在这一场里了：仍然重置该场的状态（很多场都有一次性流程，反复进出要拿到干净状态）
     goInit(id);
     return;
@@ -4246,8 +4295,7 @@ function go(id){
   if(pendingSwitch) clearTimeout(pendingSwitch);
   pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
   current=id;
-  document.getElementById('stopBtn').classList.toggle('show',
-    ['form','result','box','note','phone','key','end','pc','index','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ticket2','ch2end','ch3','phone3','shoe3','card3','parcel3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','audit9','check','ch9end','final','letter','discharge','lastframe'].includes(id));
+  document.getElementById('stopBtn').classList.toggle('show',stopBtnShown(id));
   if(id!=='voice4'){ snowLevel(0); }
   if(id!=='voice5'){ dialectLevel(0); }
   if(id!=='radio6'&&id!=='radio8'&&id!=='tape8'){ t6RadioLevel(0); t8TapeLevel(0); }
@@ -4479,9 +4527,10 @@ function refreshBox(){
   }
 }
 function openObj(k){
-  if(k==='note'){ go('note'); initNote(); }
-  if(k==='phone'){ go('phone'); resetPhone(); }
-  if(k==='key'){ go('key'); initKey(); }
+  // 初始化已移进 goInit()，这里不必重复调用（重复会重置计时器）
+  if(k==='note'){ go('note'); }
+  if(k==='phone'){ go('phone'); }
+  if(k==='key'){ go('key'); }
 }
 function backToBox(){ refreshBox(); go('box'); }
 
@@ -7047,7 +7096,7 @@ function mindDone(ch){
   if(idx===null||idx===undefined) return '<div class="mindq">此 刻 你 在 想 什 么</div><div class="mindnote show">你 没 有 回 答。<br><span style="color:#6a6864;font-size:13.5px">这 也 是 一 种 回 答。</span></div>';
   const o=m.o[idx];
   return '<div class="mindq">此 刻 你 在 想 什 么</div>'+
-    '<div class="mindrow"><button class="on">'+o.t+'</button></div>'+
+    '<div class="mindrow" id="mindRow-'+ch+'"><button class="on">'+o.t+'</button></div>'+
     '<div class="mindnote show">'+o.d+'<br><span class="tag'+((o.k==='maybe')?' warm':'')+'">'+o.n+'</span></div>';
 }
 function pickMind(ch,i,btn){
@@ -7770,26 +7819,31 @@ document.addEventListener('keydown',e=>{
 /* ============ deep link (预览用) ============ */
 (function(){
   const h=location.hash.replace('#','');
+  /* 恢复现场时不要写存档。
+     这里的 go() 会走到 save()，把"刚切过去的场景"写进存档——
+     于是玩家在登记页填了一半，刷新一下进度就没了：存档被改写成 door。
+     存档只有在玩家真的动过之后才该更新。 */
+  suspendSave=true;
   if(!h){
     renderDoorSave();
     // 第一次来：先过封面。已经玩过的直接进门口。
+    // 注意：不要先把 current 设成 'door' 再调 go()——go() 会因为 current===id
+    // 而跳过切画面，结果 current 说 door、画面却停在封面。
     const s=loadSave();
-    if(s&&sceneToResume(s)!=='door'){ current='door'; go('door'); }
-    else{ current='door'; go('splash'); }
+    if(s&&sceneToResume(s)!=='door'){ go('door'); }
+    else{ go('splash'); }
+    setTimeout(()=>{ suspendSave=false; renderDoorSave(); },0);
     return;
   }
-  suspendSave=true;
   if(h==='pcopen'){ pcUnlocked=true; pcClues=['readme','fft','stat','grep']; go('pc'); }
   else if(h==='form'){ go('form'); }
   else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
   else if(h==='result'){ go('form'); setTimeout(showResult,80); }
   else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
-  else if(['splash','pro','box','note','phone','key','end','pc','stop','exit','index','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ticket2','ch2end','ch3','phone3','shoe3','card3','parcel3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','audit9','check','ch9end','final','letter','discharge','lastframe'].includes(h)){
+  else if(sceneId(h)){
     if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)||CH4.includes(h)||CH5.includes(h)||CH6.includes(h)||CH7.includes(h)||CH8.includes(h)||CH9.includes(h)) seenItem[h]=true;
     go(h);
-    if(h==='note') setTimeout(initNote,80);
-    if(h==='phone') setTimeout(resetPhone,80);
-    if(h==='key') setTimeout(initKey,80);
+    /* note/phone/key 的初始化已移进 goInit()，深链接不再重复调用 */
     if(h==='uniform') setTimeout(initUniform,80);
     if(h==='essay') setTimeout(initEssay,80);
     if(h==='score') setTimeout(initScore,80);

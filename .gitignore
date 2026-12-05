@@ -2,10 +2,16 @@
 .shots/
 _s/
 _edgeprofile/
-.tmpcheck/
 *.log
 .DS_Store
 Thumbs.db
+
+# 测试脚本本身要入库（是防线，换台机器也得有）
+.tmpcheck/*
+!.tmpcheck/lib/
+!.tmpcheck/lib/harness.js
+!.tmpcheck/test-*.js
+!.tmpcheck/run-all.js
 
 # 编辑器与项目数据
 .workbuddy/
