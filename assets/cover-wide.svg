@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img">
+<title>活着 · 横版封面 / 分享图</title>
+<desc>左侧近黑的桌面上是两行极小的介绍，右侧压着一张撕下来的空白便利贴，上面写着「活着」，斜光里能看出几行家常话的压痕。</desc>
+<defs>
+<style>
+.han{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+.kai{font-family:"KaiTi","STKaiti","Kaiti SC","楷体",serif}
+.sans{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+</style>
+</defs>
+
+<rect width="1200" height="630" fill="#0a0a0b"/>
+
+<text class="sans" x="80" y="96" font-size="12" letter-spacing="4" fill="#5f5c58">一 个 ARG</text>
+<text class="han" x="80" y="330" font-size="24" fill="#a8a49c">八个人，一只鞋盒，四天。</text>
+<text class="han" x="80" y="378" font-size="17" fill="#787671">你翻开他们的东西，想知道那天发生了什么。</text>
+<line x1="80" y1="430" x2="140" y2="430" stroke="#b08d57" stroke-width="1"/>
+<text class="kai" x="80" y="480" font-size="19" fill="#b08d57">他们还在。</text>
+
+<path d="M640 70 L1044 70 L1080 106 L1080 560 L640 560 Z" fill="#e8e2d4"/>
+<path d="M640 70 L1044 70" stroke="#c9c1b0" stroke-width="1" fill="none"/>
+<path d="M640 70 L640 560" stroke="#c9c1b0" stroke-width="1" fill="none"/>
+<path d="M1080 106 L1080 560" stroke="#f4efe3" stroke-width="1" fill="none"/>
+<path d="M640 560 L1080 560" stroke="#f4efe3" stroke-width="1" fill="none"/>
+<path d="M1044 70 L1080 106 L1044 106 Z" fill="#d3cbb9"/>
+<path d="M1044 70 L1080 106" stroke="#b9b1a0" stroke-width=".8" fill="none"/>
+
+<text class="han" x="860" y="238" text-anchor="middle" font-size="76" letter-spacing="20" fill="#1c1b19">活着</text>
+<line x1="830" y1="278" x2="890" y2="278" stroke="#b08d57" stroke-width="1"/>
+<text class="sans" x="860" y="306" text-anchor="middle" font-size="11" letter-spacing="4" fill="#8a8479">Being alive</text>
+
+<g class="kai" font-size="15">
+<g fill="#f8f3e8" opacity=".62">
+<text x="689" y="354">从家到学校，两千一百四十三步</text>
+<text x="689" y="394">锅里还有汤，回来热一下</text>
+<text x="689" y="434">下个月还得转，别忘</text>
+<text x="689" y="474">周三那格空着，我没舍得填</text>
+<text x="689" y="514">吃了没有</text>
+</g>
+<g fill="#bdb4a1" opacity=".5">
+<text x="690" y="355">从家到学校，两千一百四十三步</text>
+<text x="690" y="395">锅里还有汤，回来热一下</text>
+<text x="690" y="435">下个月还得转，别忘</text>
+<text x="690" y="475">周三那格空着，我没舍得填</text>
+<text x="690" y="515">吃了没有</text>
+</g>
+</g>
+</svg>
