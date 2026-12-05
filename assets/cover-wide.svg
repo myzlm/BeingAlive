@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img">
 <title>活着 · 横版封面 / 分享图</title>
-<desc>大片近黑的桌面上，只留一行四天的刻度、一句「汤还热着」和一条几乎看不见的呼吸线；右侧压着一张小小的便利贴，正面写着「活着」，斜光里能看出几行家常话的压痕。</desc>
+<desc>近黑的桌面上，一条横贯画面的呼吸线从一张便利贴底下穿过去，没有断；线上留着四道刻度。左侧写着「你记得屋里空了四天。日子也还在过。」——一句被误读的证词。右侧便条正面只有「活着」，斜光里能看出几行家常话的压痕。</desc>
 <defs>
 <style>
 .han{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
@@ -11,15 +11,16 @@
 
 <rect width="1200" height="630" fill="#0a0a0b"/>
 
-<g class="sans" font-size="13" letter-spacing="2" fill="#4a4845">
-<text x="80" y="300">第 一 天</text>
-<text x="205" y="300">第 二 天</text>
-<text x="330" y="300">第 三 天</text>
-<text x="455" y="300">第 四 天</text>
+<path d="M0 470 L150 470 L170 461 L195 479 L220 470 L300 470 L320 463 L345 477 L370 470 L620 470 L645 461 L670 479 L695 470 L1200 470" stroke="#454340" stroke-width="1" fill="none"/>
+<line x1="90" y1="458" x2="90" y2="482" stroke="#56534e" stroke-width="1"/>
+<line x1="260" y1="458" x2="260" y2="482" stroke="#56534e" stroke-width="1"/>
+<line x1="430" y1="458" x2="430" y2="482" stroke="#56534e" stroke-width="1"/>
+<line x1="600" y1="458" x2="600" y2="482" stroke="#56534e" stroke-width="1"/>
+
+<g class="han" font-size="30" letter-spacing="3" fill="#dcd8d1">
+<text x="80" y="290">你记得屋里空了四天。</text>
+<text x="80" y="338">日子也还在过。</text>
 </g>
-<line x1="80" y1="322" x2="560" y2="322" stroke="#232325" stroke-width=".8" fill="none"/>
-<text class="kai" x="80" y="390" font-size="20" fill="#8a857e">汤还热着。</text>
-<path d="M80 480 L180 480 L200 474 L220 486 L240 480 L340 480 L360 473 L380 487 L400 480 L600 480" stroke="#2a2a2c" stroke-width=".8" fill="none"/>
 
 <path d="M780 100 L1070 100 L1100 130 L1100 540 L780 540 Z" fill="#e8e2d4"/>
 <path d="M780 100 L1070 100" stroke="#c9c1b0" stroke-width="1" fill="none"/>
