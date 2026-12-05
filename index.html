@@ -1587,6 +1587,8 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 .lftext p:nth-child(3){animation-delay:8.0s;color:#e0dbd2}
 .lftext p:nth-child(4){animation-delay:11.6s;font-size:15px;color:#8a8780}
 .lftext p:nth-child(5){animation-delay:15.4s;font-size:15px;color:#6a6864}
+.lftext p.lfsub{font-size:16px;color:#8a8780;line-height:2.6}
+.lftext p.lfsub span{font-size:14px;color:#6a6864}
 @keyframes lfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .lfacts{
   margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:14px;
@@ -1713,6 +1715,254 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   .pctree{flex-basis:132px;padding-left:8px}
   .pcout{padding:14px;font-size:11.5px}
   .pcwin{height:88vh}
+}
+
+/* ================= v5：念白 / 支线 / 对账 / 复诊 / 索引 ================= */
+
+/* ---------- 念白：此刻你在想什么 ---------- */
+.mind{
+  margin-top:44px;padding-top:24px;border-top:1px solid #212124;
+  animation:rise 1.1s ease both;animation-delay:var(--d,10s);
+}
+.mindq{
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;
+  color:#4e4e56;margin-bottom:16px;
+}
+.mindrow{display:flex;gap:10px;flex-wrap:wrap}
+.mindrow button{font-size:13.5px;padding:12px 20px;letter-spacing:.03em}
+.mindrow button.on{border-color:#6a6455;color:#e0dbd2;background:#16161a}
+.mindnote{
+  margin-top:18px;font-size:14px;line-height:2.05;color:#6b6b73;
+  min-height:1px;opacity:0;transition:opacity .8s;
+}
+.mindnote.show{opacity:1}
+.mindnote b{font-weight:400;color:#b0aca4}
+.tag{
+  display:inline-block;font-family:var(--sans);font-size:9px;letter-spacing:.16em;
+  color:#5c5c64;border:1px solid #2a2a30;padding:2px 7px;border-radius:2px;
+  margin-left:10px;vertical-align:middle;white-space:nowrap;
+}
+.tag.warm{color:#8a7a5a;border-color:#3a3428}
+
+/* ---------- 卷二支线：冰箱上的小票 ---------- */
+.fridge{
+  position:relative;width:min(460px,94vw);margin:0 auto;
+  background:linear-gradient(168deg,#d9d6cd,#b9b6ad 58%,#a6a39a);
+  border-radius:5px;padding:14px 16px 18px;
+  box-shadow:0 30px 70px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,255,255,.28);
+}
+.fridge .fbody{position:relative}
+.fdoor{
+  position:relative;background:linear-gradient(160deg,#e6e3da,#cbc8bf);
+  border-radius:3px;padding:14px 14px 16px;min-height:322px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.09);
+}
+.fhandle{
+  position:absolute;right:9px;top:132px;width:5px;height:56px;border-radius:3px;
+  background:linear-gradient(#9a978f,#c2bfb6);
+}
+.fmagnet{
+  position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#6e7f8c,#3d4a54 62%,#2b343c);
+  box-shadow:0 3px 8px rgba(0,0,0,.42),inset 0 -2px 4px rgba(0,0,0,.3);
+  cursor:pointer;transition:transform .3s;
+}
+.fmagnet:hover{transform:scale(1.07)}
+.fmagnet.open{transform:translateY(14px) rotate(9deg)}
+.ftickets{position:absolute;left:48px;top:12px;transform:rotate(-4deg)}
+.tk{
+  position:absolute;width:132px;background:#f7f4ea;
+  padding:6px 9px 7px;font-family:var(--sans);font-size:8px;line-height:1.5;
+  color:#5d5952;box-shadow:0 4px 12px rgba(0,0,0,.3);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .45s;
+  cursor:pointer;
+}
+.tk:nth-child(1){left:0;top:0;transform:rotate(-3deg);z-index:3}
+.tk:nth-child(2){left:22px;top:92px;transform:rotate(2.6deg);z-index:2}
+.tk:nth-child(3){left:44px;top:184px;transform:rotate(-2deg);z-index:1}
+.tk.hide{opacity:0;pointer-events:none}
+.tk .d{font-size:8px;letter-spacing:.06em;color:#8a857c}
+.tk .s{display:flex;justify-content:space-between;gap:6px}
+.tk .s b{font-weight:400;color:#3d3a34}
+.tk .tot{border-top:1px dotted #b9b3a6;margin-top:3px;padding-top:3px;display:flex;justify-content:space-between}
+.tk .blot{
+  position:absolute;inset:auto 0 0 0;height:13px;
+  background:linear-gradient(transparent,rgba(196,188,170,.5));
+}
+.fnote{
+  position:absolute;right:16px;bottom:14px;background:#fbf8ee;
+  padding:8px 12px;font-family:var(--kai);font-size:14px;color:#4a4640;
+  transform:rotate(-1.6deg);box-shadow:0 3px 9px rgba(0,0,0,.26);
+  cursor:pointer;max-width:150px;
+}
+.fnote .dt{font-family:var(--sans);font-size:8px;letter-spacing:.1em;color:#9a958b;display:block;margin-bottom:2px}
+.finside{
+  display:none;margin-top:14px;padding:16px 18px;border-radius:3px;
+  background:linear-gradient(#1c2026,#12151a);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+}
+.finside.on{display:block}
+.fshelves{display:flex;gap:12px;flex-wrap:wrap}
+.fsh{
+  flex:1;min-width:96px;border:1px solid #2a2f36;background:#191d22;
+  padding:11px 12px;font-family:var(--sans);font-size:9.5px;line-height:1.85;color:#8b8f96;
+}
+.fsh .it{color:#c9c5be;font-size:11px;letter-spacing:.06em;margin-bottom:5px}
+.fsh .dt{color:#5f646b;letter-spacing:.08em}
+.fsh .hit{color:#c9a25f}
+.ledger2{
+  margin-top:14px;border:1px solid #26262c;background:#0e0e11;border-radius:3px;
+  padding:15px 17px;font-family:var(--sans);font-size:11px;line-height:2;color:#8a8780;
+}
+.ledger2 table{width:100%;border-collapse:collapse}
+.ledger2 td{padding:4px 6px;border-bottom:1px solid #1c1c21}
+.ledger2 td.d{color:#5f5f67;width:56px}
+.ledger2 td.v{color:#d6d1c8;text-align:right;font-variant-numeric:tabular-nums;width:60px}
+.ledger2 tr.hl td{color:#e0dbd2}
+.ledger2 tr.hl td.v{color:#c9a25f}
+.ledger2 .cap{font-size:9.5px;letter-spacing:.18em;color:#5a5a62;margin-bottom:9px}
+
+/* ---------- 卷三支线：取件凭证 ---------- */
+.parcel{
+  max-width:560px;margin:0 auto;background:#f4f0e4;
+  padding:24px 26px 22px;border-radius:2px;color:#4a463f;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+  font-family:var(--sans);
+}
+.parcel .ph{
+  font-size:10px;letter-spacing:.2em;color:#8a8579;border-bottom:1px solid #cfc8b6;
+  padding-bottom:9px;margin-bottom:14px;display:flex;justify-content:space-between;
+}
+.parcel table{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.95}
+.parcel td{padding:3.5px 0;vertical-align:top}
+.parcel td.k{color:#8d8778;width:70px;letter-spacing:.06em}
+.parcel td.v{color:#3b382f}
+.parcel .code{
+  display:inline-flex;gap:5px;margin-top:3px;
+}
+.parcel .code i{
+  font-style:normal;width:19px;height:23px;border:1px solid #a8a090;
+  background:#fbf9f2;text-align:center;line-height:21px;font-size:13px;color:#2f2c25;
+}
+.parcel .rule{
+  margin-top:15px;padding-top:11px;border-top:1px dashed #c8c0ac;
+  font-size:10px;line-height:1.95;color:#8d8778;
+}
+.parcel .stamp{
+  margin-top:16px;border:2px solid #b04a3c;border-radius:3px;
+  color:#b04a3c;padding:7px 14px;display:inline-block;
+  font-size:12px;letter-spacing:.24em;transform:rotate(-4deg);opacity:.82;
+}
+.parcel .tail{
+  margin-top:15px;font-size:10.5px;color:#7c7669;letter-spacing:.04em;
+  border-top:1px solid #ded7c6;padding-top:10px;
+}
+
+/* ---------- 卷九后：对账 ---------- */
+.aud9{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+  max-width:580px;margin:0 auto;
+}
+.aud9c{
+  border:1px solid #26262c;background:#0f0f12;border-radius:3px;
+  padding:15px 10px 13px;cursor:pointer;text-align:center;
+  transition:border-color .3s,background .3s,transform .3s;
+  position:relative;min-height:96px;
+}
+.aud9c:hover{border-color:#4a4a52;transform:translateY(-2px)}
+.aud9c.done{border-color:#5a5348;background:#141417}
+.aud9c .ic{font-family:var(--kai);font-size:20px;color:#8a8780;letter-spacing:.06em;line-height:1.3}
+.aud9c .nm{font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:#5c5c64;margin-top:9px}
+.aud9c.done .ic{color:#c9c5be}
+.aud9c .mk{
+  position:absolute;right:7px;top:7px;font-family:var(--sans);font-size:9px;
+  letter-spacing:.1em;color:#7f9c6a;
+}
+.aud9p{
+  margin-top:18px;border:1px solid #26262c;background:#101013;border-radius:3px;
+  padding:22px 24px;max-width:600px;margin-left:auto;margin-right:auto;
+  font-size:15px;line-height:2.1;color:#c9c5be;min-height:180px;
+}
+.aud9p .ttl{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:#7a7a82;margin-bottom:15px}
+.aud9p .detail{
+  font-family:var(--sans);font-size:12px;line-height:2.05;color:#8a8780;
+  background:#0b0b0e;border:1px solid #1e1e24;padding:13px 15px;margin:12px 0;
+}
+.aud9p .opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.aud9p .opts button{text-align:left;font-size:13.5px;padding:11px 16px;line-height:1.7}
+.aud9p .opts button.on{border-color:#6a6455;color:#e0dbd2;background:#16161a}
+.aud9p .opts button.locked{opacity:.3;cursor:not-allowed}
+.aud9sum{
+  margin-top:16px;border:1px solid #2a2a30;background:#0c0c0f;border-radius:3px;
+  padding:20px 22px;max-width:600px;margin-left:auto;margin-right:auto;
+  font-family:var(--sans);font-size:11.5px;line-height:2.1;color:#7a7a82;
+}
+.aud9sum .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0;border-bottom:1px solid #17171c}
+.aud9sum .row b{font-weight:400;color:#c9c5be}
+.aud9sum .hd{font-size:10px;letter-spacing:.22em;color:#5a5a62;margin:16px 0 9px}
+.aud9sum .hd:first-child{margin-top:0}
+.aud9sum .mindlist{display:flex;flex-direction:column;gap:4px}
+.aud9sum .ml{display:flex;gap:12px;font-size:11px;color:#6d6d75}
+.aud9sum .ml .no{color:#4a4a52;width:30px;flex:0 0 30px}
+.aud9sum .ml .q{color:#a8a5a0;flex:1}
+.aud9sum .ml .a{color:#7f9c6a;flex:0 0 auto}
+
+/* ---------- 复诊 ---------- */
+.chkwrap{
+  max-width:600px;margin:0 auto;border:1px solid #26262c;background:#0f0f12;
+  border-radius:3px;padding:28px 30px 26px;
+}
+.chkwrap .ch{font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;color:#7a7a82;margin-bottom:6px}
+.chkwrap .ct{font-size:19px;line-height:1.95;color:#e0dbd2;margin-bottom:8px}
+.chkwrap .cs{font-family:var(--sans);font-size:11.5px;line-height:2.1;color:#6d6d75}
+.chkq{
+  margin-top:26px;padding-top:22px;border-top:1px solid #1e1e24;
+}
+.chkq .qq{font-size:16.5px;line-height:1.95;color:#d6d1c8;margin-bottom:14px}
+.chkq .qo{display:flex;flex-direction:column;gap:8px}
+.chkq .qo button{text-align:left;font-size:13.5px;padding:11px 16px;line-height:1.7}
+.chkq .qo button.on{border-color:#6a6455;color:#e0dbd2;background:#16161a}
+.chkres{
+  margin-top:22px;padding:18px 20px;border-left:2px solid #5a5348;
+  background:#0c0c0f;font-size:14.5px;line-height:2.1;color:#a8a5a0;
+}
+.chkres .tel{font-family:var(--sans);font-size:13px;letter-spacing:.06em;color:#c9c5be;margin-top:14px}
+.chkskip{
+  margin-top:22px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;
+  color:#4a4a52;background:none;border:0;cursor:pointer;padding:0;
+}
+.chkskip:hover{color:#7a7a82}
+
+/* ---------- 索引 ---------- */
+.idxwrap{max-width:640px;margin:0 auto}
+.idxrow{
+  display:flex;align-items:baseline;gap:14px;padding:13px 2px;
+  border-bottom:1px solid #17171c;cursor:pointer;transition:color .3s;
+}
+.idxrow:hover .iq{color:#d6d1c8}
+.idxrow .no{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#44444c;width:52px;flex:0 0 52px}
+.idxrow .iq{flex:1;font-size:15.5px;color:#a8a5a0;letter-spacing:.02em}
+.idxrow .iq .idxsub{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.06em;color:#45454d}
+.idxrow .ia{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#4a4a52}
+.idxrow.lock{cursor:default;opacity:.4}
+.idxrow.lock:hover .iq{color:#a8a5a0}
+.idxnote{
+  margin-top:26px;font-family:var(--sans);font-size:11px;line-height:2.1;color:#4a4a52;
+}
+.idxextra{
+  margin-top:22px;padding:16px 18px;border:1px solid #26262c;background:#0e0e11;
+  border-radius:3px;font-family:var(--sans);font-size:11.5px;line-height:2.1;color:#6d6d75;
+}
+.idxextra .h{font-size:10px;letter-spacing:.2em;color:#5a5a62;margin-bottom:12px}
+.idxstat{display:flex;gap:10px;flex-wrap:wrap}
+.idxstat .st{
+  flex:1;min-width:82px;border:1px solid #1e1e24;background:#0b0b0e;
+  padding:11px 8px;text-align:center;
+}
+.idxstat .st .n{display:block;font-size:17px;color:#c9c5be;font-variant-numeric:tabular-nums}
+.idxstat .st .l{display:block;font-size:9.5px;letter-spacing:.1em;color:#5f5f67;margin-top:5px}
+.idxsub{
+  margin-top:11px;font-family:var(--sans);font-size:10px;letter-spacing:.08em;color:#3f3f47;
 }
 </style>
 </head>
@@ -2107,6 +2357,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <button class="primary" id="ch1Go" onclick="go('uniform')">拆 开</button>
         <button class="pcgo" onclick="enterPC('ch1')">开 电 脑</button>
       </div>
+      <div class="mind" id="mind-ch1" style="--d:9.4s"></div>
     </div>
   </section>
 
@@ -2299,7 +2550,9 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <div class="acts" style="animation-delay:7.2s">
         <button class="primary" id="ch2Go" onclick="go('ledger')">翻 开</button>
         <button class="pcgo" onclick="enterPC('ch2')">开 电 脑</button>
+        <button class="pcgo" onclick="go('ticket2')">冰 箱</button>
       </div>
+      <div class="mind" id="mind-ch2" style="--d:8.2s"></div>
     </div>
   </section>
 
@@ -2504,7 +2757,9 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <div class="acts" style="animation-delay:6.2s">
         <button class="primary" id="ch3Go" onclick="go('phone3')">按 一 下</button>
         <button class="pcgo" onclick="enterPC('ch3')">开 电 脑</button>
+        <button class="pcgo" onclick="go('parcel3')">玄 关</button>
       </div>
+      <div class="mind" id="mind-ch3" style="--d:8.0s"></div>
     </div>
   </section>
 
@@ -2735,6 +2990,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <button class="primary" id="ch4Go" onclick="go('pill4')">翻 开</button>
         <button class="pcgo" onclick="enterPC('ch4')">开 电 脑</button>
       </div>
+      <div class="mind" id="mind-ch4" style="--d:7.6s"></div>
     </div>
   </section>
 
@@ -2860,6 +3116,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <button class="primary" id="ch5Go" onclick="go('voice5')">拿 起</button>
         <button class="pcgo" onclick="enterPC('ch5')">开 电 脑</button>
       </div>
+      <div class="mind" id="mind-ch5" style="--d:7.8s"></div>
     </div>
   </section>
 
@@ -2940,6 +3197,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <button class="primary" id="ch6Go" onclick="go('tape6')">拿 起</button>
         <button class="pcgo" onclick="enterPC('ch6')">开 电 脑</button>
       </div>
+      <div class="mind" id="mind-ch6" style="--d:7.0s"></div>
     </div>
   </section>
 
@@ -3070,6 +3328,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <button class="primary" id="ch7Go" onclick="go('photo7')">看 一 眼</button>
         <button class="pcgo" onclick="enterPC('ch7')">开 电 脑</button>
       </div>
+      <div class="mind" id="mind-ch7" style="--d:6.4s"></div>
     </div>
   </section>
 
@@ -3166,6 +3425,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <button class="primary" id="ch8Go" onclick="go('radio8')">打 开</button>
         <button class="pcgo" onclick="enterPC('ch8')">开 电 脑</button>
       </div>
+      <div class="mind" id="mind-ch8" style="--d:8.2s"></div>
     </div>
   </section>
 
@@ -3375,6 +3635,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <div class="acts" style="animation-delay:7.0s">
         <button class="primary" id="ch9Go" onclick="go('room9')">推 门 进 去</button>
       </div>
+      <div class="mind" id="mind-ch9" style="--d:8.4s"></div>
     </div>
   </section>
 
@@ -3521,7 +3782,8 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <div style="color:#8a8780"><b>还 在</b>　·　你 还 在</div>
       </div>
       <div class="acts" style="justify-content:center;animation-delay:12.2s">
-        <button class="primary" onclick="go('final')">继 续</button>
+        <button class="primary" onclick="go('audit9')">继 续</button>
+        <button class="pcgo" onclick="go('index')">索 引</button>
       </div>
     </div>
   </section>
@@ -3582,7 +3844,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
         <div class="floor"></div>
         <div class="caption">门 外 面 有 人 在 哭</div>
       </div>
-      <div class="lftext">
+      <div class="lftext" id="lfText">
         <p>门 隔 着 一 层 板 子 。</p>
         <p>哭 声 不 是 给 你 的 。</p>
         <p>是 给 那 个 也 没 走 成 的 人 的 。</p>
@@ -3622,6 +3884,109 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <div class="acts" style="justify-content:center;animation-delay:6.2s">
         <button class="primary" onclick="enterPC('ch1')">先 开 电 脑</button>
         <button class="pcgo" onclick="go('ch1')">直 接 去 书 房</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 卷二支线：冰箱上的小票 ================= -->
+  <section class="scene" id="s-ticket2">
+    <div class="wrap" style="max-width:560px">
+      <p class="p4lead" style="--d:.3s">厨 房　·　她 的 厨 房</p>
+      <div class="fridge" id="tkFridge">
+        <div class="fbody">
+          <div class="fdoor">
+            <div class="fmagnet" id="tkMagnet" title="拿开磁铁"></div>
+            <div class="ftickets" id="tkTickets"></div>
+            <div class="fnote" id="tkNote"></div>
+            <div class="fhandle"></div>
+          </div>
+        </div>
+        <div class="finside" id="tkInside"></div>
+      </div>
+      <p class="ehint" id="tkHint">冰箱门上用一枚磁铁压着几张小票。</p>
+      <p class="enarr" id="tkNarr"></p>
+      <div class="ledger2" id="tkLedger" style="display:none"></div>
+      <div class="acts" id="tkActs" style="justify-content:center;flex-wrap:wrap">
+        <button id="tkOpen">打 开 冰 箱</button>
+        <button id="tkBook">翻 账 本</button>
+        <button id="tkBack">放 回 去</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 卷三支线：玄关的纸箱 ================= -->
+  <section class="scene" id="s-parcel3">
+    <div class="wrap" style="max-width:560px">
+      <p class="p4lead" style="--d:.3s">玄 关　·　一 个 没 拆 的 箱 子</p>
+      <div class="parcel" id="pxBox">
+        <div class="ph"><span>城 南 驿 站　·　取 件 凭 条</span><span id="pxNo">12-04</span></div>
+        <table>
+          <tr><td class="k">快 递 单</td><td class="v">SF 7182 4409 3</td></tr>
+          <tr><td class="k">到 站</td><td class="v">11 月 27 日　22:10</td></tr>
+          <tr><td class="k">取 出</td><td class="v" id="pxOut">11 月 28 日　17:05</td></tr>
+          <tr><td class="k">取 件 码</td><td class="v"><span class="code" id="pxCode"><i>8</i><i>2</i><i>7</i><i>4</i></span></td></tr>
+          <tr><td class="k">代 收 人</td><td class="v" id="pxSign">（ 空 白 ）</td></tr>
+        </table>
+        <div class="rule">凭 条 撕 下 后 不 退。<br>取 件 码 只 认 一 次。</div>
+        <div class="stamp" id="pxStamp" style="display:none">已 取 出</div>
+        <div class="tail" id="pxTail">箱 子 侧 面 贴 着 一 张 手 写 条</div>
+      </div>
+      <p class="ehint" id="pxHint">箱子在鞋柜旁边。你不知道是谁拿回来的。</p>
+      <p class="enarr" id="pxNarr"></p>
+      <div class="acts" id="pxActs" style="justify-content:center;flex-wrap:wrap">
+        <button id="pxOpen">拆 开</button>
+        <button id="pxRead">看 那 张 纸 条</button>
+        <button id="pxBack">放 回 去</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 卷九后：归档 ================= -->
+  <section class="scene" id="s-audit9">
+    <div class="wrap" style="max-width:640px">
+      <p class="chlabel" style="--d:.3s">最 后 一 步</p>
+      <p class="chtitle" style="--d:.9s">这 些 东 西 放 回 去</p>
+      <p class="stanza" style="--d:1.5s">八个人的东西，你一件一件看过了。<br>现在它们在你手上。</p>
+      <p class="stanza" style="--d:2.3s;color:#a8a5a0;font-size:16px">你要决定它们去哪儿。<br>没有标准答案。你想放哪儿，就放哪儿。</p>
+      <div class="aud9" id="aud9Grid" style="animation-delay:3.4s"></div>
+      <div class="aud9p" id="aud9Panel">
+        <div class="ttl">点 上 面 的 东 西</div>
+        <div class="small">九件。第八件是他的。第九件是你自己的。</div>
+      </div>
+      <div class="aud9sum" id="aud9Sum" style="display:none"></div>
+      <p class="enarr" id="aud9Narr"></p>
+      <div class="backrow">
+        <button id="aud9Back">还 没 想 好</button>
+        <button class="primary hidden" id="aud9Next" onclick="go('check')">继 续</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 复诊 ================= -->
+  <section class="scene" id="s-check">
+    <div class="wrap" style="max-width:600px">
+      <div class="chkwrap">
+        <div class="ch">护 士 站　·　夜 班　·　03:52</div>
+        <div class="ct" id="chkTitle">你 醒 了 一 会 儿 。</div>
+        <div class="cs" id="chkSub">她 站 在 门 口，没 进 来。</div>
+        <div id="chkBody"></div>
+        <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+          <button class="primary hidden" id="chkNext">好</button>
+        </div>
+        <button class="chkskip" id="chkSkip">不 想 答　·　先 这 样</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 索引 ================= -->
+  <section class="scene" id="s-index">
+    <div class="wrap" style="max-width:640px">
+      <p class="chlabel" style="--d:.3s">你 手 上 有 什 么</p>
+      <p class="chtitle" style="--d:.9s">索 引</p>
+      <div class="idxwrap" id="idxWrap" style="animation-delay:1.6s"></div>
+      <div class="idxextra" id="idxExtra" style="display:none"></div>
+      <div class="backrow">
+        <button id="idxBack">合 上</button>
       </div>
     </div>
   </section>
@@ -3683,7 +4048,7 @@ let suspendSave=false;
 const SCENE_LABEL={
   splash:'封面',door:'门口',exit:'门口',form:'入院登记',result:'登记结果',pro:'序章',
   box:'鞋盒',note:'便利贴',phone:'旧手机',key:'黄铜钥匙',end:'序章 · 完',
-  pc:'你的电脑',stop:'停下来的地方',
+  pc:'你的电脑',stop:'停下来的地方',index:'索引',
   ch1:'卷一 · 她还在数',ch2:'卷二 · 锅里还有汤',ch3:'卷三 · 下个月还得转',
   ch1end:'卷一 · 完',ch2end:'卷二 · 完',ch3end:'卷三 · 完',
   ch4:'卷四 · 周三那格空着',pill4:'药盒',pass4:'存折',voice4:'一条语音',
@@ -3694,18 +4059,21 @@ const SCENE_LABEL={
   ch8:'卷八 · 今天天气不错',radio8:'收音机',tape8:'磁带',shadow8:'照片',
   memo8:'备忘录',hair8:'检测报告',ch8end:'卷八 · 完',
   ch9:'卷九 · 我的房间',room9:'我的房间',ch9end:'卷九 · 完',
+  ticket2:'冰箱上的小票',parcel3:'玄关的纸箱',
+  audit9:'归档',check:'复诊',
   final:'03:47',letter:'那封信',discharge:'出院登记',lastframe:'门外'
 };
+let prevIndexScene='ch9';
 const CH_HOME={
   uniform:'ch1',essay:'ch1',score:'ch1',mp3:'ch1',note2:'ch1',
-  ledger:'ch2',pill:'ch2',lip:'ch2',wechat:'ch2',
-  phone3:'ch3',shoe3:'ch3',card3:'ch3',
+  ledger:'ch2',pill:'ch2',lip:'ch2',wechat:'ch2',ticket2:'ch2',
+  phone3:'ch3',shoe3:'ch3',card3:'ch3',parcel3:'ch3',
   pill4:'ch4',pass4:'ch4',voice4:'ch4',
   voice5:'ch5',
   tape6:'ch6',radio6:'ch6',
   photo7:'ch7',
   radio8:'ch8',tape8:'ch8',shadow8:'ch8',memo8:'ch8',hair8:'ch8',
-  room9:'ch9'
+  room9:'ch9',audit9:'ch9',check:'ch9'
 };
 function sceneToResume(s){
   if(!s) return 'door';
@@ -3734,7 +4102,8 @@ function save(){
       answers:answers,qIndex:qIndex,formInit:formInit,
       answers2:dAnswers,formDiff:formDiff,
       pcUnlocked:pcUnlocked,pcClues:pcClues,pcRead:pcRead,
-      pcAccounted:pcAccounted,pcReturn:pcReturn
+      pcAccounted:pcAccounted,pcReturn:pcReturn,
+      mindLog:mindLog,aud9Choice:aud9Choice
     }));
   }catch(e){ /* 无痕模式写不了，不影响玩 */ }
 }
@@ -3744,6 +4113,8 @@ function resetState(){
   dAnswers.fill(null); formDiff=0;
   visited.note=visited.phone=visited.key=false;
   pcUnlocked=false; pcClues=[]; pcRead=[]; pcAccounted=false; pcReturn='ch1';
+  Object.keys(mindLog).forEach(k=>delete mindLog[k]);
+  Object.keys(aud9Choice).forEach(k=>delete aud9Choice[k]);
 }
 function applySave(s){
   resetState();
@@ -3759,6 +4130,8 @@ function applySave(s){
   pcRead=Array.isArray(s.pcRead)?s.pcRead.slice():[];
   pcAccounted=!!s.pcAccounted;
   pcReturn=s.pcReturn||'ch1';
+  if(s.mindLog) Object.assign(mindLog,s.mindLog);
+  if(s.aud9Choice) Object.assign(aud9Choice,s.aud9Choice);
   prevScene=s.prevScene||'door';
 }
 function renderDoorSave(){
@@ -3792,8 +4165,8 @@ function resumeSave(){
 
 /* ============ 章节进度 ============ */
 const CH1=['uniform','essay','score','mp3','note2'];
-const CH2=['ledger','pill','lip','wechat'];
-const CH3=['phone3','shoe3','card3'];
+const CH2=['ledger','pill','lip','wechat','ticket2'];
+const CH3=['phone3','shoe3','card3','parcel3'];
 const CH4=['pill4','pass4','voice4'];
 const CH5=['voice5'];
 const CH6=['tape6','radio6'];
@@ -3850,6 +4223,12 @@ function goInit(id){
   if(id==='memo8'){ initMemo8(); }
   if(id==='hair8'){ initHair8(); }
   if(id==='room9'){ initRoom9(); }
+  if(id==='ticket2'){ initTicket2(); }
+  if(id==='parcel3'){ initParcel3(); }
+  if(id==='audit9'){ initAudit9(); }
+  if(id==='check'){ initCheck(); }
+  if(id==='index'){ initIndex(); }
+  if(MIND[id]){ renderMind(id); }
   if(id==='final'){ initFinal(); }
   if(id==='letter'){ initLetter(); }
   if(id==='discharge'){ initDischarge(); }
@@ -3868,7 +4247,7 @@ function go(id){
   pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
   current=id;
   document.getElementById('stopBtn').classList.toggle('show',
-    ['form','result','box','note','phone','key','end','pc','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','ch9end','final','letter','discharge','lastframe'].includes(id));
+    ['form','result','box','note','phone','key','end','pc','index','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ticket2','ch2end','ch3','phone3','shoe3','card3','parcel3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','audit9','check','ch9end','final','letter','discharge','lastframe'].includes(id));
   if(id!=='voice4'){ snowLevel(0); }
   if(id!=='voice5'){ dialectLevel(0); }
   if(id!=='radio6'&&id!=='radio8'&&id!=='tape8'){ t6RadioLevel(0); t8TapeLevel(0); }
@@ -6262,10 +6641,71 @@ function initLastframe(){
   if(lfTimer) clearTimeout(lfTimer);
   // 门外的哭声。活人的声音。
   lfTimer=setTimeout(function(){ doorCry(); },2600);
+  lfEnding();
   document.getElementById('lfDone').onclick=function(){
     if(lfTimer) clearTimeout(lfTimer);
     go('door');
   };
+}
+/* 最后一帧：文本依玩家的归档选择与念白分布而变。
+   归档是玩家自己做的决定，所以这一帧说的，是玩家自己挣来的那句话。 */
+function lfEnding(){
+  const box=document.getElementById('lfText');
+  if(!box) return;
+  const st=mindStats();
+  const done=Object.keys(aud9Choice).length;
+  // 归档里的选择：多少件被"装回鞋盒"（继续当作遗物）/ 放回原处 / 收起
+  let box9=0,home=0,drawer=0,drop=0;
+  AUD9.forEach(function(a){
+    const i=aud9Choice[a.k];
+    if(i===undefined||i===null) return;
+    if(i===1) box9++; else if(i===2) drawer++; else if(i===3) drop++; else home++;
+  });
+  let tail='';
+  if(done>=9){
+    if(box9>=6){
+      tail='<p class="lfsub">你 把 它 们 都 装 回 了 鞋 盒 。<br>'+
+        '<span style="color:#6a6864;font-size:14px">那 也 是 一 种 放 法 。<br>你 只 是 还 没 想 好 别 的 放 法 。</span></p>';
+    }else if(home>=6){
+      tail='<p class="lfsub">你 把 它 们 都 放 回 了 原 处 。<br>'+
+        '<span style="color:#6a6864;font-size:14px">书 桌 上 ， 抽 屉 里 ， 鞋 柜 上 。<br>跟 以 前 一 样 。</span></p>';
+    }else if(drawer>=5){
+      tail='<p class="lfsub">你 把 它 们 收 进 了 抽 屉 ， 锁 上 了 。<br>'+
+        '<span style="color:#6a6864;font-size:14px">也 不 是 扔 掉 。<br>只 是 换 了 一 个 地 方 放 着 。</span></p>';
+    }else{
+      tail='<p class="lfsub">九 样 东 西 ， 九 个 去 处 。<br>'+
+        '<span style="color:#6a6864;font-size:14px">你 一 件 一 件 想 的 。<br>这 是 这 个 晚 上 ， 你 做 的 第 一 件 真 事 。</span></p>';
+    }
+  }
+  // 念白分布：如果玩家一路都读成"不在了"，最后一帧会多一句
+  let extra='';
+  if(st.gone>=6){
+    extra='<p class="lfsub">你 一 路 上 都 这 么 想 。<br>'+
+      '<span style="color:#6a6864;font-size:14px">那 也 是 一 路 上 走 过 来 的 办 法 。</span></p>';
+  }else if(st.maybe>=6){
+    extra='<p class="lfsub">你 一 路 上 都 没 有 肯 下 结 论 。<br>'+
+      '<span style="color:#6a6864;font-size:14px">那 也 是 一 路 上 走 过 来 的 办 法 。</span></p>';
+  }
+  box.innerHTML=
+    '<p>门 隔 着 一 层 板 子 。</p>'+
+    '<p>哭 声 不 是 给 你 的 。</p>'+
+    '<p>是 给 那 个 也 没 走 成 的 人 的 。</p>'+
+    '<p>活 人 的 声 音 。</p>'+
+    '<p>你 听 见 了 ， 说 明 你 还 在 。</p>'+
+    tail+extra;
+  /* 排期：基础五行之后，动态段落逐段浮现；按钮永远排在最后一段之后。
+     这样"你没选"的人不必干等，"你选了很多"的人也读得完。 */
+  let last=15.4;
+  const subs=box.querySelectorAll('p.lfsub');
+  for(let i=0;i<subs.length;i++){
+    const d=18.6+i*2.6;
+    subs[i].style.animationDelay=d+'s';
+    last=d;
+  }
+  const acts=document.querySelector('.lfacts');
+  if(acts) acts.style.animationDelay=(last+2.6)+'s';
+  const hint=document.querySelector('.lfhint');
+  if(hint) hint.style.animationDelay=(last+4.0)+'s';
 }
 function doorCry(){
   if(muted) return;
@@ -6502,6 +6942,604 @@ function dNext(){
   }
   renderD();
 }
+
+/* ============ 念白：此刻你在想什么 ============ */
+/* 心理学上这叫"自动化思维"(automatic thought)。
+   抑郁的核心症状之一，是这些念头跑得比证据快。
+   这里让玩家亲手把它说出来——不是为了纠正，是为了看见。 */
+const MIND={
+  ch1:{q:'她 的 箱 子 封 好 了 。',o:[
+    {t:'她 走 了 。',k:'gone',n:'自动 化 思 维 · 结论 先 于 证 据',
+     d:'你在没有任何证据之前，就有了这个结论。<br>然后你开始找证据。<br><span style="color:#8a8780">这是抑郁最典型的顺序：先定罪，再取证。</span>'},
+    {t:'她 只 是 出 去 了 。',k:'maybe',n:'保 留 · 悬 置 的 状 态',
+     d:'你没有下结论。<br>你只是把箱子推回书架。<br><span style="color:#8a8780">"悬置"不是懦弱。它是唯一能同时容纳两种可能的姿势。</span>'},
+    {t:'我 要 再 查 一 遍 。',k:'check',n:'强 迫 性 检 查',
+     d:'你已经查过很多遍了。查第三遍不会让答案变清楚。<br>但它会让那几分钟好过一点。<br><span style="color:#8a8780">这就是它的功能——不是求真，是止痛。所以它停不下来。</span>'}
+  ]},
+  ch2:{q:'她 给 你 发 了 消 息 。 你 没 回 。',o:[
+    {t:'她 说 的 是 告 别 。',k:'gone',n:'确 认 偏 误 · 只 看 见 支 持 结 论 的 证 据',
+     d:'同一句话，也可以是"都回来吃饭"。<br>你只看见了前半句。<br><span style="color:#8a8780">选择性记忆：留下让你害怕的那部分，删掉让你敢继续的部分。</span>'},
+    {t:'她 在 叫 我 回 家 吃 饭 。',k:'maybe',n:'另 一 种 读 法',
+     d:'她说了"都回来吃饭"。<br>这是四个字里最普通的一种。<br><span style="color:#8a8780">你确定那是你听到的吗，还是你需要它是那个？</span>'},
+    {t:'我 要 再 翻 一 遍 。',k:'check',n:'强 迫 性 检 查',
+     d:'你翻到第四遍。同一个对话框，同三行字。<br><span style="color:#8a8780">你在找的不是答案。你在找一个能让胸口松一下的东西。</span>'}
+  ]},
+  ch3:{q:'第 二 十 期 没 有 回 执 。',o:[
+    {t:'他 走 了 ， 所 以 没 转 。',k:'gone',n:'归 因 错 误 · 归 给 死 因',
+     d:'流水上明明有这一笔 3,000。<br>只是备注空着。<br><span style="color:#8a8780">空备注不是死的证据，是活的证据——他还在转，只是不知道写什么。</span>'},
+    {t:'是 我 转 的 。',k:'maybe',n:'承 认 · 停 止 自 我 指 控',
+     d:'转账人是你的名字。<br>你在替他还钱。<br><span style="color:#8a8780">这叫"超前反应"：你替一个还没发生的事负了责。</span>'},
+    {t:'我 要 对 一 遍 数 。',k:'check',n:'强 迫 性 检 查',
+     d:'3,000 × 19 = 57,000。你算过了。<br>你还要再算一遍。<br><span style="color:#8a8780">数字是最容易被反复验证的东西。也是最不需要验证的东西。</span>'}
+  ]},
+  ch4:{q:'周 三 那 格 空 着 。',o:[
+    {t:'她 不 再 吃 药 了 。',k:'gone',n:'自 责 妄 想 · 把 停 药 读 成 放 手',
+     d:'也可能是她看不清近的，所以认错了格子。<br>也可能是她周四吃了两片。<br><span style="color:#8a8780">你只选了唯一那个能让你有罪的那个解释。</span>'},
+    {t:'可 能 是 她 认 错 格 子 了 。',k:'maybe',n:'替 她 想 象 · 代 理 判 断',
+     d:'老花眼先丢近的，看远处反而清楚。<br>标签贴在盒子上，是近的。<br><span style="color:#8a8780">一个原因，一个理由，一条时间线，都通。</span>'},
+    {t:'我 要 把 标 签 都 看 一 遍 。',k:'check',n:'强 迫 性 检 查',
+     d:'七个格子，一周的药。<br>你数着它们，像数一串念珠。<br><span style="color:#8a8780">数到第三遍的时候，你已经不是在找了。你在找一个能停下来的理由。</span>'}
+  ]},
+  ch5:{q:'四 十 七 条 。 同 一 句 。',o:[
+    {t:'没 人 回 她 。',k:'gone',n:'反 刍 · 一 个 镜 像',
+     d:'她每多说一句，就多一个理由让自己不敢再打。<br>你的沉默不是原因，是结果。<br><span style="color:#8a8780">反刍会喂养它自己：越想越确信，越确信越不想再动。</span>'},
+    {t:'她 在 等 一 个 回 音 。',k:'maybe',n:'留 出 另 一 种',
+     d:'四十七条，同一句。<br>她不是没话说。她是在等有人接。<br><span style="color:#8a8780">哪怕只是"嗯"两个字。</span>'},
+    {t:'我 要 听 完 第 四 十 八 条 。',k:'check',n:'强 迫 性 检 查',
+     d:'那一声"哎"。你不敢按。<br><span style="color:#8a8780">你怕的不是那句话。你怕的是听完以后，你就没有理由再拖了。</span>'}
+  ]},
+  ch6:{q:'门 框 窄 了 一 点 六 公 分 。',o:[
+    {t:'这 屋 子 空 了 十 年 。',k:'gone',n:'过 度 推 论 · 从 一 个 误 差 跳 到 十 年',
+     d:'你算的是木头干缩。<br>你忘了那把卷尺的前五公分。<br><span style="color:#8a8780">一个测量错误，你拿来盖了十年。他量了一辈子东西。</span>'},
+    {t:'是 我 算 错 了 。',k:'maybe',n:'承 认 误 差',
+     d:'尺子从五开始量。<br>图纸上的数字从来就不准。<br><span style="color:#8a8780">你没有算错。你只是从没怀疑过尺子。</span>'},
+    {t:'我 要 再 量 一 遍 。',k:'check',n:'强 迫 性 检 查',
+     d:'你把那五公分的刻度，用铅笔轻轻描了一遍。<br><span style="color:#8a8780">你在给一个工具修 bug。这没什么不好。只是这跟房子没关系。</span>'}
+  ]},
+  ch7:{q:'你 把 外 公 的 脸 刮 花 了 。',o:[
+    {t:'你 恨 他 。',k:'gone',n:'抑 郁 的 敌 意 · 恨 意 找 错 了 靶 子',
+     d:'你只见过他三次。<br>恨一个没见过三次的人，是因为恨一个天天见、却什么都做不了的人，太难。<br><span style="color:#8a8780">刮花一张脸，是为了让那一格是空的。空了，就不用再想。</span>'},
+    {t:'你 找 不 到 一 张 "他 的" 照 片 。',k:'maybe',n:'承 认 缺 失',
+     d:'相册第七页和第九页，中间那页你剪掉了一角。<br>因为中间那页有他。<br><span style="color:#8a8780">"我只见过他三次"——这是真的。但"所以我得给他编一个"不是。</span>'},
+    {t:'我 要 找 出 他 是 谁 。',k:'check',n:'强 迫 性 检 查',
+     d:'你翻了三本相册，只为了证明一件事：一个你认识的人，还在。<br><span style="color:#8a8780">有时候寻找不是为了找到。是为了不承认自己其实早就找到了。</span>'}
+  ]},
+  ch8:{q:'一 天 之 内 ， 四 个 物 证 。',o:[
+    {t:'他 们 在 同 一 个 下 午 走 的 。',k:'gone',n:'过 度 整 合 · 把 八 件 事 压 成 一 件',
+     d:'同一天、同一个下午、同一个原因。<br>八个人，一次事故，一个下午。<br><span style="color:#8a8780">这个整齐，是你自己排的。世界上没有这么整齐的巧合，只有这么整齐的恐惧。</span>'},
+    {t:'这 四 个 物 证 说 的 是 同 一 段 时 间 。',k:'maybe',n:'把 推 论 收 回 证 据 范 围',
+     d:'四个物证把时间咬合到 78 分钟。<br>这是关于时间的事实。<br><span style="color:#8a8780">"他们在同一个下午走了"——这是关于他们的推论。你把前者当成了后者。</span>'},
+    {t:'我 要 再 听 一 遍 那 盘 带 子 。',k:'check',n:'强 迫 性 检 查',
+     d:'你听了七遍。最后三分钟你听了七遍。<br><span style="color:#8a8780">带子不会变。你变的是：每听一遍，你离"他在说笑"这件事，就近一点。</span>'}
+  ]},
+  ch9:{q:'八 个 人 。 都 没 走 。',o:[
+    {t:'那 我 是 谁 。',k:'gone',n:'自 我 崩 解 · 把 最 后 一 步 留 给 自 己',
+     d:'你花了两小时，把八个人从"不在了"读回"还在"。<br>读到第八个，你没往下读了。<br><span style="color:#8a8780">罪恶妄想最深的结构是：它总把最后一把刀留给自己。</span>'},
+    {t:'我 也 在 那 张 清 单 上 。',k:'maybe',n:'承 认 · 第 九 行',
+     d:'九行"还在"。最后一行是你。<br>没有标点。没有旁白。<br><span style="color:#8a8780">这一行不是结论。这是一个选项。</span>'},
+    {t:'我 还 要 再 查 一 遍 。',k:'check',n:'强 迫 性 检 查 · 但 这次 不 同',
+     d:'你已经不需要再查了。<br>可你还是想找点什么，好让自己有理由继续这样。<br><span style="color:#8a8780">停不下来不是因为你笨。是因为一停下来，你就得面对那个东西。</span>'}
+  ]}
+};
+let mindLog={};
+function renderMind(ch){
+  const m=MIND[ch]; if(!m) return;
+  const box=document.getElementById('mind-'+ch);
+  if(!box) return;
+  if(mindLog[ch]!==undefined&&mindLog[ch]!==null){ box.innerHTML=mindDone(ch); return; }
+  let h='<div class="mindq">此 刻 你 在 想 什 么</div><div class="mindrow" id="mindRow-'+ch+'"></div>'+
+    '<div class="mindnote" id="mindNote-'+ch+'"></div>'+
+    '<div style="margin-top:14px;font-family:var(--sans);font-size:10px;letter-spacing:.16em;color:#3a3a40">'+
+    '<span id="mindSkip-'+ch+'" style="cursor:pointer;border-bottom:1px solid #26262c;padding-bottom:2px">不 想 答 也 可 以</span></div>';
+  box.innerHTML=h;
+  const row=document.getElementById('mindRow-'+ch);
+  m.o.forEach(function(o,i){
+    const b=document.createElement('button');
+    b.textContent=o.t;
+    b.onclick=function(){ pickMind(ch,i,b); };
+    row.appendChild(b);
+  });
+  const sk=document.getElementById('mindSkip-'+ch);
+  if(sk) sk.onclick=function(){ pickMind(ch,-1,null); };
+}
+function mindDone(ch){
+  const m=MIND[ch],idx=mindLog[ch];
+  if(idx===null||idx===undefined) return '<div class="mindq">此 刻 你 在 想 什 么</div><div class="mindnote show">你 没 有 回 答。<br><span style="color:#6a6864;font-size:13.5px">这 也 是 一 种 回 答。</span></div>';
+  const o=m.o[idx];
+  return '<div class="mindq">此 刻 你 在 想 什 么</div>'+
+    '<div class="mindrow"><button class="on">'+o.t+'</button></div>'+
+    '<div class="mindnote show">'+o.d+'<br><span class="tag'+((o.k==='maybe')?' warm':'')+'">'+o.n+'</span></div>';
+}
+function pickMind(ch,i,btn){
+  if(mindLog[ch]!==undefined&&mindLog[ch]!==null) return;
+  if(i<0){
+    // 不想答：这本身也是一种回答。记为 null。
+    mindLog[ch]=null;
+    save();
+    document.getElementById('mind-'+ch).innerHTML=mindDone(ch);
+    return;
+  }
+  mindLog[ch]=i;
+  save();
+  const m=MIND[ch];
+  const row=document.getElementById('mindRow-'+ch);
+  row.innerHTML='';
+  const b=document.createElement('button');
+  b.className='on'; b.textContent=m.o[i].t; row.appendChild(b);
+  const note=document.getElementById('mindNote-'+ch);
+  note.innerHTML=m.o[i].d+'<br><span class="tag'+((m.o[i].k==='maybe')?' warm':'')+'">'+m.o[i].n+'</span>';
+  note.classList.add('show');
+  const sk=document.getElementById('mindSkip-'+ch);
+  if(sk) sk.parentNode.innerHTML='';
+}
+/* 统计：玩家一路的选择分布。用于索引页和对账页 */
+function mindStats(){
+  let gone=0,maybe=0,check=0,skip=0,total=0;
+  for(const k in MIND){
+    total++;
+    const v=mindLog[k];
+    if(v===null||v===undefined){ skip++; continue; }
+    const kk=MIND[k].o[v].k;
+    if(kk==='gone')gone++; else if(kk==='maybe')maybe++; else check++;
+  }
+  return {gone:gone,maybe:maybe,check:check,skip:skip,total:total};
+}
+
+/* ============ 卷二支线：冰箱上的小票 ============ */
+/* 心理学：蔡格尼克效应 + 反事实思维。
+   人对"未完成的事"记忆最深。所以那张没有金额的"药 ——"，
+   你记了十九年。而冰箱上这三张有金额的小票，你一天都没记住。 */
+const TK_TICKETS=[
+  {id:0,d:'11 月 27 日',shop:'城 东 农 贸',rows:[['猪 肉 馅','18.00'],['韭 菜','2.50'],['豆 腐','1.00'],['香 菇','4.50']],tot:'26.00',
+   note:'饺 子 馅。她 记 得 你 讨 厌 韭 菜。'},
+  {id:1,d:'11 月 28 日',shop:'便 利 店',rows:[['热 牛 奶','6.50'],['馒 头','2.00'],['酱 油','9.80']],tot:'18.30',
+   note:'三 样 东 西。零 钱 找 回来 的 是 硬 币。'},
+  {id:2,d:'12 月 1 日',shop:'城 东 农 贸',rows:[['白 菜','3.20'],['萝 卜','2.80'],['姜','4.00'],['小 米','9.90']],tot:'19.90',
+   note:'这 张 是 12 月 1 日。'}
+];
+function initTicket2(){
+  document.getElementById('tkMagnet').classList.remove('open');
+  document.getElementById('tkTickets').innerHTML='';
+  document.getElementById('tkInside').classList.remove('on');
+  document.getElementById('tkInside').innerHTML='';
+  const n=document.getElementById('tkNote');
+  n.innerHTML='<span class="dt">便 条</span>买 葱　姜';
+  n.onclick=tkShowNote;
+  document.getElementById('tkLedger').style.display='none';
+  document.getElementById('tkLedger').innerHTML='';
+  document.getElementById('tkHint').textContent='冰箱门上用一枚磁铁压着几张小票。';
+  document.getElementById('tkNarr').innerHTML='';
+  document.getElementById('tkBook').classList.remove('hidden');
+  document.getElementById('tkOpen').textContent='打 开 冰 箱';
+}
+function tkShowNote(){
+  document.getElementById('tkNote').innerHTML='<span class="dt">12 月 1 日</span>买 葱　姜';
+  document.getElementById('tkNarr').innerHTML=
+    '便 条 上 有 日 期。<br>'+
+    '<span style="color:#6a6864;font-size:14.5px">她 记 账 从 来 不 写 日 期。<br>买 东 西 的 便 条 却 写。</span><br><br>'+
+    '<span style="color:#c9c5be">因 为 账 本 是 给 别 人 看 的。<br>便 条 是 给 她 自 己 看 的。<br>她 怕 自 己 忘 了 买 什 么。</span>';
+  document.getElementById('tkHint').textContent='';
+}
+function tkRenderTickets(){
+  const box=document.getElementById('tkTickets');
+  box.innerHTML='';
+  TK_TICKETS.forEach(function(t){
+    const d=document.createElement('div');
+    d.className='tk'; d.id='tkT'+t.id;
+    let rows=t.rows.map(r=>'<div class="s"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+    d.innerHTML='<div class="d">'+t.shop+'</div><div class="d">'+t.d+'</div>'+rows+
+      '<div class="tot"><span>合 计</span><b>'+t.tot+'</b></div>'+
+      '<div class="blot"></div>';
+    d.onclick=function(e){ e.stopPropagation(); tkShowTicket(t.id); };
+    box.appendChild(d);
+  });
+}
+function tkShowTicket(id){
+  const t=TK_TICKETS[id];
+  document.getElementById('tkNarr').innerHTML=
+    t.note+'<br><span style="color:#6a6864;font-size:14.5px">她 记 了 十 九 年 的 账。<br>这 几 张 小 票，一 天 都 没 记。</span>';
+  document.getElementById('tkHint').textContent='';
+}
+function tkMagnetClick(){
+  const m=document.getElementById('tkMagnet');
+  if(!m.classList.contains('open')){
+    m.classList.add('open');
+    tkRenderTickets();
+    document.getElementById('tkHint').textContent='三张。日期不一样。';
+    return;
+  }
+}
+function tkOpenFridge(){
+  const box=document.getElementById('tkInside');
+  if(box.classList.contains('on')){ box.classList.remove('on'); return; }
+  box.classList.add('on');
+  box.innerHTML=
+    '<div class="fshelves">'+
+    '<div class="fsh"><div class="it">牛 奶</div>还有一盒。<br><span class="dt">保 质 期 至</span> <span class="hit">12 月 5 日</span></div>'+
+    '<div class="fsh"><div class="it">馒 头</div>冻着的。<br><span class="dt">包 装 上 印 着</span> <span class="hit">11 月 28 日</span></div>'+
+    '<div class="fsh"><div class="it">酱 油</div>开了口。<br><span class="dt">还 剩 大 半 瓶</span></div>'+
+    '</div>'+
+    '<div class="fsh" style="margin-top:12px"><div class="it">门 上 的 便 条</div>'+
+    '<span class="dt">便 条 上 写 着</span> <span class="hit">12 月 1 日　买 葱　姜</span></div>';
+  document.getElementById('tkHint').textContent='里面还有东西。';
+  document.getElementById('tkNarr').innerHTML=
+    '牛 奶 还 在 保 质 期 里。<br>'+
+    '馒 头 是 11 月 28 日 冻 的。<br>'+
+    '<span style="color:#6a6864;font-size:15px">你 算 了 一 下：<br>今 天 是 12 月 2 日。<br>那 盒 牛 奶 是 11 月 30 日 买 的。<br>你 不 记 得 买 过。</span><br><br>'+
+    '<span style="color:#c9c5be">她 走 之 后，这 个 冰 箱 一 直 在 用。</span>';
+}
+function tkShowLedger(){
+  const l=document.getElementById('tkLedger');
+  if(l.style.display!=='none'){ l.style.display='none'; return; }
+  l.style.display='';
+  l.innerHTML='<div class="cap">她 的 账 本　·　十 一 月　（ 翻 到 最 后 ）</div>'+
+    '<table>'+
+    '<tr><td class="d">18 日</td><td>菜</td><td class="v">7.00</td></tr>'+
+    '<tr><td class="d">19 日</td><td>胶 带</td><td class="v">2.00</td></tr>'+
+    '<tr><td class="d">20 日</td><td>菜</td><td class="v">6.50</td></tr>'+
+    '<tr><td class="d">21 日</td><td>公 交</td><td class="v">4.00</td></tr>'+
+    '<tr><td class="d">22 日</td><td>菜</td><td class="v">5.00</td></tr>'+
+    '<tr><td class="d">23 日</td><td>电</td><td class="v">93.00</td></tr>'+
+    '<tr class="hl"><td class="d">24 日</td><td>药</td><td class="v">96.00</td></tr>'+
+    '<tr><td class="d">25 日</td><td>菜</td><td class="v">6.50</td></tr>'+
+    '<tr><td class="d">26 日</td><td>菜</td><td class="v">4.00</td></tr>'+
+    '<tr class="hl"><td class="d">27 日</td><td>菜</td><td class="v">3.50</td></tr>'+
+    '</table>'+
+    '<div style="margin-top:12px;font-size:11.5px;color:#6d6d75">'+
+    '最 后 一 页 还 有 两 个 字：<span style="color:#c9c5be">药 ——</span><br>'+
+    '没 有 金 额。<br><br>'+
+    '账 本 上 的 最 后 一 笔 是 <span style="color:#c9c5be">11 月 27 日</span>。<br>'+
+    '你 以 为 那 是 她 的 最 后 一 天。<br>'+
+    '<span style="color:#7f9c6a">但 冰 箱 上 有 12 月 1 日 的 小 票。</span></div>';
+  document.getElementById('tkNarr').innerHTML=
+    '账 本 停 在 11 月 27 日。<br>'+
+    '小 票 没 停。<br><br>'+
+    '<span style="color:#c9c5be">账 本 是 她 给 别 人 看 的。<br>小 票 是 给 她 自 己 看 的。<br>她 只 记 需 要 记 的 那 部 分。</span>';
+}
+document.getElementById('tkMagnet').addEventListener('click',tkMagnetClick);
+document.getElementById('tkOpen').addEventListener('click',tkOpenFridge);
+document.getElementById('tkBook').addEventListener('click',tkShowLedger);
+document.getElementById('tkBack').addEventListener('click',function(){ go('ch2'); });
+
+/* ============ 卷三支线：玄关的纸箱 ============ */
+/* 心理学：蔡格尼克效应 + 睡眠瘫痪式的"解离"。
+   纸箱是真的。日期是真的。签名是空的——因为你从来没去签过。
+   你不敢填那个空格，因为你怕填上自己的名字。 */
+function initParcel3(){
+  document.getElementById('pxStamp').style.display='none';
+  document.getElementById('pxSign').textContent='（ 空 白 ）';
+  document.getElementById('pxNo').textContent='12-04';
+  document.getElementById('pxOut').textContent='11 月 28 日　17:05';
+  document.getElementById('pxCode').innerHTML='<i>8</i><i>2</i><i>7</i><i>4</i>';
+  document.getElementById('pxTail').textContent='箱 子 侧 面 贴 着 一 张 手 写 条';
+  document.getElementById('pxHint').textContent='箱子在鞋柜旁边。你不知道是谁拿回来的。';
+  document.getElementById('pxNarr').innerHTML='';
+  document.getElementById('pxRead').classList.remove('hidden');
+}
+function pxOpen(){
+  document.getElementById('pxStamp').style.display='';
+  document.getElementById('pxSign').innerHTML='<span style="font-family:var(--kai);font-size:17px;color:#3b382f">李</span>';
+  document.getElementById('pxTail').textContent='签 字 的 人 只 写 了 一 个 字';
+  document.getElementById('pxHint').textContent='';
+  document.getElementById('pxNarr').innerHTML=
+    '里 面 是 一 双 鞋。<br>'+
+    '<span style="color:#8a8780;font-size:15px">男 式，42 码，新的，鞋 底 还 硬。</span><br>'+
+    '<span style="color:#7a7770;font-size:15px">你 的 脚 是 41 码。</span><br><br>'+
+    '<span style="color:#c9c5be">她 记 错 了 一 码。<br>这 是 她 的 事。</span><br><br>'+
+    '<span style="color:#6a6864;font-size:15px">取 件 单 上 写 着"已取出"。<br>取 出 的 人 是 她。<br>不 是 你。</span>';
+}
+function pxRead(){
+  document.getElementById('pxNarr').innerHTML=
+    '你 把 那 张 纸 条 揭 了 下 来。<br>'+
+    '<span style="color:#8a8780;font-size:15px">是 妈 的 字。</span><br><br>'+
+    '<span style="font-family:var(--kai);font-size:16.5px;color:#c9c5be;line-height:2.1">'+
+    '你 哥 的 鞋 我 给 放 鞋 柜 上 了<br>你 那 双 我 不 知 道 尺 码<br>买 大 了 一 码 你 别 嫌</span><br><br>'+
+    '<span style="color:#6a6864;font-size:15px">纸 条 背 面 还 有 一 行，字 更 小：</span><br><br>'+
+    '<span style="font-family:var(--kai);font-size:16.5px;color:#c9c5be;line-height:2.1">'+
+    '鞋 柜 第 二 层 那 双 是 你 哥 的<br>别 动</span><br><br>'+
+    '<span style="color:#7a7770;font-size:15px">你 把 鞋 柜 打 开 过。</span>';
+}
+document.getElementById('pxOpen').addEventListener('click',pxOpen);
+document.getElementById('pxRead').addEventListener('click',pxRead);
+document.getElementById('pxBack').addEventListener('click',function(){ go('ch3'); });
+
+/* ============ 卷九后：归档 ============ */
+/* 心理学：这是整个游戏的"主动作业"环节。
+   前面八卷是玩家替主角读证据。
+   这一段是玩家替主角做决定——放回哪里。
+   没有正确答案。但不同的放法，会在最后一帧说出不同的话。 */
+const AUD9=[
+  {k:'juan',ic:'卷 子',nm:'姐 姐 的 卷 子',d:'她的名字在第一行。笔迹是她的。<br>它没动过。你把它拿出去又放回来，放了三次。',
+   o:['放 回 书 桌','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'zhang',ic:'账 本',nm:'妈 妈 的 账 本',d:'最后一页写着：药 ——，没有金额。<br>笔迹还很新。',
+   o:['放 回 原 处','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'cidai',ic:'磁 带',nm:'爸 爸 的 磁 带',d:'A 面朝上，没人动过。<br>带子上有他录的相声，有他没收住的呼吸。',
+   o:['放 回 原 处','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'zhao',ic:'照 片',nm:'外 公 的 照 片',d:'你从相册里剪下来的。<br>你把中间那页剪掉了一角。',
+   o:['放 回 相 册','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'yao',ic:'药 盒',nm:'奶 奶 的 药 盒',d:'周日那格是满的。<br>她放到周日了。',
+   o:['放 回 原 处','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'shouji',ic:'手 机',nm:'外 婆 的 老 人 机',d:'数字键"1"掉了。<br>四十七条语音，全是同一句。',
+   o:['放 回 原 处','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'juance',ic:'卷 尺',nm:'爷 爷 的 卷 尺',d:'前五公分的刻度磨没了。<br>他一辈子量东西都从五开始。',
+   o:['放 回 原 处','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'xiang',ic:'信',nm:'爸 爸 的 信',d:'他不会写信。评语都是照着你妈抄的。',
+   o:['放 回 原 处','装 回 鞋 盒','放 进 抽 屉','不 收 了']},
+  {k:'wo',ic:'自 己',nm:'你 自 己 的',d:'没什么可收的。<br>你已经在这儿了。',
+   o:['不 用 收 了']}
+];
+let aud9Choice={};
+function initAudit9(){
+  // 注意：不要清空 aud9Choice。玩家的归档选择要能存住。
+  const g=document.getElementById('aud9Grid');
+  g.innerHTML='';
+  AUD9.forEach(function(a){
+    const d=document.createElement('div');
+    d.className='aud9c'+(aud9Choice[a.k]!==undefined?' done':''); d.id='au'+a.k;
+    d.innerHTML='<div class="ic">'+a.ic+'</div><div class="nm">'+a.nm+'</div>'+
+      '<div class="mk">'+(aud9Choice[a.k]!==undefined?'✓':'')+'</div>';
+    d.onclick=function(){ auPick(a.k); };
+    g.appendChild(d);
+  });
+  document.getElementById('aud9Panel').innerHTML=
+    '<div class="ttl">点 上 面 的 东 西</div>'+
+    '<div class="small">九件。<br>第八件是爸的信。第九件是你自己。</div>';
+  const done=Object.keys(aud9Choice).length;
+  if(done>=AUD9.length){
+    document.getElementById('aud9Sum').style.display='';
+    auCheck();
+  }else{
+    document.getElementById('aud9Sum').style.display='none';
+    document.getElementById('aud9Sum').innerHTML='';
+    document.getElementById('aud9Next').classList.add('hidden');
+  }
+  document.getElementById('aud9Narr').innerHTML=
+    done>0?'<span style="color:#6a6864;font-size:14px">还 有 '+('九 件 里 的 '+(AUD9.length-done)+' 件 没 放')+'。</span>':'';
+}
+function auPick(k){
+  const a=AUD9.find(x=>x.k===k); if(!a) return;
+  const el=document.getElementById('au'+k);
+  const already=aud9Choice[k];
+  let h='<div class="ttl">'+a.nm+'</div>'+
+    '<div class="detail">'+a.d+'</div>'+
+    '<div class="small">放 到 哪 里 去。</div>'+
+    '<div class="opts" id="auOpts">';
+  a.o.forEach(function(o,i){
+    h+='<button data-i="'+i+'"'+(already===i?' class="on"':'')+'>'+o+'</button>';
+  });
+  h+='</div>';
+  document.getElementById('aud9Panel').innerHTML=h;
+  document.getElementById('aud9Panel').querySelectorAll('#auOpts button').forEach(function(b){
+    b.onclick=function(){ auSet(k,parseInt(b.getAttribute('data-i'),10),b); };
+  });
+}
+function auSet(k,i,btn){
+  aud9Choice[k]=i;
+  document.getElementById('aud9Panel').querySelectorAll('#auOpts button').forEach(function(b){
+    b.classList.toggle('on',b===btn);
+  });
+  const el=document.getElementById('au'+k);
+  el.classList.add('done');
+  el.querySelector('.mk').textContent='✓';
+  save();
+  auCheck();
+}
+function auCheck(){
+  const done=Object.keys(aud9Choice).length;
+  if(done<AUD9.length){
+    document.getElementById('aud9Narr').innerHTML=
+      '<span style="color:#6a6864;font-size:14px">还 有 '+('九 件 里 的 '+(AUD9.length-done)+' 件 没 放')+'。</span>';
+    return;
+  }
+  // 汇总
+  const s=document.getElementById('aud9Sum');
+  s.style.display='';
+  let rows='';
+  AUD9.forEach(function(a){
+    const i=aud9Choice[a.k];
+    rows+='<div class="row"><span>'+a.nm+'</span><b>'+a.o[i]+'</b></div>';
+  });
+  const st=mindStats();
+  let mindRows='';
+  for(const k in MIND){
+    const v=mindLog[k];
+    const nm={ch1:'卷 一',ch2:'卷 二',ch3:'卷 三',ch4:'卷 四',ch5:'卷 五',ch6:'卷 六',ch7:'卷 七',ch8:'卷 八',ch9:'卷 九'}[k]||k;
+    const t=(v===null||v===undefined)?'（ 没 回 答 ）':MIND[k].o[v].t;
+    mindRows+='<div class="ml"><span class="no">'+nm+'</span><span class="q">'+t+'</span></div>';
+  }
+  s.innerHTML='<div class="hd">你 放 的</div>'+rows+
+    '<div class="hd">你 一 路 上 的 念 头</div>'+
+    '<div class="mindlist">'+mindRows+'</div>'+
+    '<div class="hd">分 布</div>'+
+    '<div class="row"><span>读 成 "不 在 了"</span><b>'+st.gone+'</b></div>'+
+    '<div class="row"><span>悬 置 着</span><b>'+st.maybe+'</b></div>'+
+    '<div class="row"><span>再 查 一 遍</span><b>'+st.check+'</b></div>'+
+    '<div class="row"><span>没 回 答</span><b>'+st.skip+'</b></div>';
+  document.getElementById('aud9Narr').innerHTML=
+    '九 件 东 西 都 有 了 去 处。<br><br>'+
+    '<span style="color:#6a6864;font-size:15px">你 放 的 是 什 么 ， 是 你 的 事。<br>'+
+    '这 一 步 没 人 会 替 你 做。</span><br><br>'+
+    '<span style="color:#c9c5be">鞋 盒 里 有 九 样 东 西。<br>它 们 在 那 里 待 了 四 天。<br>今 天 晚 上，它 们 要 回 家。</span>';
+  document.getElementById('aud9Next').classList.remove('hidden');
+}
+document.getElementById('aud9Back').addEventListener('click',function(){ go('ch9end'); });
+
+/* ============ 复诊 ============ */
+/* 心理学：安全设计。现实定向 + 风险筛查 + 明确的求助出口。
+   这不是"教育玩家"，是让机制本身在场。 */
+const CHK_QS=[
+  {q:'这 四 天 ， 你 睡 了 几 个 钟 头 ？',
+   o:['没 睡','一 点 多','三 四 个','记 不 清 了','睡 着 了'],
+   r:['你 没 睡 。<br><span style="color:#8a8780;font-size:15px">四 天 没 睡 会 让 人 把 想 象 的 事 看 成 真 的。<br>你 睡 不 着，不是 没 事 想。是 太 多 事 想。</span>',
+      '一 点 多 。<br><span style="color:#8a8780;font-size:15px">人 在 半 睡 半 醒 的 时 候，<br>最 容 易 承 认 自 己 想 的 事。</span>',
+      '三 四 个 。<br><span style="color:#8a8780;font-size:15px">断 续 的 睡 眠 会 让 情 绪 判 断 偏 得 很 厉 害。<br>你 那 几 天 的 推 论，基 本 上 不 算 数。</span>',
+      '记 不 清 了 。<br><span style="color:#8a8780;font-size:15px">记 不 清 的 时 候，<br>人 会 拿 猜 的 补 上。而 你 猜 的 那 一 样，一 般 最 坏。</span>',
+      '睡 着 了 。<br><span style="color:#8a8780;font-size:15px">那 就 好。睡 着 的 时 候 没 有 人 死。</span>']},
+  {q:'这 四 天 ， 你 有 没 有 想 过 不 要 再 醒 过 来 。',
+   o:['没 有','有 过 一 次','有 过 好 几 次','不 想 讲','现 在 没 有'],
+   r:['没 有 。<br><span style="color:#8a8780;font-size:15px">好。<br>那 我 们 不 用 谈 这 个。</span>',
+      '有 过 一 次 。<br><span style="color:#8a8780;font-size:15px">一 次 也 是 有。<br>你 没 有 打 算 做，你 只 是 想 过。这 两 样 不 一 样。<br>前 面 那 个 是 想 象，后 面 这 个 是 行 动。你 还 在 前 面。</span>',
+      '有 过 好 几 次 。<br><span style="color:#8a8780;font-size:15px">好 几 次 也 是 没 有。<br>你 想 过，没 做。这 两 样 之 间 隔 着 一 个 决 定，<br>而 你 的 决 定 一 直 是 "等 一 下"。</span>',
+      '不 想 讲 。<br><span style="color:#8a8780;font-size:15px">不 想 讲 也 行。<br>你 坐 这 儿 就 行。我 们 不 聊 什 么。</span>',
+      '现 在 没 有 。<br><span style="color:#8a8780;font-size:15px">现 在 没 有 句 话，<br>我 就 只 问 现 在 这 一 个 问 题。</span>']},
+  {q:'你 手 上 那 九 样 东 西 ， 你 想 起 它 们 的 时 候 ， 是 什 么 感 觉 。',
+   o:['想 起 来 就 难 受','想 起 来 还 行','不 想 起 来','分 不 清 了','像 是 别 人 的'],
+   r:['难 受 ， 但 是 放 不 下。<br><span style="color:#8a8780;font-size:15px">这 叫 持 续 性 联 结。<br>现 代 哀 伤 理 论 已 经 不 说 "要 放 下" 了。<br>健 康 的 方 法 是 维 持：想 它，就 想 它。<br>难 受 和 放 不 下，可 能 是 同 一 件 事。</span>',
+      '还 行 。<br><span style="color:#8a8780;font-size:15px">还 行 就 好。<br>有 些 事 情 是 这 样 过 去 的。</span>',
+      '不 想 起 来 。<br><span style="color:#8a8780;font-size:15px">避 开 也 是 一 种 处 理 方 式。<br>只 是 它 有 价 格：<br>你 一 直 在 避，恐 惧 就 一 直 在。</span>',
+      '分 不 清 了 。<br><span style="color:#8a8780;font-size:15px">分 不 清 是 最 累 的 一 种。<br>因 为 你 得 同 时 拿 着 两 个 世 界，<br>而 两 个 都 不 完 整。</span>',
+      '像 是 别 人 的 。<br><span style="color:#8a8780;font-size:15px">这 是 病 识 感 丧 失。<br>你 把 别 人 的 东 西 说 成 遗 物，<br>是 因 为 别 人 的 东 西 你 才 拿 得 动。<br>你 自 己 的，<span style="color:#c9c5be">你 一 件 都 拿 不 动</span>。</span>']}
+];
+let chkIdx=0, chkAns=[];
+function initCheck(){
+  chkIdx=0; chkAns=[];
+  document.getElementById('chkTitle').textContent='你 醒 了 一 会 儿 。';
+  document.getElementById('chkSub').innerHTML='她 站 在 门 口，没 进 来。<br>你 闻 到 消 毒 水 的 味 道。';
+  document.getElementById('chkBody').innerHTML='';
+  const nx=document.getElementById('chkNext');
+  nx.classList.add('hidden');
+  nx.textContent='下 一 题';
+  nx.onclick=null;
+  document.getElementById('chkSkip').style.display='';
+  chkRender();
+}
+function chkRender(){
+  if(chkIdx>=CHK_QS.length){ chkDone(); return; }
+  const q=CHK_QS[chkIdx];
+  let h='<div class="chkq"><div class="qq">'+q.q+'</div><div class="qo" id="chkOpts"></div></div>';
+  document.getElementById('chkBody').innerHTML=h;
+  const box=document.getElementById('chkOpts');
+  q.o.forEach(function(o,i){
+    const b=document.createElement('button');
+    b.textContent=o;
+    b.onclick=function(){ chkPick(i,b); };
+    box.appendChild(b);
+  });
+}
+function chkPick(i,btn){
+  chkAns[chkIdx]=i;
+  btn.classList.add('on');
+  document.querySelectorAll('#chkOpts button').forEach(function(o){ if(o!==btn) o.style.opacity=.3; });
+  setTimeout(function(){
+    const q=CHK_QS[chkIdx];
+    document.getElementById('chkBody').innerHTML=
+      '<div class="chkq"><div class="qq">'+q.q+'</div>'+
+      '<div class="chkres">'+q.r[i]+'</div></div>';
+    const nx=document.getElementById('chkNext');
+    nx.classList.remove('hidden');
+    nx.textContent='下 一 题';
+    nx.onclick=chkAdvance;
+    document.getElementById('chkSkip').style.display='none';
+  },520);
+}
+function chkAdvance(){
+  chkIdx++;
+  chkAns[chkIdx]=undefined;
+  const nx=document.getElementById('chkNext');
+  nx.classList.add('hidden');
+  nx.onclick=null;
+  if(chkIdx>=CHK_QS.length) chkDone();
+  else chkRender();
+}
+function chkDone(){
+  const risky=chkAns[1]===1||chkAns[1]===2;
+  const st=mindStats();
+  let h='<div class="chkq"><div class="qq">最 后 一 个 问 题 。</div>'+
+    '<div class="small" style="font-family:var(--sans);font-size:11.5px;line-height:2.1;color:#6d6d75">'+
+    '你 把 九 样 东 西 放 好 了。<br>护 士 让 你 签 一 个 字。<br>签 哪 里 都 行。</div>'+
+    '<div class="qo" style="margin-top:16px"><button id="chkSign" class="primary">签 名</button></div></div>';
+  if(risky){
+    h+='<div class="chkres" style="margin-top:20px;border-left-color:#a8694f">'+
+      '护 士 看 了 你 一 眼。<br>'+
+      '<span style="color:#c9c5be">"你 刚 才 说 有 过。"<br>'+
+      '"我 记 下 了。"</span><br><br>'+
+      '<span style="color:#8a8780;font-size:14.5px">她 没 有 走。她 在 门 口 坐 下 来 了。<br>'+
+      '她 没 有 问 你 想 不 想 活。<br>她 只 是 坐 下 来 了。</span></div>';
+  }
+  document.getElementById('chkBody').innerHTML=h;
+  const nx=document.getElementById('chkNext');
+  nx.classList.remove('hidden');
+  nx.textContent='好';
+  nx.onclick=function(){ go('final'); };
+  document.getElementById('chkSkip').style.display='none';
+  const sb=document.getElementById('chkSign');
+  if(sb) sb.onclick=function(){
+    this.innerHTML='签 了';
+    this.disabled=true;
+    chkSigned(risky);
+  };
+}
+function chkSigned(risky){
+  const st=mindStats();
+  let extra='';
+  if(st.maybe>=4){
+    extra='<br><span style="color:#7f9c6a;font-size:14px">你 一 路 上 有 '+st.maybe+' 次 没 有 肯 下 结 论。<br>'+
+      '那 不 是 软 弱。那 是 你 还 在 检 查。</span>';
+  }
+  const tel='<div class="tel">010-82951332　·　400-161-9995<br>'+
+    '<span style="font-size:11px;color:#6d6d75">24 小 时 有 人 接。这 两 个 号 码 是 真 的。</span></div>';
+  document.getElementById('chkBody').insertAdjacentHTML('beforeend',
+    '<div class="chkres" style="margin-top:22px">'+
+    '你 想 了 想，写 了 一 个 字。<br>'+
+    '<span style="color:#8a8780;font-size:15px">也 没 人 会 看。<br>它 就 在 那 张 单 子 上。</span>'+
+    extra+
+    (risky?tel:'')+
+    '</div>');
+}
+document.getElementById('chkSkip').addEventListener('click',function(){
+  document.getElementById('chkSkip').style.display='none';
+  document.getElementById('chkTitle').textContent='好 。';
+  document.getElementById('chkSub').innerHTML='她 把 门 带 上 了。<br>灯 还 亮 着。';
+  const nx=document.getElementById('chkNext');
+  nx.classList.remove('hidden');
+  nx.textContent='好';
+  nx.onclick=function(){ go('final'); };
+  chkAns=[null,null,null];
+});
+
+/* ============ 索引 ============ */
+const IDX=[
+  {k:'ch1',no:'一',n:'她 还 在 数',sub:'校服 · 作文 · 成绩单 · MP3 · 便利贴'},
+  {k:'ch2',no:'二',n:'锅 里 还 有 汤',sub:'账本 · 药盒 · 口红 · 微信 · 冰箱上的小票'},
+  {k:'ch3',no:'三',n:'下 个 月 还 得 转',sub:'手机 · 一双鞋 · 银行卡 · 玄关的纸箱'},
+  {k:'ch4',no:'四',n:'周 三 那 格 空 着',sub:'七天药盒 · 存折 · 一条语音'},
+  {k:'ch5',no:'五',n:'吃 了 没 有',sub:'老人机 · 四十八条语音'},
+  {k:'ch6',no:'六',n:'电 池 涨 价 了',sub:'卷尺 · 收音机'},
+  {k:'ch7',no:'七',n:'照 片 上 不 是 他',sub:'一张照片'},
+  {k:'ch8',no:'八',n:'今 天 天 气 不 错',sub:'收音机 · 磁带 · 照片 · 备忘录 · 检测报告'},
+  {k:'ch9',no:'九',n:'你 还 在',sub:'我的房间 · 九处热点 · 归档'}
+];
+function initIndex(){
+  const w=document.getElementById('idxWrap');
+  w.innerHTML='';
+  IDX.forEach(function(it){
+    const unlocked=seenItem[it.k]||it.k==='ch9';
+    const d=document.createElement('div');
+    d.className='idxrow'+(unlocked?'':' lock');
+    d.innerHTML='<span class="no">卷 '+it.no+'</span>'+
+      '<span class="iq">'+it.n+
+      (unlocked?'<span class="idxsub">'+it.sub+'</span>':'')+'</span>'+
+      '<span class="ia">'+(unlocked?'可 回 看':'未 到')+'</span>';
+    if(unlocked) d.onclick=function(){ go(it.k); };
+    w.appendChild(d);
+  });
+  const extra=document.getElementById('idxExtra');
+  const st=mindStats();
+  const done=Object.keys(aud9Choice).length;
+  if(st.total>0||done>0){
+    extra.style.display='';
+    extra.innerHTML='<div class="h">你 一 路 上</div>'+
+      '<div class="idxstat">'+
+      '<div class="st"><span class="n">'+st.maybe+'</span><span class="l">悬 置 着</span></div>'+
+      '<div class="st"><span class="n">'+st.gone+'</span><span class="l">读 成 不 在 了</span></div>'+
+      '<div class="st"><span class="n">'+st.check+'</span><span class="l">再 查 一 遍</span></div>'+
+      '<div class="st"><span class="n">'+done+'/9</span><span class="l">已 归 档</span></div>'+
+      '</div>';
+  }else extra.style.display='none';
+}
+document.getElementById('idxBack').addEventListener('click',function(){
+  go(current==='index'&&prevIndexScene?prevIndexScene:'ch9');
+});
 
 /* ============ 你的电脑 ============ */
 const PC_TREE=[
@@ -6746,7 +7784,7 @@ document.addEventListener('keydown',e=>{
   else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
   else if(h==='result'){ go('form'); setTimeout(showResult,80); }
   else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
-  else if(['splash','pro','box','note','phone','key','end','pc','stop','exit','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ch2end','ch3','phone3','shoe3','card3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','ch9end','final','letter','discharge','lastframe'].includes(h)){
+  else if(['splash','pro','box','note','phone','key','end','pc','stop','exit','index','ch1','uniform','essay','score','mp3','note2','ch1end','ch2','ledger','pill','lip','wechat','ticket2','ch2end','ch3','phone3','shoe3','card3','parcel3','ch3end','ch4','pill4','pass4','voice4','ch4end','ch5','voice5','ch5end','ch6','tape6','radio6','ch6end','ch7','photo7','ch7end','ch8','radio8','tape8','shadow8','memo8','hair8','ch8end','ch9','room9','audit9','check','ch9end','final','letter','discharge','lastframe'].includes(h)){
     if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)||CH4.includes(h)||CH5.includes(h)||CH6.includes(h)||CH7.includes(h)||CH8.includes(h)||CH9.includes(h)) seenItem[h]=true;
     go(h);
     if(h==='note') setTimeout(initNote,80);
@@ -6777,6 +7815,11 @@ document.addEventListener('keydown',e=>{
     if(h==='memo8') setTimeout(initMemo8,80);
     if(h==='hair8') setTimeout(initHair8,80);
     if(h==='room9') setTimeout(initRoom9,80);
+    if(h==='ticket2') setTimeout(initTicket2,80);
+    if(h==='parcel3') setTimeout(initParcel3,80);
+    if(h==='audit9') setTimeout(initAudit9,80);
+    if(h==='check') setTimeout(initCheck,80);
+    if(h==='index') setTimeout(initIndex,80);
     if(h==='final') setTimeout(initFinal,80);
     if(h==='letter') setTimeout(initLetter,80);
     if(h==='discharge') setTimeout(initDischarge,80);
