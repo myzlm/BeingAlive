@@ -1726,20 +1726,20 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 }
 .mindq{
   font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;
-  color:#4e4e56;margin-bottom:16px;
+  color:#7a7a82;margin-bottom:16px;
 }
 .mindrow{display:flex;gap:10px;flex-wrap:wrap}
 .mindrow button{font-size:13.5px;padding:12px 20px;letter-spacing:.03em}
 .mindrow button.on{border-color:#6a6455;color:#e0dbd2;background:#16161a}
 .mindnote{
-  margin-top:18px;font-size:14px;line-height:2.05;color:#6b6b73;
+  margin-top:18px;font-size:14px;line-height:2.05;color:#8a8780;
   min-height:1px;opacity:0;transition:opacity .8s;
 }
 .mindnote.show{opacity:1}
 .mindnote b{font-weight:400;color:#b0aca4}
 .tag{
   display:inline-block;font-family:var(--sans);font-size:9px;letter-spacing:.16em;
-  color:#5c5c64;border:1px solid #2a2a30;padding:2px 7px;border-radius:2px;
+  color:#7a7a82;border:1px solid #2a2a30;padding:2px 7px;border-radius:2px;
   margin-left:10px;vertical-align:middle;white-space:nowrap;
 }
 .tag.warm{color:#8a7a5a;border-color:#3a3428}
@@ -1914,7 +1914,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 }
 .chkwrap .ch{font-family:var(--sans);font-size:10.5px;letter-spacing:.24em;color:#7a7a82;margin-bottom:6px}
 .chkwrap .ct{font-size:19px;line-height:1.95;color:#e0dbd2;margin-bottom:8px}
-.chkwrap .cs{font-family:var(--sans);font-size:11.5px;line-height:2.1;color:#6d6d75}
+.chkwrap .cs{font-family:var(--sans);font-size:11.5px;line-height:2.1;color:#8a8780}
 .chkq{
   margin-top:26px;padding-top:22px;border-top:1px solid #1e1e24;
 }
@@ -1929,9 +1929,9 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 .chkres .tel{font-family:var(--sans);font-size:13px;letter-spacing:.06em;color:#c9c5be;margin-top:14px}
 .chkskip{
   margin-top:22px;font-family:var(--sans);font-size:11px;letter-spacing:.14em;
-  color:#4a4a52;background:none;border:0;cursor:pointer;padding:0;
+  color:#6d6d75;background:none;border:0;cursor:pointer;padding:0;
 }
-.chkskip:hover{color:#7a7a82}
+.chkskip:hover{color:#a8a5a0}
 
 /* ---------- 索引 ---------- */
 .idxwrap{max-width:640px;margin:0 auto}
@@ -1940,10 +1940,10 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   border-bottom:1px solid #17171c;cursor:pointer;transition:color .3s;
 }
 .idxrow:hover .iq{color:#d6d1c8}
-.idxrow .no{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#44444c;width:52px;flex:0 0 52px}
+.idxrow .no{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#6a6a72;width:52px;flex:0 0 52px}
 .idxrow .iq{flex:1;font-size:15.5px;color:#a8a5a0;letter-spacing:.02em}
-.idxrow .iq .idxsub{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.06em;color:#45454d}
-.idxrow .ia{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#4a4a52}
+.idxrow .iq .idxsub{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.06em;color:#6d6d75}
+.idxrow .ia{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#6d6d75}
 .idxrow.lock{cursor:default;opacity:.4}
 .idxrow.lock:hover .iq{color:#a8a5a0}
 .idxnote{
@@ -2353,11 +2353,11 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:5.9s">箱子不重。</p>
       <p class="stanza" style="--d:6.7s">十八年装进去，<br>还没有一床冬天的被子重。</p>
       <p class="stanza" style="--d:7.6s">你想知道她为什么走。<br>先看她收起来的东西。</p>
-      <div class="acts" style="animation-delay:8.5s">
+      <div class="mind" id="mind-ch1" style="--d:8.5s"></div>
+      <div class="acts" style="animation-delay:13.0s">
         <button class="primary" id="ch1Go" onclick="go('uniform')">拆 开</button>
         <button class="pcgo" onclick="enterPC('ch1')">开 电 脑</button>
       </div>
-      <div class="mind" id="mind-ch1" style="--d:9.4s"></div>
     </div>
   </section>
 
@@ -2547,12 +2547,12 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:4.4s">床头柜上有一个本子。翻开的地方，压着一支笔。</p>
       <p class="stanza" style="--d:5.3s;color:#a8a5a0;font-size:16px">她记账，记了十九年。<br>每一笔都记。连一块五的葱。</p>
       <p class="stanza" style="--d:6.3s">你想知道她最后那几天在想什么。<br>先看她记下的数。</p>
-      <div class="acts" style="animation-delay:7.2s">
+      <div class="mind" id="mind-ch2" style="--d:7.2s"></div>
+      <div class="acts" style="animation-delay:11.7s">
         <button class="primary" id="ch2Go" onclick="go('ledger')">翻 开</button>
         <button class="pcgo" onclick="enterPC('ch2')">开 电 脑</button>
         <button class="pcgo" onclick="go('ticket2')">冰 箱</button>
       </div>
-      <div class="mind" id="mind-ch2" style="--d:8.2s"></div>
     </div>
   </section>
 
@@ -2754,12 +2754,12 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:3.4s">他的房间门关着。桌上三样东西：手机，一双鞋，一张卡。</p>
       <p class="stanza" style="--d:4.2s;color:#a8a5a0;font-size:16px">你记得上周日他还回来吃过饭。</p>
       <p class="stanza" style="--d:5.0s">先从手机开始。</p>
-      <div class="acts" style="animation-delay:6.2s">
+      <div class="mind" id="mind-ch3" style="--d:6.2s"></div>
+      <div class="acts" style="animation-delay:10.7s">
         <button class="primary" id="ch3Go" onclick="go('phone3')">按 一 下</button>
         <button class="pcgo" onclick="enterPC('ch3')">开 电 脑</button>
         <button class="pcgo" onclick="go('parcel3')">玄 关</button>
       </div>
-      <div class="mind" id="mind-ch3" style="--d:8.0s"></div>
     </div>
   </section>
 
@@ -2986,11 +2986,11 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:3.5s">她一个人住。电视整天开着。</p>
       <p class="stanza" style="--d:4.4s;color:#a8a5a0;font-size:16px">你记得上个月十四号，你给她打过一个电话。<br>你记得她说：吃了，都吃了。</p>
       <p class="stanza" style="--d:5.5s">先看药盒。</p>
-      <div class="acts" style="animation-delay:6.4s">
+      <div class="mind" id="mind-ch4" style="--d:6.4s"></div>
+      <div class="acts" style="animation-delay:10.9s">
         <button class="primary" id="ch4Go" onclick="go('pill4')">翻 开</button>
         <button class="pcgo" onclick="enterPC('ch4')">开 电 脑</button>
       </div>
-      <div class="mind" id="mind-ch4" style="--d:7.6s"></div>
     </div>
   </section>
 
@@ -3112,11 +3112,11 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:4.4s">你说吃了。<br>她说：那就好。</p>
       <p class="stanza" style="--d:5.4s;color:#a8a5a0;font-size:16px">然后就没有然后了。</p>
       <p class="stanza" style="--d:6.4s">她这辈子没问过你"你怎么了"。<br>她只问吃没吃。</p>
-      <div class="acts" style="animation-delay:7.6s">
+      <div class="mind" id="mind-ch5" style="--d:7.6s"></div>
+      <div class="acts" style="animation-delay:12.1s">
         <button class="primary" id="ch5Go" onclick="go('voice5')">拿 起</button>
         <button class="pcgo" onclick="enterPC('ch5')">开 电 脑</button>
       </div>
-      <div class="mind" id="mind-ch5" style="--d:7.8s"></div>
     </div>
   </section>
 
@@ -3193,11 +3193,11 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:3.5s">你记得那把卷尺。铁皮的，壳上印着一个已经磨没了的牌子。</p>
       <p class="stanza" style="--d:4.4s;color:#a8a5a0;font-size:16px">你记得他量东西的时候，永远从五开始。<br>你问过他为什么，他不说。</p>
       <p class="stanza" style="--d:5.5s">先看卷尺。</p>
-      <div class="acts" style="animation-delay:6.4s">
+      <div class="mind" id="mind-ch6" style="--d:6.4s"></div>
+      <div class="acts" style="animation-delay:10.9s">
         <button class="primary" id="ch6Go" onclick="go('tape6')">拿 起</button>
         <button class="pcgo" onclick="enterPC('ch6')">开 电 脑</button>
       </div>
-      <div class="mind" id="mind-ch6" style="--d:7.0s"></div>
     </div>
   </section>
 
@@ -3324,11 +3324,11 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:3.5s;color:#a8a5a0;font-size:16px">全家福。你在中间，第二排最右边。<br>他应该站在你旁边。</p>
       <p class="stanza" style="--d:4.6s;color:#a8a5a0;font-size:16px">那个位置站着别人。<br>你用指甲，把那张脸刮花了。</p>
       <p class="stanza" style="--d:5.8s">刮了很多次。</p>
-      <div class="acts" style="animation-delay:7.0s">
+      <div class="mind" id="mind-ch7" style="--d:7.0s"></div>
+      <div class="acts" style="animation-delay:11.5s">
         <button class="primary" id="ch7Go" onclick="go('photo7')">看 一 眼</button>
         <button class="pcgo" onclick="enterPC('ch7')">开 电 脑</button>
       </div>
-      <div class="mind" id="mind-ch7" style="--d:6.4s"></div>
     </div>
   </section>
 
@@ -3421,11 +3421,11 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:3.6s;color:#a8a5a0;font-size:16px">信封里是一撮头发。<br>你不知道哪年剪的。你剪的还是他剪的，你也不确定。</p>
       <p class="stanza" style="--d:4.8s">还有两张纸：一张照片，一张检测报告。</p>
       <p class="stanza" style="--d:5.9s">从他开始，一个一个看。</p>
-      <div class="acts" style="animation-delay:7.0s">
+      <div class="mind" id="mind-ch8" style="--d:7.0s"></div>
+      <div class="acts" style="animation-delay:11.5s">
         <button class="primary" id="ch8Go" onclick="go('radio8')">打 开</button>
         <button class="pcgo" onclick="enterPC('ch8')">开 电 脑</button>
       </div>
-      <div class="mind" id="mind-ch8" style="--d:8.2s"></div>
     </div>
   </section>
 
@@ -3632,10 +3632,10 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
       <p class="stanza" style="--d:3.6s;color:#a8a5a0;font-size:16px">它开的是你自己的房门。</p>
       <p class="stanza" style="--d:4.6s">推开门的时候，你愣住了。</p>
       <p class="stanza" style="--d:5.6s;color:#a8a5a0;font-size:16px">所有东西都在原位。<br>姐姐的卷子在书桌上。妈妈的账本在左手第二个抽屉。<br>爸爸那盘磁带，是你转录的。<br>外公那张照片，是你从相册里剪下来的。</p>
-      <div class="acts" style="animation-delay:7.0s">
+      <div class="mind" id="mind-ch9" style="--d:7.0s"></div>
+      <div class="acts" style="animation-delay:11.5s">
         <button class="primary" id="ch9Go" onclick="go('room9')">推 门 进 去</button>
       </div>
-      <div class="mind" id="mind-ch9" style="--d:8.4s"></div>
     </div>
   </section>
 
