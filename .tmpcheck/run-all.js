@@ -10,6 +10,8 @@ const { spawn } = require('child_process');
 const path = require('path');
 
 const SUITES = [
+  ['static', 'test-static.js', '静态审计（引用完整性 · 空 catch · 死代码）'],
+  ['sceneinit', 'test-scene-init.js', '场景初始化覆盖率（漏接 init 的场景）'],
   ['structure', 'test-structure.js', '结构审计（87 项）'],
   ['firstrun', 'test-firstrun.js', '首次进入与续玩（20 项）'],
   ['v5', 'test-v5.js', '第五版功能（61 项）'],
@@ -19,7 +21,10 @@ const SUITES = [
   ['ch6789', 'test-ch6789.js', '卷六至卷九（28 项）'],
   ['pc', 'test-pc.js', '电脑尾巴（18 项）'],
   ['deeplink', 'test-deeplink.js', '深链接全扫（66 项）'],
-  ['myjm', 'test-myjm.js', '门牌页 myjm（31 项）']
+  ['directentry', 'test-directentry.js', '深链接直达（跳过入场延迟）'],
+  ['a11y', 'test-a11y.js', '键盘与无障碍可达性（8 项）'],
+  ['myjm', 'test-myjm.js', '门牌页 myjm（31 项）'],
+  ['sweep', 'test-sweep.js', '全场景全按钮巡检（静默失效）']
 ];
 
 const filter = process.argv[2];

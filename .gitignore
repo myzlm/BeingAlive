@@ -10,8 +10,12 @@ Thumbs.db
 .tmpcheck/*
 !.tmpcheck/lib/
 !.tmpcheck/lib/harness.js
+!.tmpcheck/lib/static-audit.js
+!.tmpcheck/lib/scene-audit.js
 !.tmpcheck/test-*.js
 !.tmpcheck/run-all.js
+!.tmpcheck/shot-quality.js
+!.tmpcheck/shot-mobile.js
 
 # 编辑器与项目数据
 .workbuddy/

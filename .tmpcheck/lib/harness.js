@@ -95,8 +95,9 @@ async function launch(opts = {}) {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 class Suite {
-  constructor(name) {
+  constructor(name, h) {
     this.name = name;
+    this.h = h || null;   // 直接传 h 进来，省得每次都 attach
     this.pass = 0;
     this.fails = [];
     this.notes = [];

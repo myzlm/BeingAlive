@@ -26,8 +26,32 @@ body{
   font-family:var(--serif);
   overflow:hidden;
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
-#app{position:relative;width:100%;height:100%;overflow:hidden}
+/* ── 全局氛围层 ──────────────────────────────────────────
+   原来整站是纯 #0a0a0b 平涂，所有场景共用一张死黑底。
+   这里加三层极轻的东西，让画面从"黑"变成"房间里的暗"：
+     1) 中心微亮的径向渐变（像有一盏没开的顶灯）
+     2) 四周压暗的暗角，把注意力收回中间
+     3) 一层极细的胶片颗粒，消灭大面积纯色的"数码感"
+   全部用伪元素，不占 DOM、不影响场景定位。 */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(118% 86% at 50% 30%,rgba(138,132,120,.10),transparent 58%),
+    radial-gradient(80% 60% at 22% 16%,rgba(96,104,118,.06),transparent 62%),
+    radial-gradient(160% 130% at 50% 48%,transparent 34%,rgba(0,0,0,.55) 100%);
+}
+body::after{
+  content:'';position:fixed;inset:-50%;pointer-events:none;z-index:0;
+  /* 颗粒用 soft-light 而不是 overlay：overlay 在近黑底上几乎看不出差别，
+     soft-light 会把噪点往中间调，明暗都保留，纸面噪才像胶片。
+     放在内容之下（z-index:0）而不是盖在上面，避免噪点吃掉正文的锐度。 */
+  opacity:.5;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+#app{position:relative;width:100%;height:100%;overflow:hidden;z-index:1}
 
 .scene{
   position:absolute;inset:0;
@@ -51,12 +75,36 @@ body{
   animation:rise .95s ease both;
   animation-delay:var(--d,0s);
   margin-bottom:1.5em;
+  /* 中文排版细节：标点挤压、行首行末禁则、连字符断词。
+     不改内容，只让断行和标点间距更像排过版的书。 */
+  text-wrap:pretty;
+  word-break:normal;
+  overflow-wrap:break-word;
+  line-break:strict;
+  hanging-punctuation:allow-end;
+  font-feature-settings:"kern" 1;
 }
 .stanza:last-of-type{margin-bottom:0}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stanza .q{color:var(--dim)}
 .stanza strong{font-weight:400;color:#fff}
 .all .stanza{animation:none;opacity:1;transform:none}
+
+/* 直达场景时跳过逐字浮现。
+   原来只列了 .stanza/.acts/.still/.saveline 四类，实际带 --d 延迟的元素有十六种
+   （chlabel/chtitle/chwho/endline/exitline/res/mind/p4lead…），
+   漏掉的那些在深链接进入时仍然要等十几秒才出现。
+   改成按"用了 --d 就归它管"来写：只要元素上设了 --d，一律立刻显示。
+   这样以后新增带延迟的元素也不用记得补规则。 */
+.all [style*="--d"]{animation:none!important;opacity:1!important;transform:none!important}
+/* 同样处理内联 animation-delay 的（.acts/.titlecard/.aud9 等） */
+.all [style*="animation-delay"]{animation:none!important;opacity:1!important;transform:none!important}
+/* CSS 里写死 delay 的规则（不是内联）：.acts 默认 8.8s、.titlecard 2.6s、
+   .lftext p 逐行 1.2→15.4s。那封信是最深的一处：直进 letter 要等 15 秒才读完。
+   这两条只能按类名补——它们的 delay 写在样式表里，元素本身没有内联标记。 */
+.all .lftext p,
+.all .titlecard,
+.all .acts{animation:none!important;opacity:1!important;transform:none!important}
 
 .acts{
   display:flex;gap:14px;margin-top:56px;
@@ -68,12 +116,26 @@ button{
   font-family:var(--sans);font-size:14px;
   background:none;border:1px solid var(--line);color:var(--dim);
   padding:13px 26px;border-radius:2px;cursor:pointer;
-  transition:color .35s,border-color .35s,background .35s;
+  transition:color .35s,border-color .35s,background .35s,box-shadow .35s,transform .12s;
   letter-spacing:.06em;
+  /* 极轻的立体感：上沿一道高光，下沿一点暗边。
+     原来按钮是纯描边平片，加这一层后不再是"画出来的框"。 */
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+  -webkit-tap-highlight-color:transparent;
 }
 button:hover{color:var(--ink);border-color:#3a3a3d}
-button.primary{color:var(--ink);border-color:#4a4a4e}
-button.primary:hover{background:#141416;border-color:#5e5e63}
+button:active{transform:translateY(1px);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+button:focus-visible{outline:1px solid #5a5a60;outline-offset:3px}
+button.primary{
+  color:var(--ink);border-color:#4a4a4e;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 60%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 22px rgba(0,0,0,.35);
+}
+button.primary:hover{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(20,20,22,.5));
+  border-color:#5e5e63;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 10px 28px rgba(0,0,0,.45);
+}
 
 /* ---------- exit ---------- */
 #s-exit .wrap{max-width:520px}
@@ -788,11 +850,35 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 /* ---------- ch3: 银行卡 / 回执 ---------- */
 .bankcard{
   width:min(326px,86vw);height:184px;border-radius:11px;margin:0 auto;
-  background:linear-gradient(150deg,#2b3440,#171c24 62%,#232a34);
-  border:1px solid #39424e;position:relative;padding:20px;
-  box-shadow:0 30px 60px rgba(0,0,0,.82);cursor:pointer;
+  background:
+    /* 一道斜向的冷光，模拟卡的反光 */
+    linear-gradient(118deg,transparent 26%,rgba(190,215,240,.10) 41%,rgba(190,215,240,.03) 47%,transparent 58%),
+    /* 另一道更弱的暖光，塑料膜的二次反射 */
+    linear-gradient(118deg,transparent 66%,rgba(240,215,175,.055) 76%,transparent 86%),
+    linear-gradient(150deg,#333d4a,#1a2029 58%,#262e39);
+  border:1px solid #3d4753;position:relative;padding:20px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.13) inset,
+    0 -1px 0 rgba(0,0,0,.5) inset,
+    0 2px 4px rgba(0,0,0,.45),
+    0 16px 34px rgba(0,0,0,.62),
+    0 34px 64px rgba(0,0,0,.78);
+  cursor:pointer;
   transition:transform .5s,border-color .5s;
+  isolation:isolate;
 }
+/* 卡面磨砂：极细的横向拉丝纹理 */
+.bankcard::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  opacity:.5;mix-blend-mode:overlay;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+}
+/* 四周的暗边，让卡有厚度 */
+.bankcard::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(130% 110% at 50% 34%,transparent 54%,rgba(0,0,0,.42) 100%);
+}
+.bankcard>*{position:relative;z-index:1}
 .bankcard:hover{transform:translateY(-3px);border-color:#55606e}
 .bankcard .chip{
   width:34px;height:25px;border-radius:4px;
@@ -816,12 +902,28 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 }
 .receipts .rc{
   position:absolute;width:126px;height:54px;background:#e6e0d2;
-  border-radius:1px;box-shadow:0 6px 15px rgba(0,0,0,.5);
+  border-radius:1px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.5) inset,
+    0 1px 2px rgba(0,0,0,.42),
+    0 5px 13px rgba(0,0,0,.55);
   font-family:var(--sans);font-size:9px;color:#5a5347;
   padding:8px 10px;line-height:1.65;
   transform:translate(calc(var(--i) * 5px),calc(var(--i) * -3.4px)) rotate(calc((var(--i) - 3) * 1.7deg));
   transition:transform .8s;
+  /* 纸纹是伪元素、muliply 混合，会盖在文字上。
+     给它单独的层并降到最底，文字才不会被吃掉。 */
+  isolation:isolate;
 }
+/* 纸纹 */
+.receipts .rc::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  opacity:.34;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='rc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23rc)' opacity='.55'/%3E%3C/svg%3E");
+  background-size:120px 120px;
+}
+/* 文字压在纸纹之上 */
+.receipts .rc b{position:relative;z-index:1}
 .receipts.spread .rc{
   transform:translate(calc((var(--i) - 3) * 38px),calc((var(--i) - 3) * -4px)) rotate(calc((var(--i) - 3) * 2.4deg));
 }
@@ -1041,11 +1143,28 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 .opwrap{display:flex;justify-content:center;padding:4px 0 0}
 .oldphone{
   width:min(336px,90vw);
-  background:linear-gradient(160deg,#3c3c43,#232328);
+  background:
+    /* 顶部一道环境光，塑料壳的漫反射 */
+    linear-gradient(180deg,rgba(255,255,255,.085),transparent 16%),
+    linear-gradient(160deg,#3c3c43,#232328);
   border-radius:24px 24px 30px 30px;
   padding:15px 14px 18px;
-  box-shadow:0 34px 80px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.1);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.14) inset,
+    0 -14px 26px rgba(0,0,0,.4) inset,
+    0 3px 6px rgba(0,0,0,.5),
+    0 20px 44px rgba(0,0,0,.66),
+    0 34px 80px rgba(0,0,0,.8);
+  position:relative;isolation:isolate;
 }
+/* 外壳的细磨砂颗粒 */
+.oldphone::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  opacity:.4;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='ph'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23ph)' opacity='.5'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+}
+.oldphone>*{position:relative;z-index:1}
 .opeart{width:44px;height:5px;border-radius:3px;background:#15151a;margin:0 auto 12px}
 .opscreen{
   background:linear-gradient(180deg,#cdd6c4,#b7c4ae);
@@ -1378,6 +1497,14 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
   margin-top:18px;background:#121215;border:1px solid #26262c;border-radius:3px;
   padding:22px 22px 20px;max-width:600px;margin-left:auto;margin-right:auto;
   font-size:15px;line-height:2.15;color:#c9c5be;min-height:190px;
+  /* 面板原本是一块死平的深灰。加一层极轻的顶部高光和底部压暗，
+     让它像一块被照到的板子，而不是贴在背景上的色块。 */
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.035),transparent 22%),
+    linear-gradient(180deg,transparent 72%,rgba(0,0,0,.24));
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.05) inset,
+    0 14px 34px rgba(0,0,0,.42);
 }
 .r9panel .ttl{font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:#7a7a82;margin-bottom:14px}
 .r9panel .math{
@@ -1439,9 +1566,55 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 .letterwrap{
   width:min(560px,92vw);margin:0 auto;padding:34px 30px 40px;
   background:linear-gradient(170deg,#e9e3d4,#dcd5c4);
-  box-shadow:0 40px 100px rgba(0,0,0,.86);
+  /* 三层阴影：贴近纸的接触影、中层的扩散影、最外层的房间暗影 */
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.22) inset,
+    0 2px 5px rgba(0,0,0,.5),
+    0 18px 40px rgba(0,0,0,.55),
+    0 44px 100px rgba(0,0,0,.8);
   color:#2b2820;
+  /* 纸不是一块色板：加纸纹、纤维、折痕、暗角四层，
+     边角压暗让纸"有厚度"，中间提亮像被台灯照着。 */
+  position:relative;
+  isolation:isolate;
 }
+/* 折痕与暗角：用 SVG 滤镜做，因为纯 CSS 渐变画不出"折歪了的纸"——
+   折痕必须带轻微倾斜、宽窄不一，还要被纸纹打断，才不像表格线。 */
+.letterwrap .foldlayer{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  opacity:.9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='760' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='fg' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .035' numOctaves='2' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cfilter id='fw' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23fg)'%3E%3Cpath d='M172 0 L166 760' stroke='%23120f08' stroke-opacity='.11' stroke-width='1.8' fill='none'/%3E%3Cpath d='M176 0 L170 760' stroke='%23ffffff' stroke-opacity='.26' stroke-width='1.6' fill='none'/%3E%3Cpath d='M355 0 L361 760' stroke='%23120f08' stroke-opacity='.085' stroke-width='1.4' fill='none'/%3E%3Cpath d='M359 0 L365 760' stroke='%23ffffff' stroke-opacity='.2' stroke-width='1.2' fill='none'/%3E%3Cpath d='M436 0 L433 760' stroke='%23120f08' stroke-opacity='.05' stroke-width='1' fill='none'/%3E%3Cpath d='M440 0 L437 760' stroke='%23ffffff' stroke-opacity='.12' stroke-width='.9' fill='none'/%3E%3Cpath d='M0 434 L560 428' stroke='%23120f08' stroke-opacity='.065' stroke-width='1.2' fill='none'/%3E%3Cpath d='M0 438 L560 432' stroke='%23ffffff' stroke-opacity='.17' stroke-width='1.1' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:100% 100%;
+  mix-blend-mode:multiply;
+}
+/* 折痕的受光边单独一层（multiply 会把白色压掉） */
+.letterwrap .foldglow{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='760' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='fg2' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .035' numOctaves='2' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='3.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23fg2)'%3E%3Cpath d='M177 0 L171 760' stroke='%23ffffff' stroke-opacity='.34' stroke-width='1.6' fill='none'/%3E%3Cpath d='M360 0 L366 760' stroke='%23ffffff' stroke-opacity='.26' stroke-width='1.2' fill='none'/%3E%3Cpath d='M439 0 L436 760' stroke='%23ffffff' stroke-opacity='.16' stroke-width='.8' fill='none'/%3E%3Cpath d='M0 439 L560 433' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.1' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:100% 100%;
+  mix-blend-mode:soft-light;
+}
+/* 纸的暗角：边缘压暗，让纸有厚度 */
+.letterwrap .edgevig{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(128% 108% at 50% 38%,transparent 42%,rgba(96,86,66,.2) 100%);
+  mix-blend-mode:multiply;
+}
+/* 纤维颗粒单独一层，用 multiply */
+.letterwrap .fibers{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='lp'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23lp)' opacity='.5'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+/* 折痕的"受光边"要单独一层：multiply 会把白色也压暗，
+   所以亮边必须用单独的 normal 混合层，否则折痕只剩一条暗线。 */
+/* 信里的内容浮到纹理之上（材质层要留在底层） */
+.letterwrap>*{position:relative;z-index:1}
+.letterwrap>.fibers,
+.letterwrap>.foldlayer,
+.letterwrap>.foldglow,
+.letterwrap>.edgevig{z-index:0}
 .letterwrap .lp{
   font-family:var(--kai);font-size:17.5px;line-height:2.35;color:#2b2820;
   margin-bottom:.9em;white-space:pre-wrap;
@@ -1730,13 +1903,23 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 }
 .mindrow{display:flex;gap:10px;flex-wrap:wrap}
 .mindrow button{font-size:13.5px;padding:12px 20px;letter-spacing:.03em}
-.mindrow button.on{border-color:#6a6455;color:#e0dbd2;background:#16161a}
+/* 选中的念白：加一层很淡的底与内发光，
+   让人一眼看出"这句话现在是我的了"，而不只是换个边框色。 */
+.mindrow button.on{
+  border-color:#6a6455;color:#e0dbd2;
+  background:linear-gradient(180deg,rgba(224,219,210,.06),rgba(22,22,26,.9));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 16px rgba(0,0,0,.35);
+}
 .mindnote{
   margin-top:18px;font-size:14px;line-height:2.05;color:#8a8780;
   min-height:1px;opacity:0;transition:opacity .8s;
+  /* 解释文字左边加一道竖线，和"问题"分开 */
+  border-left:1px solid #2a2a31;padding-left:15px;
 }
 .mindnote.show{opacity:1}
 .mindnote b{font-weight:400;color:#b0aca4}
+/* 念白解释里的标签在行首，.tag 的 margin-left 会让它多缩进一格 */
+.mindnote .tag{margin-left:0}
 .tag{
   display:inline-block;font-family:var(--sans);font-size:9px;letter-spacing:.16em;
   color:#7a7a82;border:1px solid #2a2a30;padding:2px 7px;border-radius:2px;
@@ -1942,16 +2125,38 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 .idxrow:hover .iq{color:#d6d1c8}
 .idxrow .no{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#6a6a72;width:52px;flex:0 0 52px}
 .idxrow .iq{flex:1;font-size:15.5px;color:#a8a5a0;letter-spacing:.02em}
+/* 已解锁可回看的行：亮一点、带一道左侧竖线，暗示"可以点进去" */
+.idxrow:not(.lock) .iq{color:#cfcac1}
+.idxrow:not(.lock) .no{color:#8a8a92}
+.idxrow:not(.lock) .ia{color:#9a9aa2}
+.idxrow:not(.lock) .no{position:relative}
+.idxrow:not(.lock) .no::before{
+  content:'';position:absolute;left:-14px;top:.55em;bottom:.1em;width:2px;
+  background:linear-gradient(180deg,#4a4a52,transparent);
+}
+.idxrow:not(.lock):hover .no::before{background:linear-gradient(180deg,#7a7a84,transparent)}
 .idxrow .iq .idxsub{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.06em;color:#6d6d75}
 .idxrow .ia{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:#6d6d75}
-.idxrow.lock{cursor:default;opacity:.4}
+.idxrow.lock{cursor:default;opacity:.62}
 .idxrow.lock:hover .iq{color:#a8a5a0}
+.idxrow.lock .iq{color:#7e7e86}
+.idxrow.lock .no,.idxrow.lock .ia{color:#56565e}
+/* 未解锁的行加一道左侧竖线，和可回看的行区分开 */
+.idxrow.lock .no{position:relative}
+.idxrow.lock .no::before{
+  content:'';position:absolute;left:-14px;top:.55em;bottom:.1em;width:2px;
+  background:#22222a;
+}
 .idxnote{
   margin-top:26px;font-family:var(--sans);font-size:11px;line-height:2.1;color:#4a4a52;
 }
 .idxextra{
   margin-top:22px;padding:16px 18px;border:1px solid #26262c;background:#0e0e11;
   border-radius:3px;font-family:var(--sans);font-size:11.5px;line-height:2.1;color:#6d6d75;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.03),transparent 26%),
+    linear-gradient(180deg,transparent 74%,rgba(0,0,0,.2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.35);
 }
 .idxextra .h{font-size:10px;letter-spacing:.2em;color:#5a5a62;margin-bottom:12px}
 .idxstat{display:flex;gap:10px;flex-wrap:wrap}
@@ -2150,7 +2355,8 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
           <div class="scr album" id="scrAlbum">
             <div class="pbar"><button class="bk" onclick="phoneGo('home')">‹</button><span>相册</span></div>
             <div class="grid1">
-              <div class="thumb" onclick="phoneGo('photo')">
+              <div class="thumb" onclick="phoneGo('photo')" tabindex="0" role="button"
+                   aria-label="打开照片" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();phoneGo('photo');}">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
                   <defs>
                     <linearGradient id="tbF" x1="0" y1="0" x2="0" y2="1">
@@ -4027,7 +4233,7 @@ button.primary:hover{background:#141416;border-color:#5e5e63}
 </div>
 
 <div class="topbar">
-  <button class="iconbtn" id="muteBtn" title="静音">
+  <button class="iconbtn" id="muteBtn" title="静音" aria-label="声音开关" aria-pressed="false">
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4">
       <path d="M4 7h3l4-3v10l-4-3H4z" stroke-linejoin="round"/>
       <path d="M13 6.5c1.2 1.4 1.2 3.6 0 5" stroke-linecap="round" id="wave"/>
@@ -4062,7 +4268,7 @@ var __aliveMiss=[];
       return el;
     };
     window.__aliveMiss=__aliveMiss;
-  }catch(e){}
+  }catch(e){ /* 审计钩子装不上就算了，不影响游戏 */ }
 })();
 
 /* ============ 存档（只留在这台设备上） ============ */
@@ -4188,13 +4394,15 @@ function renderDoorSave(){
   if(has) line.innerHTML='上次停在 <b>'+(SCENE_LABEL[sceneToResume(s)]||'故事里')+'</b>。<br>进度只留在这台设备上，没有上传。';
 }
 function startFresh(){
-  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){ /* 无痕模式写不了，忽略 */ }
   resetState(); renderDoorSave(); go('form');
 }
 function resumeSave(){
   const s=loadSave(); if(!s){ startFresh(); return; }
   applySave(s);
   const to=sceneToResume(s);
+  /* 续玩也是"直达"：你已经玩到这一场了，不用再看一遍字慢慢浮出来。 */
+  directEntry=true;
   if(to==='form'){ formInit=false; go('form'); if(qIndex>0&&qIndex<9) renderQ(); save(); }
   else{
     go(to);
@@ -4237,8 +4445,12 @@ function syncChapter(ch,list,btnId,firstLabel){
 let current='door';
 let prevScene='door';
 let pendingSwitch=null;
+/* 直达标记：这次 go() 是不是"直接跳进来"（深链接 / 刷新 / 存档恢复）。
+   直达时跳过入场延迟——顺着读的人要仪式感，跳进来的人要立刻看到东西。 */
+let directEntry=false;
 function goInit(id){
   if(id==='form' && !formInit){ formInit=true; renderIntro(); }
+  if(id==='result'){ initResult(); }
   if(id==='box'){ refreshBox(); }
   /* 序章这三样原来靠调用方手动初始化，goInit 里没有——
      于是从任何非标准路径（go('key')、章节跳转）进去，钥匙不会转、叙述不出现。
@@ -4293,8 +4505,23 @@ function go(id){
   }
   document.querySelectorAll('.scene').forEach(el=>el.classList.remove('active'));
   if(pendingSwitch) clearTimeout(pendingSwitch);
-  pendingSwitch=setTimeout(()=>{to.classList.add('active');pendingSwitch=null;},240);
+  pendingSwitch=setTimeout(()=>{
+    to.classList.add('active');pendingSwitch=null;
+    /* 换场后把焦点移到新场景，读屏软件与键盘用户才知道"换页了"。
+       场景本身设 tabindex="-1"：可以被程序聚焦，但不会挤进 Tab 序列。
+       aria-label 用 SCENE_LABEL 里的名字，让读屏软件念得出"现在是卷三"。 */
+    to.setAttribute('tabindex','-1');
+    const lb=SCENE_LABEL[id];
+    if(lb) to.setAttribute('aria-label',lb);
+    to.focus({preventScroll:true});
+  },240);
   current=id;
+  /* 直达场景（深链接 / 刷新 / 存档恢复）时跳过入场延迟。
+     卷一开头那句"她的东西在书房"到"拆开"按钮之间隔了 13 秒的逐字浮现，
+     那是给顺着往下读的人准备的仪式；直接跳进这一场的人已经知道自己在哪，
+     白等 13 秒只是在浪费时间。给场景加 .all，内容立刻全部在场。
+     注意：这只是"显示"，不改变任何剧情或状态。 */
+  if(directEntry){ to.classList.add('all'); directEntry=false; }
   document.getElementById('stopBtn').classList.toggle('show',stopBtnShown(id));
   if(id!=='voice4'){ snowLevel(0); }
   if(id!=='voice5'){ dialectLevel(0); }
@@ -4375,6 +4602,11 @@ function ding(){
 document.getElementById('muteBtn').addEventListener('click',()=>{
   muted=!muted;
   document.getElementById('wave').style.opacity=muted?'0.15':'1';
+  /* 读屏软件要知道现在是静音还是开声 */
+  const mb=document.getElementById('muteBtn');
+  mb.setAttribute('aria-pressed',muted?'true':'false');
+  mb.setAttribute('aria-label',muted?'声音已关闭':'声音开关');
+  mb.title=muted?'取消静音':'静音';
   if(typeof snowTarget==='function'&&snowGain) snowLevel(snowTarget());
   if(typeof dialectLevel==='function'&&diaGain) dialectLevel(muted?0:0.010);
 });
@@ -4472,8 +4704,19 @@ function riskLine(){
   return '刚才那两道题，你选得有点重。';
 }
 function showResult(){
+  initResult();
+  go('result');
+}
+/* result 场景的内容全部由这里生成。
+   原来这段逻辑长在 showResult() 里，只有"答完题"和"#result 深链接"两条路会执行；
+   从任何别的路径进 result（比如存档恢复到了 result、或者手改 hash），
+   #resultWrap 就是空的 —— 玩家看到一片白，连"我进去"按钮都没有。
+   现在拆成独立函数并挂进 goInit()，result 永远不会空白。 */
+function initResult(){
   const hi=isHighRisk();
   const w=document.getElementById('resultWrap');
+  if(!w) return;
+  if(w.childElementCount) return;   /* 已有内容就别重排，避免动画重播 */
   const base=`
     <p class="res" style="--d:.2s">登记好了。</p>
     <p class="res" style="--d:.9s">七楼，712。探视时间二十分钟。</p>
@@ -4495,7 +4738,6 @@ function showResult(){
     <p class="res last" style="--d:${hi?10.2:2.4}s">这张表不诊断任何东西。<br>它只是让你看清楚，你刚才写了什么。</p>
     <div style="margin-top:40px"><button class="primary" onclick="go('pro')">我进去</button></div>
   `;
-  go('result');
 }
 
 /* ============ box ============ */
@@ -6759,8 +7001,14 @@ function lfEnding(){
 function doorCry(){
   if(muted) return;
   try{
-    const a=new (window.AudioContext||window.webkitAudioContext)();
-    if(a.state==='suspended') a.resume();
+    /* 用全局的 ensureAudio()，不要自己 new 一个。
+       自己 new 会有两个问题：一是浏览器对同时存活的 AudioContext 有数量上限
+       （Chrome 约 6 个），多进几个场景就会开始报错；二是新上下文不在
+       全局静音开关的控制下，点了"静音"这声哭照样响。
+       前面那些场景各自 new 的是长驻的环境音（雪声、方言、磁带声），
+       它们需要独立生命周期；这一声是一次性音效，用共享的就够。 */
+    const a=ensureAudio();
+    if(!a) return;
     const dur=7.5;
     const len=Math.floor(a.sampleRate*dur);
     const buf=a.createBuffer(1,len,a.sampleRate);
@@ -6783,7 +7031,28 @@ function doorCry(){
     src.connect(f1); f1.connect(f2); f2.connect(lp); lp.connect(g); g.connect(a.destination);
     src.start(); src.stop(a.currentTime+dur);
     lfo.start(); lfo.stop(a.currentTime+dur);
-  }catch(e){}
+  }catch(e){
+    /* 合成失败原来是被完全吞掉的：门外那声哭是整个序章的情绪落点，
+       失败时玩家什么都听不到，却不知道发生了什么。
+       现在至少把它记下来（可在控制台核查），并退回一个更简单的音色，
+       保证"有声音"这件事本身不丢。 */
+    if(window.console&&console.warn) console.warn('【活着】哭声合成失败，改用简化音：',e);
+    try{
+      const b=ensureAudio();
+      if(!b||muted) return;
+      const t=b.currentTime;
+      const o=b.createOscillator(),g=b.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(340,t);
+      o.frequency.exponentialRampToValueAtTime(190,t+dur);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.03,t+1.2);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g).connect(b.destination);
+      o.start(t); o.stop(t+dur);
+    }catch(e2){
+      if(window.console&&console.warn) console.warn('【活着】简化音也失败：',e2);
+    }
+  }
 }
 
 /* ============ 那封信 ============ */
@@ -6839,6 +7108,13 @@ function initLetter(){
   letterI=0;
   const w=document.getElementById('letterWrap');
   w.innerHTML='';
+  /* 纸的材质层：折痕暗边、折痕受光边、纤维颗粒、边缘暗角。
+     四层都是纯装饰，但它们是"这是纸"这件事成立的关键。 */
+  ['foldlayer','foldglow','fibers','edgevig'].forEach(function(c){
+    const d=document.createElement('div');
+    d.className=c;
+    w.appendChild(d);
+  });
   document.getElementById('letterActs').innerHTML='';
   // 全黑。四十秒。不配乐。不出名单。
   const h=document.createElement('div');
@@ -7817,7 +8093,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ============ deep link (预览用) ============ */
-(function(){
+function routeHash(){
   const h=location.hash.replace('#','');
   /* 恢复现场时不要写存档。
      这里的 go() 会走到 save()，把"刚切过去的场景"写进存档——
@@ -7830,18 +8106,24 @@ document.addEventListener('keydown',e=>{
     // 注意：不要先把 current 设成 'door' 再调 go()——go() 会因为 current===id
     // 而跳过切画面，结果 current 说 door、画面却停在封面。
     const s=loadSave();
-    if(s&&sceneToResume(s)!=='door'){ go('door'); }
+    /* 这也是"直达"：回头客/存档恢复的人不需要再看一遍门口的自我介绍。
+       首次来的（splash）保留逐字浮现——那段话是开场白，要被读到的。 */
+    if(s&&sceneToResume(s)!=='door'){ directEntry=true; go('door'); }
     else{ go('splash'); }
     setTimeout(()=>{ suspendSave=false; renderDoorSave(); },0);
     return;
   }
-  if(h==='pcopen'){ pcUnlocked=true; pcClues=['readme','fft','stat','grep']; go('pc'); }
+  if(h==='pcopen'){ pcUnlocked=true; pcClues=['readme','fft','stat','grep']; directEntry=true; go('pc'); }
   else if(h==='form'){ go('form'); }
   else if(h==='q'){ go('form'); setTimeout(()=>{ qIndex=0; renderQ(); },80); }
   else if(h==='result'){ go('form'); setTimeout(showResult,80); }
   else if(h==='warn'){ answers[8]=3; go('form'); setTimeout(showResult,80); }
   else if(sceneId(h)){
     if(CH1.includes(h)||CH2.includes(h)||CH3.includes(h)||CH4.includes(h)||CH5.includes(h)||CH6.includes(h)||CH7.includes(h)||CH8.includes(h)||CH9.includes(h)) seenItem[h]=true;
+    /* 深链接直达：跳过逐字浮现的入场延迟。
+       卷一开场到「拆开」按钮之间有 13 秒的 delay，顺着读是仪式，
+       直接跳进来就是白等。 */
+    directEntry=true;
     go(h);
     /* note/phone/key 的初始化已移进 goInit()，深链接不再重复调用 */
     if(h==='uniform') setTimeout(initUniform,80);
@@ -7891,7 +8173,17 @@ document.addEventListener('keydown',e=>{
     },120);
   }
   setTimeout(()=>{ suspendSave=false; renderDoorSave(); },0);
-})();
+}
+routeHash();
+/* hash 变化时重新路由：浏览器前进/后退、手动改地址栏都该生效。
+   原来这个路由只在页面加载时跑一次，于是"改 hash 不响应"——
+   深链接能进去，但一旦页面活着时改地址栏就什么都不发生。 */
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.replace('#','');
+  if(!h) return;          /* 空 hash 是"回门口"，由门口页自己的逻辑管 */
+  directEntry=true;       /* 改 hash 进来 = 直达，跳过逐字浮现 */
+  routeHash();
+});
 </script>
 </body>
 </html>
