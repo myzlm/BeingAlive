@@ -59,7 +59,14 @@ const { launch, Suite, sleep } = require('./lib/harness');
     await h.ev(`go('${ch}'); void 0`); await sleep(500);
     await t.eq('卷首页 ' + ch, `current`, ch);
     for (const s of subs) {
-      await h.ev(`go('${s}'); void 0`); await sleep(380);
+      await h.ev(`go('${s}'); void 0`);
+      /* 等转场落地（240ms 才加 .active），最多等 2.5 秒；不要用贴着 240ms 的固定等待，
+         机器一忙定时器晚个几十毫秒就会误报"画面不对"。 */
+      let ok = false;
+      for (let w = 0; w < 25 && !ok; w++) {
+        await sleep(100);
+        ok = await h.ev(`current==='${s}' && !!document.querySelector('.scene.active') && document.querySelector('.scene.active').id==='s-${s}'`);
+      }
       await t.true('场景 ' + s + ' 画面正确',
         `current==='${s}' && document.querySelector('.scene.active').id==='s-${s}'`);
     }

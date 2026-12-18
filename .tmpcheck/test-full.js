@@ -29,7 +29,13 @@ const { launch, Suite, sleep } = require('./lib/harness');
   console.log('\n=== 2. 序章五个道具 ===');
   const PRO = [['pro', 's-pro'], ['box', 's-box'], ['note', 's-note'], ['phone', 's-phone'], ['key', 's-key'], ['end', 's-end']];
   for (const [sc, sec] of PRO) {
-    await h.ev(`go('${sc}'); void 0`); await sleep(700);
+    await h.ev(`go('${sc}'); void 0`);
+    /* 等转场落地（240ms 才加 .active），最多等 2.5 秒，避免机器忙时误报 */
+    let ok = false;
+    for (let w = 0; w < 25 && !ok; w++) {
+      await sleep(100);
+      ok = await h.ev(`current==='${sc}' && !!document.querySelector('.scene.active') && document.querySelector('.scene.active').id==='${sec}'`);
+    }
     await t.true('序章 ' + sc + ' 画面正确', `current==='${sc}' && document.querySelector('.scene.active').id==='${sec}'`);
   }
   // 钥匙：柄上刻着 502（动画 1.6s 后才显示）

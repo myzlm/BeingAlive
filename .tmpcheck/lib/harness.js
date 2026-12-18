@@ -32,6 +32,11 @@ async function launch(opts = {}) {
   const url = 'file:///' + file.replace(/\\/g, '/') + (opts.query || '');
   const p = spawn(EDGE, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+    /* 无头窗口默认会被当成"被遮挡/后台"：定时器降频、渲染帧停发。
+       渲染帧一停，CSS 过渡（场景淡入 opacity .55s）就连"开始"都等不到，
+       getComputedStyle 读出来一直是 0，测试会误报整个场景不可见。 */
+    '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
+    '--disable-renderer-backgrounding',
     '--remote-debugging-port=' + port, '--user-data-dir=' + profile,
     '--window-size=' + (opts.width || 1200) + ',' + (opts.height || 1600), url
   ], { stdio: 'ignore' });
@@ -64,6 +69,12 @@ async function launch(opts = {}) {
   await send('Page.enable');
   await sleep(1500);
 
+  /* 给页面挂一个持续的 rAF 泵：像真人开着窗口一样，每一帧都渲染。
+     不挂的话，无头窗口闲置几秒后就不再出帧，CSS 过渡停在起点，
+     "场景淡入后可见"这类断言会时好时坏。挂到新文档上，刷新后也自动生效。 */
+  const PUMP = '(function(){function p(){requestAnimationFrame(p)}requestAnimationFrame(p)})();void 0';
+  try { await send('Page.addScriptToEvaluateOnNewDocument', { source: PUMP }); } catch (e) {}
+
   const ev = async x => {
     const r = await send('Runtime.evaluate', { expression: String(x), returnByValue: true, awaitPromise: true });
     if (!r) return { __err: 'CDP 无返回' };
@@ -89,6 +100,7 @@ async function launch(opts = {}) {
     try { p.kill('SIGKILL'); } catch (e) {}
     await new Promise(r => setTimeout(r, 400));
   };
+  try { await ev(PUMP); } catch (e) {}
   return { ev, shot, close, exceptions, consoleErrors, port };
 }
 

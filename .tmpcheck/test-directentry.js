@@ -1,4 +1,10 @@
-/* 验证：深链接进入时，内容应当立刻全部在场（不逐字浮现） */
+/* 验证：深链接进入时，内容应当立刻全部在场（不逐字浮现）
+ *
+ * 判法用"通用规则"而不是点名某几个选择器：
+ * 场景激活 1.2 秒后，场内凡是还挂着动画（animation-name 不是 none）却透明度仍是 0 的元素，
+ * 都算"还在等"。只要还有，就说明 .all 的覆盖名单漏了它。
+ * 上一版就是点名选择器，结果漏了最后一帧的 .lfacts / .lfhint（按钮要等 19.5 秒）。
+ */
 const { launch, Suite, sleep, ROOT } = require('./lib/harness');
 const path = require('path');
 const fs = require('fs');
@@ -13,7 +19,7 @@ const fs = require('fs');
   let m;
   while ((m = re.exec(html))) { if (m[1] !== 'xxx') scenes.push(m[1]); }
 
-  // 逐个场景：走真实的深链接路径（改 hash），检查带 delay 的元素是否立刻可见
+  // 逐个场景：走真实的深链接路径（改 hash），检查是否还有"挂着动画却在等"的元素
   const bad = await h.ev(`(async function(){
     const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const out=[];
@@ -25,15 +31,15 @@ const fs = require('fs');
       await sleep(1200);   // 转场 240ms + 路由处理 + 余量；远小于最短 delay
       var sec=document.getElementById('s-'+id);
       if(!sec) continue;
-      var els=sec.querySelectorAll('[style*="--d"],[style*="animation-delay"],.lftext p,.acts,.titlecard');
-      var hidden=0, total=0;
+      var stuck=[];
+      var els=sec.querySelectorAll('*');
       for(var i=0;i<els.length;i++){
         var e=els[i];
         var cs=getComputedStyle(e);
-        if(cs.opacity==='0'){ hidden++; }
-        total++;
+        if(cs.animationName==='none') continue;
+        if(parseFloat(cs.opacity)<0.01) stuck.push((e.id||e.className||e.tagName)+' ['+cs.animationName+']');
       }
-      if(total>0 && hidden>0) out.push(id+' 还有 '+hidden+'/'+total+' 个元素没显示');
+      if(stuck.length) out.push(id+' 还有 '+stuck.length+' 个元素在等：'+stuck.slice(0,4).join(', '));
     }
     return out;
   })()`);

@@ -22,6 +22,7 @@ const SUITES = [
   ['pc', 'test-pc.js', '电脑尾巴（18 项）'],
   ['deeplink', 'test-deeplink.js', '深链接全扫（66 项）'],
   ['directentry', 'test-directentry.js', '深链接直达（跳过入场延迟）'],
+  ['experience', 'test-experience.js', '游玩体验（入场节奏 · 可跳过 · 重访 · 滚动 · 安全出口）'],
   ['a11y', 'test-a11y.js', '键盘与无障碍可达性（8 项）'],
   ['myjm', 'test-myjm.js', '门牌页 myjm（31 项）'],
   ['sweep', 'test-sweep.js', '全场景全按钮巡检（静默失效）']

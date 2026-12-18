@@ -100,9 +100,16 @@ body::after{
 /* 同样处理内联 animation-delay 的（.acts/.titlecard/.aud9 等） */
 .all [style*="animation-delay"]{animation:none!important;opacity:1!important;transform:none!important}
 /* CSS 里写死 delay 的规则（不是内联）：.acts 默认 8.8s、.titlecard 2.6s、
-   .lftext p 逐行 1.2→15.4s。那封信是最深的一处：直进 letter 要等 15 秒才读完。
-   这两条只能按类名补——它们的 delay 写在样式表里，元素本身没有内联标记。 */
+   .lftext p 逐行 1.2→15.4s、.lfacts 19.5s / .lfhint 21s（最后一帧的按钮）、
+   splash 三件 .splashimg/.splashline/.splashhint（0/.5/.8s）。
+   这些只能按类名补——它们的 delay 写在样式表里，元素本身没有内联标记。
+   漏一个，那一场"直达"就会在一边干等（最后一帧的"我 出 去 了"曾要等 19.5 秒）。 */
 .all .lftext p,
+.all .lfacts,
+.all .lfhint,
+.all .splashimg,
+.all .splashline,
+.all .splashhint,
 .all .titlecard,
 .all .acts{animation:none!important;opacity:1!important;transform:none!important}
 
@@ -111,6 +118,15 @@ body::after{
   animation:rise .8s ease both;animation-delay:8.8s;
 }
 .all .acts{animation:none;opacity:1;transform:none}
+/* 还在"等浮现"的按钮区不接点击：看不见的按钮不该被点到。
+   点到那个位置 = 点到空白 → 交给全局"立即显示"把字放出来（见 revealScene）。
+   只列真有入场动画（opacity 从 0 淡入）的三个容器：
+   .aud9 / .idxwrap 虽然也写着 animation-delay，但样式表里没有动画，
+   它们从进来就是可见的——关掉指针会让归档和索引直接点不动。
+   注意：pointer-events 只挡真实指针；测试里的 el.click() 仍然点得到。 */
+.acts,.mind,.lfacts{pointer-events:none}
+.acts.shown,.mind.shown,.lfacts.shown,
+.all .acts,.all .mind,.all .lfacts{pointer-events:auto}
 
 button{
   font-family:var(--sans);font-size:14px;
@@ -371,17 +387,21 @@ button.primary:hover{
 }
 .scr.on{opacity:1;pointer-events:auto}
 
-.lock{
+/* 注意：这些规则必须限定在 .scr.lock（手机锁屏）上。
+   索引页的"未解锁行"也用 .lock 当修饰类（.idxrow.lock），
+   不限定的话 .lock::before（inset:0 的整屏遮罩）会盖到每一行未解锁索引上：
+   七行未解锁 = 七层整屏遮罩叠在索引页上，而且挡住鼠标——"可回看"的行真实点不动。 */
+.scr.lock{
   align-items:center;justify-content:flex-start;padding-top:76px;
 }
-.lock .wall{position:absolute;inset:0;z-index:0;overflow:hidden}
-.lock::before{
+.scr.lock .wall{position:absolute;inset:0;z-index:0;overflow:hidden}
+.scr.lock::before{
   content:'';position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 40%,rgba(0,0,0,.6));
 }
-.lock .time{font-family:var(--sans);font-size:62px;font-weight:200;letter-spacing:.02em;color:#f0ece4;z-index:2;line-height:1;position:relative}
-.lock .date{font-family:var(--sans);font-size:13px;color:rgba(240,236,228,.65);margin-top:10px;z-index:2;letter-spacing:.08em;position:relative}
-.lock .swipe{
+.scr.lock .time{font-family:var(--sans);font-size:62px;font-weight:200;letter-spacing:.02em;color:#f0ece4;z-index:2;line-height:1;position:relative}
+.scr.lock .date{font-family:var(--sans);font-size:13px;color:rgba(240,236,228,.65);margin-top:10px;z-index:2;letter-spacing:.08em;position:relative}
+.scr.lock .swipe{
   position:absolute;bottom:26px;left:0;right:0;text-align:center;z-index:2;
   font-family:var(--sans);font-size:11px;color:rgba(240,236,228,.45);letter-spacing:.15em;
   animation:pulse 2.6s ease-in-out infinite;
@@ -590,6 +610,14 @@ button.primary:hover{
 .hotrect{fill:#fff;opacity:0;cursor:pointer;transition:opacity .35s}
 .hotrect:hover{opacity:.11}
 .hotrect.done{opacity:0;cursor:default}
+/* 触屏没有 hover：热点原来一辈子 opacity:0，手机玩家只能靠猜。
+   在摸不到 hover 的设备上让热点一直隐隐透出来（很轻，来回呼吸）。
+   桌面保持"悬停才显形"，不动。 */
+@keyframes hotpulse{0%,100%{opacity:.05}50%{opacity:.13}}
+@media (hover:none){
+  .hotrect{opacity:.09;animation:hotpulse 3.6s ease-in-out infinite}
+  .hotrect.done{opacity:0;animation:none}
+}
 .cluenote{
   text-align:center;margin-top:20px;font-size:14px;color:#6d6d75;
   line-height:2;min-height:4em;letter-spacing:.03em;
@@ -960,6 +988,15 @@ button.primary:hover{
 }
 .stopbtn.show{opacity:1;pointer-events:auto}
 .stopbtn:hover{color:var(--dim)}
+
+/* 字还在一个一个出来的时候，底下轻轻提示一句：可以不等。 */
+.revealhint{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;
+  font-family:var(--sans);font-size:11px;letter-spacing:.22em;
+  color:#46464c;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .9s ease;
+}
+.revealhint.on{opacity:1}
 
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important}
@@ -4112,7 +4149,7 @@ button.primary:hover{
       <p class="ehint" id="tkHint">冰箱门上用一枚磁铁压着几张小票。</p>
       <p class="enarr" id="tkNarr"></p>
       <div class="ledger2" id="tkLedger" style="display:none"></div>
-      <div class="acts" id="tkActs" style="justify-content:center;flex-wrap:wrap">
+      <div class="acts" id="tkActs" style="justify-content:center;flex-wrap:wrap;animation-delay:.9s">
         <button id="tkOpen">打 开 冰 箱</button>
         <button id="tkBook">翻 账 本</button>
         <button id="tkBack">放 回 去</button>
@@ -4139,7 +4176,7 @@ button.primary:hover{
       </div>
       <p class="ehint" id="pxHint">箱子在鞋柜旁边。你不知道是谁拿回来的。</p>
       <p class="enarr" id="pxNarr"></p>
-      <div class="acts" id="pxActs" style="justify-content:center;flex-wrap:wrap">
+      <div class="acts" id="pxActs" style="justify-content:center;flex-wrap:wrap;animation-delay:.9s">
         <button id="pxOpen">拆 开</button>
         <button id="pxRead">看 那 张 纸 条</button>
         <button id="pxBack">放 回 去</button>
@@ -4241,6 +4278,7 @@ button.primary:hover{
   </button>
 </div>
 <button class="stopbtn" id="stopBtn">停</button>
+<div class="revealhint" id="revealHint" aria-hidden="true">轻 点 任 意 处 · 立 即 显 示</div>
 
 <style>
 .flick{animation:flick 6.5s infinite}
@@ -4448,6 +4486,123 @@ let pendingSwitch=null;
 /* 直达标记：这次 go() 是不是"直接跳进来"（深链接 / 刷新 / 存档恢复）。
    直达时跳过入场延迟——顺着读的人要仪式感，跳进来的人要立刻看到东西。 */
 let directEntry=false;
+/* 本页会话里已经播过入场动画的场景。头一次进来按节奏出字，之后回来直接整场显示——
+   否则每次从物件"放回去"回到卷首，都要再等十几秒的浮现。 */
+const playedOnce={};
+const GATED_SEL='.acts,.mind,.lfacts';
+
+/* 入场动画从"进来这一刻"开始。
+   原来这些 CSS 动画在页面加载时就在后台偷跑了：玩家在门口、登记表待上几十秒，
+   走到卷一的时候逐段浮现早已结束，只剩"一下全出来"——每一卷的节奏其实一直没播过。
+   场景激活时把所有动画拨回 0 秒，节奏才是真的。 */
+function restartSceneAnim(scene){
+  scene.querySelectorAll(GATED_SEL).forEach(el=>el.classList.remove('shown'));
+  if(scene.getAnimations){
+    try{
+      scene.getAnimations({subtree:true}).forEach(function(a){
+        /* 只拨回 CSS 动画（入场浮现），不碰 CSS 过渡（transition）。
+           场景刚加 .active 时它的淡入过渡还没跑第一帧（startTime 为空）；
+           这时把 currentTime 拨回 0，会把过渡挂成"等下一帧"的状态，
+           在没有真实渲染帧的场合（无头测试、后台标签页）会一直停在 opacity:0。 */
+        if(a.transitionProperty!==undefined) return;
+        try{ a.currentTime=0; }catch(e){ /* 单个动画回拨失败不影响别的 */ }
+      });
+      return;
+    }catch(e){ /* 没有 getAnimations 的老浏览器走下面的重排回退 */ }
+  }
+  const els=scene.querySelectorAll('*');
+  els.forEach(el=>{ if(getComputedStyle(el).animationName!=='none') el.style.animation='none'; });
+  void scene.offsetWidth;
+  els.forEach(el=>{ if(el.style.animation==='none') el.style.animation=''; });
+}
+/* 按钮区"出来"之后才把指针交还给它（见 CSS 的 pointer-events 开关）。
+   animationend 会冒泡，只认容器自己那一下。 */
+document.addEventListener('animationend',function(e){
+  /* 把动画拨回 0 秒（restartSceneAnim）时，浏览器会补发一个 elapsedTime=0 的假 animationend。
+     不滤掉它，按钮区刚被拨回去就立刻被标成"已浮现"，pointer-events 提前放开。 */
+  if(!(e.elapsedTime>0)) return;
+  const el=e.target;
+  if(el&&el.classList&&(el.classList.contains('acts')||el.classList.contains('mind')||
+     el.classList.contains('lfacts'))){
+    el.classList.add('shown');
+  }
+},true);
+
+/* ---- 立即显示：点空白处 / 空格 / 回车，让还在路上的字一次出完 ----
+   顺着读的人要节奏；读得快的人不该被每章十几秒的浮现按在椅子上。 */
+let revealHintOn=null,revealHintOff=null;
+function hideRevealHint(){
+  if(revealHintOn){ clearTimeout(revealHintOn); revealHintOn=null; }
+  if(revealHintOff){ clearTimeout(revealHintOff); revealHintOff=null; }
+  const h=document.getElementById('revealHint');
+  if(h) h.classList.remove('on');
+}
+function revealScene(scene){
+  scene=scene||document.querySelector('.scene.active');
+  if(!scene||scene.classList.contains('all')) return false;
+  scene.classList.add('all');
+  hideRevealHint();
+  return true;
+}
+/* 这一场最长要等多久才出完（只算真在排队的入场动画；隐藏元素不算） */
+function revealSpan(scene){
+  let max=0;
+  const els=scene.querySelectorAll('*');
+  for(let i=0;i<els.length;i++){
+    const el=els[i];
+    if(el.getClientRects().length===0) continue;
+    const cs=getComputedStyle(el);
+    if(cs.animationName==='none') continue;
+    const d=parseFloat(cs.animationDelay)||0;
+    if(d<=0) continue;
+    const dur=parseFloat(cs.animationDuration)||0;
+    const end=(d+dur)*1000;
+    if(end>max) max=end;
+  }
+  return max;
+}
+function armRevealHint(scene){
+  hideRevealHint();
+  const span=revealSpan(scene);
+  if(span<1600) return;
+  revealHintOn=setTimeout(function(){
+    revealHintOn=null;
+    if(scene.classList.contains('all')) return;
+    if(document.querySelector('.scene.active')!==scene) return;
+    const h=document.getElementById('revealHint');
+    if(!h) return;
+    h.classList.add('on');
+    revealHintOff=setTimeout(function(){ revealHintOff=null; h.classList.remove('on'); },Math.max(1200,span-1000));
+  },1000);
+}
+/* 目标（或它的某个祖先）是不是真的能点。
+   用 cursor 判而不是维护一份选择器名单：全站可点的东西都标了 pointer/grab，
+   以后新加的热点只要样式写对就认得。 */
+function isInteractiveTarget(t){
+  let el=t;
+  while(el&&el.nodeType===1){
+    if(el.classList&&el.classList.contains('scene')) break;
+    const tag=el.tagName;
+    if(tag==='A'||tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||tag==='LABEL') return true;
+    if(el.onclick||(el.getAttribute&&(el.getAttribute('onclick')||el.getAttribute('role')==='button'))) return true;
+    try{
+      const cur=getComputedStyle(el).cursor;
+      if(cur==='pointer'||cur==='grab'||cur==='grabbing') return true;
+    }catch(e){ /* 取不到样式按不可点算，最坏只是多点出一次"全部显示" */ }
+    el=el.parentElement;
+  }
+  return false;
+}
+document.addEventListener('click',function(e){
+  const sec=document.querySelector('.scene.active');
+  if(!sec||!sec.contains(e.target)) return;
+  if(sec.classList.contains('all')) return;
+  /* 真实可点的东西（可见的按钮、热点、可拖的物件）照常工作；
+     还没浮现出来的按钮区已被 CSS 关掉 pointer-events，点上去落在空白上 → 走到这里全部显示 */
+  if(isInteractiveTarget(e.target)) return;
+  revealScene(sec);
+},true);
+
 function goInit(id){
   if(id==='form' && !formInit){ formInit=true; renderIntro(); }
   if(id==='result'){ initResult(); }
@@ -4505,8 +4660,31 @@ function go(id){
   }
   document.querySelectorAll('.scene').forEach(el=>el.classList.remove('active'));
   if(pendingSwitch) clearTimeout(pendingSwitch);
+  /* 哪些场景整场直接显示（不等浮现）：
+     - 直达（深链接 / 刷新 / 续玩）：你已经知道自己在哪，不必再看一遍字慢慢出来；
+     - 已经看过一遍的场景：回来重看，不该再等十几秒；
+     - "停"：安全出口，任何时候按下都该立刻把话说完、把"回去"摆在眼前。
+       REPLAY 里的几场（出口/结束/序章）例外，重看一眼它们本来就是要看那几句慢慢出来。 */
+  const instant=directEntry||id==='stop'||(playedOnce[id]&&REPLAY.indexOf(id)<0);
   pendingSwitch=setTimeout(()=>{
     to.classList.add('active');pendingSwitch=null;
+    /* 每场各滚各的：不归零的话，回到一场会停在上次滚到的半截，开头被滚没了 */
+    to.scrollTop=0;
+    hideRevealHint();
+    if(instant){
+      to.classList.add('all');
+    }else{
+      /* 入场节奏从进来这一刻起——不是页面加载时在后台偷播完 */
+      restartSceneAnim(to);
+      armRevealHint(to);
+      if(id==='door'){
+        /* 门口最后几句出来得晚，兜底：9.6 秒后全部在场 */
+        if(doorRevealTimer) clearTimeout(doorRevealTimer);
+        doorRevealTimer=setTimeout(function(){ doorRevealTimer=null; if(current==='door') to.classList.add('all'); },9600);
+      }
+    }
+    playedOnce[id]=true;
+    directEntry=false;
     /* 换场后把焦点移到新场景，读屏软件与键盘用户才知道"换页了"。
        场景本身设 tabindex="-1"：可以被程序聚焦，但不会挤进 Tab 序列。
        aria-label 用 SCENE_LABEL 里的名字，让读屏软件念得出"现在是卷三"。 */
@@ -4516,17 +4694,10 @@ function go(id){
     to.focus({preventScroll:true});
   },240);
   current=id;
-  /* 直达场景（深链接 / 刷新 / 存档恢复）时跳过入场延迟。
-     卷一开头那句"她的东西在书房"到"拆开"按钮之间隔了 13 秒的逐字浮现，
-     那是给顺着往下读的人准备的仪式；直接跳进这一场的人已经知道自己在哪，
-     白等 13 秒只是在浪费时间。给场景加 .all，内容立刻全部在场。
-     注意：这只是"显示"，不改变任何剧情或状态。 */
-  if(directEntry){ to.classList.add('all'); directEntry=false; }
   document.getElementById('stopBtn').classList.toggle('show',stopBtnShown(id));
   if(id!=='voice4'){ snowLevel(0); }
   if(id!=='voice5'){ dialectLevel(0); }
   if(id!=='radio6'&&id!=='radio8'&&id!=='tape8'){ t6RadioLevel(0); t8TapeLevel(0); }
-  if(REPLAY.includes(id)) replay(to);
   goInit(id);
   if(CH1.includes(id)||CH2.includes(id)||CH3.includes(id)||CH4.includes(id)||CH5.includes(id)||CH6.includes(id)||CH7.includes(id)||CH8.includes(id)||CH9.includes(id)) seenItem[id]=true;
   if(id==='ch1') syncChapter('ch1',CH1,'ch1Go','拆 开');
@@ -4542,13 +4713,8 @@ function go(id){
 }
 
 /* ============ stop ============ */
-function replay(scene){
-  scene.querySelectorAll('.stanza,.exitline,.endline,.titlecard').forEach(el=>{
-    el.style.animation='none';
-    void el.offsetWidth;
-    el.style.animation='';
-  });
-}
+/* 每次进都要重看一遍开场的几场（出口、停、序章·完、序章）。
+   其它场景重进一律直接整场显示；这四场还保留逐句浮现——它们本身就是那几句。 */
 const REPLAY=['exit','stop','end','pro'];
 
 document.getElementById('stopBtn').addEventListener('click',()=>{
@@ -4558,25 +4724,19 @@ document.getElementById('stopBtn').addEventListener('click',()=>{
 });
 function resumeFromStop(){
   const back=['note','phone','key'].includes(prevScene)?'box':prevScene;
+  /* 从"停"回来 = 回到刚才所在的地方：立刻在场，不再看一遍入场浮现 */
+  directEntry=true;
   go(back);
   if(back==='box') refreshBox();
 }
 document.getElementById('resumeBtn').addEventListener('click',resumeFromStop);
 
 /* ============ door ============ */
-document.getElementById('doorWrap').addEventListener('click',e=>{
-  if(e.target.tagName==='BUTTON') return;
-  document.getElementById('s-door').classList.add('all');
-});
-setTimeout(()=>{document.getElementById('s-door').classList.add('all');},9000);
+/* 门口那几句的兜底定时器（每次进门口重排，不跟着页面加载走） */
+let doorRevealTimer=null;
+/* 点空白处把字一次放完——门口、序章和其它场景共用同一个全局处理（见 go 之前的 revealScene） */
 
 document.getElementById('backdoor').addEventListener('click',()=>go('door'));
-
-/* 序章：点一下直接把字放完，不用等 */
-document.getElementById('s-pro').addEventListener('click',e=>{
-  if(e.target.tagName==='BUTTON') return;
-  e.currentTarget.classList.add('all');
-});
 
 /* ============ audio ============ */
 let ac=null,muted=false;
@@ -8086,10 +8246,22 @@ document.getElementById('pcCmd').addEventListener('keydown',e=>{
 
 /* ============ keyboard ============ */
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape') return;
-  if(current==='door'||current==='exit'||current==='splash') return;
-  if(current==='stop'){ resumeFromStop(); return; }
-  prevScene=current; go('stop');
+  if(e.key==='Escape'){
+    if(current==='door'||current==='exit'||current==='splash') return;
+    if(current==='stop'){ resumeFromStop(); return; }
+    prevScene=current; go('stop');
+    return;
+  }
+  /* 空格 / 回车：和"点空白处"一样，让还没浮现完的字一次出完。
+     焦点在按钮/输入框上时不抢——那是要真的去按它。 */
+  if(e.key===' '||e.key==='Enter'){
+    const t=e.target;
+    const tag=t&&t.tagName;
+    if(tag==='BUTTON'||tag==='A'||tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT') return;
+    if(t&&t.getAttribute&&t.getAttribute('role')==='button') return;
+    const sec=document.querySelector('.scene.active');
+    if(sec&&!sec.classList.contains('all')&&revealScene(sec)) e.preventDefault();
+  }
 });
 
 /* ============ deep link (预览用) ============ */
